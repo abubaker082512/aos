@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Brain · {{ tenant.business_name }} · AgentOS</title>
+
+<link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
+<link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
+<link rel="stylesheet" href="/static/css/tenant_brain.css?v=20261015-speed-responsive1">
+  <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261110-mobile-sidebar-logo1">
+
+  <link rel="stylesheet" href="/static/css/tenant_unified_professional.css?v=20261020-close-cross1">
+  <link rel="stylesheet" href="/static/css/tenant_profile.css?v=20261014-profile1">
+  <link rel="stylesheet" href="/static/css/tenant_readability.css?v=20261014-readability1">
+<link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1">
+</head>
+
+{% set active_page = 'brain' %}
+{% set breadcrumb = 'Workspace / Intelligence / AI Brain' %}
+
+<body class="tenant-app" data-tenant-slug="{{ tenant.slug }}">
+{% include "_tenant_sidebar.html" %}
+
+<main class="main-shell">
+{% include "_tenant_topbar.html" %}
+
+<div class="content brain-page">
+
+  <section class="brain-hero brain-hero-compact">
+    <div>
+      <span class="eyebrow blue">INBOUND WEBSITE FLOW TEST</span>
+      <h1>AI Brain</h1>
+      <p>
+        Test the same production Website flow that will power the public chat widget:
+        persistent memory, natural qualification, grounded inventory and CRM identity.
+      </p>
+    </div>
+
+    <div class="brain-hero-actions">
+      <span class="brain-mode-badge">
+        <i></i>
+        Website · Inbound
+      </span>
+
+      <button
+        id="exportBrainSession"
+        class="btn btn-secondary compact"
+        type="button">
+        Export chat
+      </button>
+
+      <button
+        id="newBrainSession"
+        class="btn btn-secondary compact"
+        type="button">
+        New conversation
+      </button>
+    </div>
+  </section>
+
+  <section class="brain-status-strip">
+    <div class="brain-status-item">
+      <span>Session</span>
+      <strong id="brainSessionState">Active</strong>
+    </div>
+
+    <div class="brain-status-item">
+      <span>Outcome</span>
+      <strong id="brainOutcomeState">CONTINUE</strong>
+    </div>
+
+    <div class="brain-status-item">
+      <span>CRM Lead</span>
+      <strong id="brainLeadState">Not linked</strong>
+    </div>
+
+    <div class="brain-status-item">
+      <span>Channel</span>
+      <strong>Website</strong>
+    </div>
+  </section>
+
+  <section class="brain-layout brain-layout-pro">
+
+    <article class="brain-chat-card brain-chat-card-pro">
+
+      <header class="brain-chat-header brain-chat-header-pro">
+        <div class="brain-chat-agent">
+          <div class="brain-avatar">A</div>
+
+          <div>
+            <strong>{{ tenant.business_name }} Assistant</strong>
+            <span id="brainModelLabel">Loading model…</span>
+            <small class="brain-chat-subtitle">Website customer conversation · persistent memory · grounded actions</small>
+          </div>
+        </div>
+
+        <div class="brain-chat-header-right">
+          <span class="brain-online">
+            <i></i>
+            Online
+          </span>
+        </div>
+      </header>
+
+      <div id="brainMessages" class="brain-messages brain-messages-pro">
+        <div class="brain-welcome brain-welcome-pro">
+          <div class="brain-avatar large">A</div>
+
+          <h2>Start an inbound Website conversation</h2>
+
+          <p>
+            Use this console exactly like a website visitor. Memory and conversation
+            state are persisted in the tenant database.
+          </p>
+
+          <div class="brain-suggestions">
+            <button type="button">
+              I'm looking for an apartment in Marina.
+            </button>
+
+            <button type="button">
+              I'm not feeling well today.
+            </button>
+
+            <button type="button">
+              I want to speak with an agent.
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="brainChatError"></div>
+
+      <form id="brainChatForm" class="brain-composer brain-composer-pro">
+        <div class="brain-input-wrap">
+          <textarea
+            id="brainInput"
+            rows="1"
+            maxlength="5000"
+            placeholder="Type a Website customer message…"
+            required></textarea>
+
+          <span class="brain-input-hint">
+            Enter to send · Shift+Enter for new line
+          </span>
+        </div>
+
+        <button
+          class="brain-send brain-send-pro"
+          type="submit"
+          title="Send message">
+          <span>➜</span>
+        </button>
+      </form>
+
+    </article>
+
+    <aside class="brain-side brain-side-pro">
+
+      <details id="brainMemoryPanel" class="brain-side-card brain-side-details" open>
+        <summary class="brain-side-head">
+          <div>
+            <span class="eyebrow blue">LIVE MEMORY</span>
+            <h3>Conversation state</h3>
+          </div>
+
+          <span class="brain-side-mini-badge">
+            Persistent
+          </span>
+          <span class="brain-side-chevron" aria-hidden="true"></span>
+        </summary>
+
+        <div
+          id="brainMemory"
+          class="brain-memory-empty">
+          No customer requirements captured yet.
+        </div>
+      </details>
+
+      <details id="brainSettingsPanel" class="brain-side-card brain-side-details" open>
+        <summary class="brain-side-head">
+          <div>
+            <span class="eyebrow blue">MODEL</span>
+            <h3>Brain configuration</h3>
+          </div>
+          <span class="brain-side-chevron" aria-hidden="true"></span>
+        </summary>
+
+        <form
+          id="brainSettingsForm"
+          class="brain-settings-form">
+
+          <label>
+            <span>Provider</span>
+            <select id="brainProvider">
+              <option value="ollama">AgentOS Local Brain (Ollama)</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Model</span>
+            <input
+              id="brainModel"
+              placeholder="qwen3:4b">
+          </label>
+
+          <label id="brainOllamaField">
+            <span>Ollama URL</span>
+            <input
+              id="brainOllamaUrl"
+              placeholder="http://127.0.0.1:11434/api/generate">
+          </label>
+
+          <label id="brainApiKeyField">
+            <span>API key</span>
+            <input
+              id="brainApiKey"
+              type="password"
+              placeholder="Leave blank to keep existing key">
+            <small id="brainKeyState"></small>
+          </label>
+
+          <label>
+            <span>Temperature</span>
+            <input
+              id="brainTemperature"
+              type="number"
+              min="0"
+              max="1"
+              step="0.05">
+          </label>
+
+          <label class="brain-toggle">
+            <input
+              id="brainEnabled"
+              type="checkbox">
+            <span>Brain enabled</span>
+          </label>
+
+          <div class="brain-settings-actions">
+            <button
+              type="button"
+              id="testBrainProvider"
+              class="btn btn-secondary compact">
+              Test provider
+            </button>
+
+            <button class="btn btn-primary compact">
+              Save settings
+            </button>
+          </div>
+
+          <div id="brainSettingsMessage"></div>
+        </form>
+      </details>
+
+    </aside>
+
+  </section>
+</div>
+</main>
+
+<div id="brainIdentityGate" class="agentos-gate-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="brainGateTitle">
+  <form id="brainIdentityForm" class="agentos-gate-card" style="position:relative">
+    <button type="button" id="brainGateClose" aria-label="Close visitor modal" title="Close and configure AI Brain settings" style="position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid #d7e4f1;border-radius:9px;background:#f4f8fc;color:#40536a;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center">&times;</button>
+    <div class="agentos-gate-mark">A</div>
+    <h2 id="brainGateTitle">Welcome to {{ tenant.business_name }}</h2>
+    <p>Please enter your contact details to begin chatting with our real estate assistant.</p>
+    <label><span class="agentos-gate-label">Full Name <b>*</b></span><input id="brainGateName" name="full_name" type="text" autocomplete="name" maxlength="180" required minlength="2" placeholder="Your Full Name"></label>
+    <label><span class="agentos-gate-label">Mobile number <b>*</b></span><div class="agentos-gate-phone-row"><select id="brainGateCountry" aria-label="Country calling code">
+      <option value="+971" data-min="9" data-max="9" data-groups="2,3,4" selected>UAE (+971)</option>
+      <option value="+92" data-min="10" data-max="10" data-groups="3,7">Pakistan (+92)</option>
+      <option value="+91" data-min="10" data-max="10" data-groups="5,5">India (+91)</option>
+      <option value="+966" data-min="9" data-max="9" data-groups="2,3,4">Saudi Arabia (+966)</option>
+      <option value="+974" data-min="8" data-max="8" data-groups="4,4">Qatar (+974)</option>
+      <option value="+965" data-min="8" data-max="8" data-groups="4,4">Kuwait (+965)</option>
+      <option value="+973" data-min="8" data-max="8" data-groups="4,4">Bahrain (+973)</option>
+      <option value="+968" data-min="8" data-max="8" data-groups="4,4">Oman (+968)</option>
+      <option value="+1" data-min="10" data-max="10" data-groups="3,3,4">United States / Canada (+1)</option>
+      <option value="+44" data-min="10" data-max="10" data-groups="4,3,3">United Kingdom (+44)</option>
+      <option value="+61" data-min="9" data-max="9" data-groups="3,3,3">Australia (+61)</option>
+      <option value="+20" data-min="10" data-max="10" data-groups="3,3,4">Egypt (+20)</option>
+      <option value="+962" data-min="9" data-max="9" data-groups="3,3,3">Jordan (+962)</option>
+      <option value="+880" data-min="10" data-max="10" data-groups="4,3,3">Bangladesh (+880)</option>
+      <option value="+63" data-min="10" data-max="10" data-groups="3,3,4">Philippines (+63)</option>
+      <option value="+90" data-min="10" data-max="10" data-groups="3,3,4">Türkiye (+90)</option>
+      <option value="+60" data-min="9" data-max="10" data-groups="3,3,4">Malaysia (+60)</option>
+      <option value="+49" data-min="7" data-max="11" data-groups="3,4,4">Germany (+49)</option>
+      <option value="+33" data-min="9" data-max="9" data-groups="1,2,2,2,2">France (+33)</option>
+      <option value="+27" data-min="9" data-max="9" data-groups="2,3,4">South Africa (+27)</option>
+      <option value="+62" data-min="9" data-max="12" data-groups="3,3,4">Indonesia (+62)</option>
+      <option value="+65" data-min="8" data-max="8" data-groups="4,4">Singapore (+65)</option>
+      <option value="+34" data-min="9" data-max="9" data-groups="3,3,3">Spain (+34)</option>
+      <option value="+31" data-min="9" data-max="9" data-groups="2,3,4">Netherlands (+31)</option>
+      <option value="+64" data-min="8" data-max="10" data-groups="2,4,4">New Zealand (+64)</option>
+    </select><input id="brainGatePhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required maxlength="24" placeholder="50 123 4567"></div></label>
+    <label><span class="agentos-gate-label">Email address <b>*</b></span><input id="brainGateEmail" name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+    <div id="brainGateError" class="agentos-gate-error" role="alert" hidden></div>
+    <button id="brainGateStart" type="submit">Start conversation</button>
+    <button type="button" id="brainGateSkip" style="margin-top:8px;width:100%;height:38px;border:1px solid #d7e4f1;border-radius:10px;background:#f7faff;color:#0b5cab;font-weight:700;font-size:12px;cursor:pointer">Skip &amp; configure AI provider settings</button>
+    <small>Your details will be saved in {{ tenant.business_name }} CRM for this enquiry.</small>
+  </form>
+</div>
+<link rel="stylesheet" href="/static/css/tenant_brain_entry_gate.css?v=20261016-phone-codes1">
+<script src="/static/js/password_visibility.js?v=20261110-eye1"></script>
+<script src="/static/js/tenant_brain_entry_gate.js?v=20261016-phone-codes1"></script>
+<script src="/static/js/tenant_brain.js?v=20261015-speed-responsive1"></script>
+<script defer src="/static/js/tenant_profile.js?v=20261014-profile1"></script>
+</body>
+</html>

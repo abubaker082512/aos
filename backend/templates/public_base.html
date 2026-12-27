@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AgentOS by Nextio · Multi-Tenant AI CRM, Voice & WhatsApp OS{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}AgentOS by Nextio — Multi-tenant AI CRM, +971 Voice & WhatsApp operating system with dedicated PostgreSQL database isolation for UAE brokerages and growing enterprises.{% endblock %}">
+  <link rel="icon" type="image/png" href="/static/img/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/public_site.css?v=20261227-phase4">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="pub-header">
+    <div class="pub-container pub-header-inner">
+      <a href="{{ marketing_url('/') }}" class="pub-brand" aria-label="AgentOS by Nextio Home">
+        <img src="/static/img/brand/agentos-emblem.png" alt="AgentOS Emblem" class="brand-emblem">
+        <img src="/static/img/brand/agentos-wordmark-light.png" alt="AgentOS by Nextio" class="brand-wordmark">
+      </a>
+
+      <nav class="pub-nav" aria-label="Primary navigation">
+        <a href="{{ marketing_url('/#experience') }}" class="{% if active_nav == 'home' %}active{% endif %}">Experience</a>
+        <a href="{{ marketing_url('/#workspace') }}">Workspace</a>
+        <a href="{{ marketing_url('/security') }}" class="{% if active_nav == 'security' %}active{% endif %}">DB Isolation &amp; UAE Compliance</a>
+        <a href="{{ marketing_url('/pricing') }}" class="{% if active_nav == 'pricing' %}active{% endif %}">Pricing</a>
+      </nav>
+
+      <div class="pub-header-actions">
+        {% if session_slug %}
+        <a href="{{ app_url('/t/' ~ session_slug ~ '/') }}" class="pub-btn pub-btn-primary">Open Workspace ({{ session_slug }}) →</a>
+        {% else %}
+        <a href="{{ marketing_url('/login') }}" class="pub-btn pub-btn-secondary">Log in</a>
+        <a href="{{ marketing_url('/signup') }}" class="pub-btn pub-btn-primary hide-xs">Start Free Trial →</a>
+        {% endif %}
+        <button type="button" id="pubMobileBtn" class="pub-mobile-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="pubMobileDrawer" class="pub-mobile-drawer">
+      <nav>
+        <a href="{{ marketing_url('/#experience') }}">Interactive Experience</a>
+        <a href="{{ marketing_url('/#workspace') }}">Workspace Product Tour</a>
+        <a href="{{ marketing_url('/security') }}">DB Isolation &amp; UAE Compliance</a>
+        <a href="{{ marketing_url('/pricing') }}">Pricing (AED &amp; USD)</a>
+      </nav>
+      <div class="pub-mobile-cta">
+        <a href="{{ marketing_url('/login') }}" class="pub-btn pub-btn-secondary">Log in</a>
+        <a href="{{ marketing_url('/signup') }}" class="pub-btn pub-btn-primary">Start Free Trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="pub-footer">
+    <div class="pub-container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img src="/static/img/brand/agentos-emblem.png" alt="AgentOS" style="height:36px;width:auto">
+        <img src="/static/img/brand/agentos-wordmark-dark.png" alt="AgentOS by Nextio" style="height:28px;width:auto">
+        <span style="padding-left:12px;border-left:1px solid rgba(255,255,255,0.16);font-size:12px;color:#7e9ebe">Nextio Branding Co. · Dubai, United Arab Emirates</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px;font-weight:600;font-size:12.5px">
+        <a href="{{ marketing_url('/login') }}">Workspace Login</a>
+        <a href="{{ marketing_url('/signup') }}">Create Workspace</a>
+        <a href="{{ marketing_url('/pricing') }}">Pricing (AED)</a>
+        <a href="{{ marketing_url('/privacy') }}">Privacy Policy (PDPL)</a>
+        <a href="{{ marketing_url('/terms') }}">Terms of Service</a>
+        <a href="{{ marketing_url('/refund-policy') }}">Refund Policy</a>
+      </div>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <!-- Universal Public Enquiry Modal -->
+  <div id="pubEnquiryModal" class="pub-modal-backdrop" hidden>
+    <div class="elevated-card" style="width:min(520px,100%);padding:30px;position:relative">
+      <button type="button" data-close-enquiry style="position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:0;background:var(--blue-100);color:var(--blue-800);font-size:20px;font-weight:700;cursor:pointer">×</button>
+      <span class="sci-eyebrow" style="color:var(--blue-700)">AGENTOS BY NEXTIO</span>
+      <h3 id="enqModalTitle" style="margin:6px 0 4px;font-size:24px;font-weight:800;color:var(--navy)">Book a live demo</h3>
+      <p id="enqModalSub" style="margin:0 0 18px;font-size:13px;color:var(--muted)">Tell us your industry and workflows—our Dubai team will walk you through it.</p>
+
+      <form id="pubEnquiryForm">
+        <input type="hidden" name="enquiry_type" id="enqTypeInput" value="demo">
+        <div class="grid-2" style="gap:12px">
+          <label class="field-label"><span>Your Name *</span><input class="aos-input" name="full_name" required placeholder="Tariq Al Habtoor"></label>
+          <label class="field-label"><span>Work Email *</span><input class="aos-input" type="email" name="email" required placeholder="name@company.ae"></label>
+        </div>
+        <div class="grid-2" style="gap:12px">
+          <label class="field-label"><span>Company Name</span><input class="aos-input" name="company_name" placeholder="Marina Luxe Properties"></label>
+          <label class="field-label"><span>UAE Phone / WhatsApp</span><input class="aos-input" name="phone" placeholder="+971 50 000 0000"></label>
+        </div>
+        <label class="field-label">
+          <span>Industry</span>
+          <select class="aos-input" name="industry">
+            <option value="Real Estate">Real Estate Brokerage / Developer</option>
+            <option value="Medical">Medical / Clinic</option>
+            <option value="Hospitality">Hospitality &amp; Hotels</option>
+            <option value="Restaurants">Restaurants &amp; F&amp;B</option>
+            <option value="Accounting">Accounting &amp; Advisory</option>
+            <option value="Other">Other Enterprise</option>
+          </select>
+        </label>
+        <label class="field-label">
+          <span>Notes / Requirements</span>
+          <textarea class="aos-input" name="message" placeholder="Tell us about your team size, +971 channels, or partnership goals..."></textarea>
+        </label>
+        <div id="enqAlert" class="alert-box" hidden></div>
+        <button type="submit" class="pub-btn pub-btn-primary full lg">Submit Request →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/public_site.js?v=20261227-phase4"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

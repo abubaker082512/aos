@@ -1,0 +1,34 @@
+/* Scoped read-only fields and updated-by metadata. */
+.tenant-app #uploaded_by_display[readonly], .tenant-app #updated_by_display[readonly] {
+  background: #f1f5f9; color:#46566c; cursor:not-allowed; border-color:#dbe4ed;
+}
+.tenant-app .form-hint { display:block; margin-top:5px; color:#687b91; font-size:12px; }
+.tenant-app .form-hint[hidden] { display:none; }
+.tenant-app .property-table th {white-space:nowrap;}
+.tenant-app .property-modal-card .form-grid label span,
+.tenant-app .property-modal-card .full-field > span {font-size:12px;}
+.tenant-app .property-modal-card .form-grid input,
+.tenant-app .property-modal-card .form-grid select,
+.tenant-app .property-modal-card .full-field textarea {font-size:14px;}
+.tenant-app .property-modal-card .form-grid label[hidden] {display:none !important;}
+.tenant-app #propertyModal .modal-close {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  min-width:42px;
+  min-height:42px;
+  padding:0;
+  border:1px solid #d7e1eb;
+  border-radius:12px;
+  background:#f5f8fb;
+  color:#53677b;
+  font-size:0;
+  font-weight:700;
+  line-height:1;
+}
+.tenant-app #propertyModal .modal-close:hover {background:#fff4f3;border-color:#e8b8b3;color:#bc4b45;transform:translateY(-1px);}
+.tenant-app #propertyModal .modal-close:focus-visible {outline:3px solid rgba(1,118,211,.35);outline-offset:2px;}

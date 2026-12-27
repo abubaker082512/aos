@@ -1,0 +1,60 @@
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="mobile-sidebar-toggle" data-mobile-sidebar-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="workspaceSidebar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="mobile-topbar-brand" aria-label="AgentOS">
+      <div class="brand-mark small" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 18.5 10.1 5h3.8L19 18.5h-3.8l-.9-2.7H9.6l-.9 2.7H5Zm5.6-5.7h2.8L12 8.6l-1.4 4.2Z"/></svg>
+      </div>
+      <span>AgentOS</span>
+    </div>
+    <span class="breadcrumb">{{ breadcrumb }}</span>
+  </div>
+  <div class="topbar-actions">
+    <span class="workspace-badge">Workspace</span>
+    <div class="tenant-notif-wrap" style="position:relative">
+      <button type="button" class="top-icon" id="tenantNotifBtn" aria-label="Workspace notifications" aria-haspopup="true" aria-expanded="false" style="position:relative">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6v-5a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 1 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
+        <span id="tenantNotifBadge" hidden style="position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#bf3b3b;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center">0</span>
+      </button>
+      <div id="tenantNotifMenu" class="tenant-account-menu" hidden style="width:320px;max-height:380px;overflow:auto;right:0;padding:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px;border-bottom:1px solid #edf1f5;margin-bottom:8px">
+          <strong style="font-size:12px;color:#0b1f3a">Notifications</strong>
+          <small id="tenantNotifCountLabel" style="font-size:10px;color:#687b91">Loading…</small>
+        </div>
+        <div id="tenantNotifList" style="display:grid;gap:6px;font-size:11px;color:#687b91">Loading…</div>
+      </div>
+    </div>
+    <div class="tenant-account" id="tenantAccount">
+      <button type="button" class="tenant-account-trigger" id="tenantAccountTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="tenantAccountMenu">
+        <span class="tenant-account-name">{{ user.full_name }}</span>
+        <span class="user-avatar small-avatar">{{ user.full_name[:1] | upper }}</span>
+        <svg class="tenant-account-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="tenant-account-menu" id="tenantAccountMenu" role="menu" hidden>
+        <div class="tenant-account-heading">
+          <span class="tenant-account-avatar">{{ user.full_name[:1] | upper }}</span>
+          <div><strong>{{ user.full_name }}</strong><small>{{ user.role_name or user.role or 'Team member' }} · {{ tenant.business_name }}</small></div>
+        </div>
+        <div class="tenant-menu-label">APPEARANCE</div>
+        <div class="tenant-theme-picker" role="group" aria-label="Appearance preference">
+          <button type="button" data-tenant-theme="light" aria-pressed="false">Light</button>
+          <button type="button" data-tenant-theme="dark" aria-pressed="false">Dark</button>
+        </div>
+        <div class="tenant-account-divider"></div>
+        {% set role_code = (user.role_code or user.role or '') | upper %}
+        {% if role_code == 'OWNER' or 'users.view' in (user.permissions or []) %}
+        <a role="menuitem" class="tenant-account-menu-link" href="/t/{{ tenant.slug }}/users">Users &amp; access <span aria-hidden="true">↗</span></a>
+        {% endif %}
+        {% if role_code == 'OWNER' or 'roles.view' in (user.permissions or []) %}
+        <a role="menuitem" class="tenant-account-menu-link" href="/t/{{ tenant.slug }}/roles">Roles &amp; permissions <span aria-hidden="true">↗</span></a>
+        {% endif %}
+        <div class="tenant-account-divider"></div>
+        <button type="button" role="menuitem" class="tenant-account-logout" id="tenantProfileLogout">Sign out <span aria-hidden="true">→</span></button>
+        <p class="tenant-menu-note" id="tenantProfileStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</header>
+<script src="/static/js/mobile_sidebar.js?v=20261110-left-menu1"></script>

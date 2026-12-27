@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Agent Guide · AgentOS Platform</title>
+  <link rel="stylesheet" href="/static/css/platform.css?v=20261020-close-cross1">
+  <link rel="stylesheet" href="/static/css/platform_mobile_sidebar.css?v=20261110-left-menu1">
+  <link rel="stylesheet" href="/static/css/platform_guide.css?v=20261024-guide-publish2">
+</head>
+<body class="app-shell">
+  <aside class="sidebar" id="workspaceSidebar" data-mobile-breakpoint="800">
+    <div class="sidebar-brand">
+      <div class="brand-mark small"><span>A</span></div>
+      <div><b>AgentOS</b><small>Platform Console</small></div>
+    </div>
+    <nav>
+      <a class="nav-item" href="/platform"><span class="icon">⌂</span><span>Overview</span></a>
+      <a class="nav-item active" href="/platform/guides" aria-current="page"><span class="icon">✎</span><span>Agent Guide</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="admin-chip">
+        <div class="avatar">{{ admin.full_name[:1] }}</div>
+        <div><b>{{ admin.full_name }}</b><small>{{ admin.role }}</small></div>
+      </div>
+      <button class="logout-link" id="guideLogout" type="button">Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <button type="button" class="mobile-sidebar-toggle" data-mobile-sidebar-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="workspaceSidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div><p class="breadcrumb">AgentOS / Platform / <span>Agent Guide</span></p><h1>Guide Publishing</h1></div>
+      <div class="top-actions"><span class="status-dot"><i></i> Platform-wide</span><a class="btn secondary" href="/platform">Back to overview</a></div>
+    </header>
+    <main class="content platform-guide-page">
+      <div class="guide-banner">
+        <div><span class="eyebrow">SHARED AGENT INSTRUCTIONS</span><h2>Agent Guide</h2><p>Draft, review, and publish the instructions used by AgentOS across every tenant.</p></div>
+        <span id="guideActiveBadge" class="guide-active-badge">Loading active guide…</span>
+      </div>
+      <div class="guide-notice"><strong>Publishing affects all tenants.</strong> The guide shapes model behavior but does not grant tool access or override tenant data, permissions, or safety checks. Changes apply to new Brain requests immediately unless an explicit <code>AGENTOS_SHARED_GUIDE_PATH</code> filesystem override is configured.</div>
+      <div class="guide-workspace">
+        <section class="panel guide-card">
+          <div class="panel-head"><div><h3>Create a guide draft</h3><p>Upload Markdown or text, then review before publishing.</p></div></div>
+          <form id="platformGuideForm" class="guide-form">
+            <label class="guide-file-label">Load a .md or .txt file<input id="platformGuideFile" type="file" accept=".md,.txt,text/markdown,text/plain"></label>
+            <label>Version name<input id="platformGuideFileName" maxlength="255" value="UNIFIED_AGENT_GUIDE.md" required></label>
+            <label>Guide content<textarea id="platformGuideContent" rows="18" maxlength="22000" required placeholder="Write the shared AgentOS instructions…"></textarea></label>
+            <div class="guide-form-footer"><small>Maximum 22,000 characters. Saving creates a draft; it does not change the active guide.</small><button id="saveGuideDraft" class="btn primary" type="submit">Save draft</button></div>
+          </form>
+          <div id="platformGuideMessage" class="guide-message" role="status" aria-live="polite"></div>
+        </section>
+        <section class="panel guide-card">
+          <div class="panel-head"><div><h3>Active instructions</h3><p id="platformGuideActiveMeta">The guide currently loaded by the Brain.</p></div><div class="guide-heading-actions"><button id="copyActiveGuide" class="btn secondary" type="button">Edit as draft</button><button id="refreshPlatformGuides" class="btn secondary" type="button">Refresh</button></div></div>
+          <pre id="platformGuideActiveContent" class="guide-active-content">Loading guide…</pre>
+        </section>
+      </div>
+      <section class="panel guide-history-card">
+        <div class="panel-head"><div><h3>Guide versions</h3><p>Published versions are retained so a prior version can be restored.</p></div></div>
+        <div id="platformGuideVersions" class="guide-versions"><p class="empty-mini">Loading guide versions…</p></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast-wrap" id="toasts"></div>
+  <script src="/static/js/mobile_sidebar.js?v=20261110-left-menu1"></script>
+  <script src="/static/js/platform_guide.js?v=20261024-guide-publish2"></script>
+</body>
+</html>

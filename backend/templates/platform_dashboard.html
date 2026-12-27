@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentOS Platform</title><link rel="stylesheet" href="/static/css/platform.css?v=20261020-close-cross1"><link rel="stylesheet" href="/static/css/platform_access.css?v=20260922-phase2e"><link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1"><link rel="stylesheet" href="/static/css/platform_mobile_sidebar.css?v=20261110-left-menu1"></head>
+<body class="app-shell">
+<aside class="sidebar" id="workspaceSidebar" data-mobile-breakpoint="800">
+  <div class="sidebar-brand"><div class="brand-mark small"><span>A</span></div><div><b>AgentOS</b><small>Platform Console</small></div></div>
+  <nav>
+    <button class="nav-item active" data-view="dashboard"><span class="icon">⌂</span><span>Overview</span></button>
+    <button class="nav-item" data-view="tenants"><span class="icon">▦</span><span>Tenants</span><span class="nav-count" id="tenantCountBadge">0</span></button>
+    <button class="nav-item" data-view="provisioning"><span class="icon">◫</span><span>Provisioning</span></button>
+    <a class="nav-item" href="/platform/guides"><span class="icon">✎</span><span>Agent Guide</span></a>
+    <button class="nav-item" data-view="audit"><span class="icon">≡</span><span>Audit Logs</span></button>
+    <button class="nav-item" data-view="settings"><span class="icon">⚙</span><span>Platform Settings</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="admin-chip"><div class="avatar">{{ admin.full_name[:1] }}</div><div><b>{{ admin.full_name }}</b><small>{{ admin.role }}</small></div></div><button class="logout-link" id="logoutBtn">Sign out</button></div>
+</aside>
+<div class="main-area">
+<header class="topbar"><button type="button" class="mobile-sidebar-toggle" data-mobile-sidebar-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="workspaceSidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div><p class="breadcrumb">AgentOS / <span id="crumb">Overview</span></p><h1 id="pageTitle">Platform Overview</h1></div><div class="top-actions"><span class="status-dot"><i></i> Platform healthy</span><button class="btn primary" id="newTenantTop">+ New tenant</button></div></header>
+<main class="content">
+<section class="view active" id="view-dashboard">
+  <div class="hero-panel"><div><span class="eyebrow blue">SUPER ADMIN CONTROL CENTER</span><h2>Good to see you, {{ admin.full_name.split(' ')[0] }}.</h2><p>Manage tenant onboarding, database isolation and platform health from one place.</p></div><button class="btn white" id="newTenantHero">Create tenant</button></div>
+  <div class="metric-grid" id="metricGrid"></div>
+  <div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h3>Recent tenants</h3><p>Latest businesses added to AgentOS</p></div><button class="link-btn" data-open-view="tenants">View all</button></div><div id="recentTenants"></div></section><section class="panel"><div class="panel-head"><div><h3>Provisioning activity</h3><p>Latest database operations</p></div></div><div id="recentJobs"></div></section></div>
+</section>
+<section class="view" id="view-tenants">
+  <div class="toolbar"><div class="search-box"><span>⌕</span><input id="tenantSearch" placeholder="Search business, slug or owner email"></div><select id="statusFilter"><option value="">All statuses</option><option>ACTIVE</option><option>PENDING</option><option>SUSPENDED</option><option>ARCHIVED</option></select><select id="industryFilter"><option value="">All industries</option></select><button class="btn primary" id="newTenantBtn">+ New tenant</button></div>
+  <section class="panel table-panel"><div class="panel-head"><div><h3>Tenant directory</h3><p>Every customer registered in the master database</p></div><span class="table-count" id="tenantTableCount"></span></div><div class="table-wrap"><table><thead><tr><th>Business</th><th>Industry</th><th>Owner</th><th>Plan</th><th>Status</th><th>Database</th><th>Created</th><th></th></tr></thead><tbody id="tenantRows"></tbody></table></div></section>
+</section>
+<section class="view" id="view-provisioning"><section class="panel"><div class="panel-head"><div><h3>Tenant database provisioning</h3><p>Each tenant receives an isolated PostgreSQL database.</p></div></div><div id="jobsTable"></div></section></section>
+<section class="view" id="view-audit"><section class="panel"><div class="panel-head"><div><h3>Platform audit log</h3><p>Administrative actions recorded in the master database.</p></div></div><div id="auditTable"></div></section></section>
+<section class="view" id="view-settings">
+  <section class="panel" style="margin-bottom:18px">
+    <div class="panel-head"><div><span class="eyebrow blue">GLOBAL CONFIGURATION</span><h3>Platform Settings</h3><p>Manage default AI provider policies, UAE compliance calling hours, and global platform preferences.</p></div></div>
+    <form id="platformSettingsForm" style="display:grid;gap:14px">
+      <div class="form-grid">
+        <label>Platform Name<input id="psPlatformName" maxlength="120" value="AgentOS"></label>
+        <label>Support Email<input id="psSupportEmail" type="email" maxlength="200" value="support@agentos.com"></label>
+        <label>Default Country<input id="psCountry" maxlength="100" value="UAE"></label>
+        <label>Default Timezone<input id="psTimezone" maxlength="100" value="Asia/Dubai"></label>
+        <label>Default AI Provider<select id="psAiProvider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="ollama">Ollama (Local)</option></select></label>
+        <label>Default AI Model<input id="psAiModel" maxlength="120" value="gemini-2.5-flash"></label>
+        <label>UAE Calling Window Start<input id="psCallStart" type="time" value="09:00"></label>
+        <label>UAE Calling Window End<input id="psCallEnd" type="time" value="18:00"></label>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <label class="check-row" style="margin:0"><input type="checkbox" id="psDncr" checked><span><b>Enforce UAE DNCR compliance</b><small>Require opt-in/DNCR checks on outbound campaigns.</small></span></label>
+        <label class="check-row" style="margin:0"><input type="checkbox" id="psByon" checked><span><b>Enable BYON client onboarding</b><small>Allow tenants to bind their own +971 Voice &amp; WhatsApp numbers.</small></span></label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;align-items:center">
+        <span id="psStatusMsg" style="font-size:12px;color:#18864b"></span>
+        <button type="submit" class="btn primary">Save platform settings</button>
+      </div>
+    </form>
+  </section>
+  <section class="panel table-panel">
+    <div class="panel-head"><div><span class="eyebrow blue">BYON CHANNEL REGISTRY</span><h3>Connected Tenant Phone Numbers &amp; Channels</h3><p>All tenant-owned Voice, WhatsApp, and Website Widget integrations registered across workspaces.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Tenant</th><th>Channel</th><th>Provider</th><th>Phone Number</th><th>Status</th><th>Updated</th></tr></thead><tbody id="platformChannelsRows"><tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">Loading channels…</td></tr></tbody></table></div>
+  </section>
+</section>
+</main></div>
+
+<div class="modal-backdrop" id="tenantModal"><div class="modal wide"><div class="modal-head"><div><span class="eyebrow blue">TENANT ONBOARDING</span><h2>Create a new tenant</h2><p>Register the business in Master DB and optionally provision its isolated database.</p></div><button class="modal-close" data-close-modal aria-label="Close form">Close</button></div><form id="tenantForm"><div class="form-section"><h4>Business</h4><div class="form-grid"><label>Business name<input name="business_name" required placeholder="Apex Realty"></label><label>Workspace slug<input name="slug" required placeholder="apex-realty"></label><label>Industry<select name="industry_code" id="createIndustry" required></select></label><label>Subscription plan<select name="plan_code" id="createPlan"></select></label></div></div><div class="form-section"><h4>Owner information</h4><div class="form-grid"><label>Owner name<input name="owner_name" required></label><label>Owner email<input name="owner_email" type="email" required></label><label>Owner phone<input name="owner_phone"></label><label>Company email<input name="company_email" type="email"></label><label>Company phone<input name="company_phone"></label><label>Country<input name="country" placeholder="UAE"></label><label>City<input name="city" placeholder="Dubai"></label><label>Timezone<input name="timezone" value="Asia/Dubai"></label></div></div><div class="form-section"><h4>Access policy</h4><div class="form-grid"><label>Owner password<input name="owner_password" type="password" minlength="8" placeholder="Minimum 8 characters"><small>Used only to create/reset the tenant Owner login. It is never stored in Master DB.</small></label><label>Maximum active users<input name="user_limit_override" type="number" min="1" placeholder="Use plan default"><small>Owner counts toward this limit. Leave blank to use the selected plan limit.</small></label></div></div><label class="check-row"><input type="checkbox" name="provision_now" checked><span><b>Provision tenant database now</b><small>Create a dedicated PostgreSQL database and common tenant schema after registration.</small></span></label><label>Internal notes<textarea name="notes" rows="3" placeholder="Optional notes for platform administrators"></textarea></label><div class="modal-actions"><button type="button" class="btn secondary" data-close-modal>Cancel</button><button class="btn primary" type="submit">Create tenant</button></div><div id="tenantFormError" class="form-error"></div></form></div></div>
+
+<div class="drawer-backdrop" id="tenantDrawer"><aside class="drawer"><div class="drawer-head"><div><span class="eyebrow blue">TENANT PROFILE</span><h2 id="drawerTitle">Tenant</h2></div><button class="modal-close" data-close-drawer aria-label="Close tenant profile">Close</button></div><div id="drawerBody"></div></aside></div>
+<div class="toast-wrap" id="toasts"></div>
+<script src="/static/js/password_visibility.js?v=20261110-eye1"></script><script src="/static/js/mobile_sidebar.js?v=20261110-left-menu1"></script><script src="/static/js/platform.js?v=20261024-guide-publish2"></script></body></html>

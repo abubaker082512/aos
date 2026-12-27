@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulk Lead Import · {{ tenant.business_name }} · AgentOS</title>
+  <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
+  <link rel="stylesheet" href="/static/css/property_import.css?v=20261016-import-row-view1">
+  <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_unified_professional.css?v=20261020-close-cross1">
+  <link rel="stylesheet" href="/static/css/tenant_profile.css?v=20261014-profile1">
+  <link rel="stylesheet" href="/static/css/tenant_readability.css?v=20261014-readability1">
+  <link rel="stylesheet" href="/static/css/lead_import.css?v=20261018-leadimport1">
+</head>
+{% set active_page = 'leads' %}
+{% set breadcrumb = 'Workspace / Sales / Leads / Bulk Import' %}
+<body class="tenant-app" data-tenant-slug="{{ tenant.slug }}">
+  {% include "_tenant_sidebar.html" %}
+  <main class="main-shell">
+    {% include "_tenant_topbar.html" %}
+    <div class="content property-import-page lead-import-page">
+      <section class="page-heading property-import-heading">
+        <div>
+          <span class="eyebrow blue">SALES CRM</span>
+          <h1>Bulk lead import</h1>
+          <p>Import lead details from one Excel workbook, review validation, then add valid rows to your leads.</p>
+        </div>
+        <div class="heading-actions">
+          <a class="btn btn-secondary compact" href="/t/{{ tenant.slug }}/leads">← Leads</a>
+        </div>
+      </section>
+
+      <section class="import-step-grid">
+        <article><span>1</span><div><strong>Download</strong><p>Get the Leads.xlsx workbook with the right columns and field guide.</p></div></article>
+        <article><span>2</span><div><strong>Prepare</strong><p>Enter one lead per row. Full Name is required; the other fields are optional.</p></div></article>
+        <article><span>3</span><div><strong>Validate</strong><p>Review required fields, values and duplicate phone numbers before importing.</p></div></article>
+        <article><span>4</span><div><strong>Import</strong><p>Confirm to add valid rows to this workspace's leads.</p></div></article>
+      </section>
+
+      <section class="import-layout">
+        <article class="panel import-panel">
+          <div class="panel-head">
+            <div><span class="eyebrow blue">NEW IMPORT</span><h2>Upload lead workbook</h2></div>
+            <span class="format-badge">.xlsx only</span>
+          </div>
+          <form id="leadImportForm" class="import-form">
+            <label>
+              <span>Import name *</span>
+              <input id="leadImportName" maxlength="120" placeholder="October lead list" required>
+            </label>
+            <label class="upload-drop" id="leadUploadDrop">
+              <input id="leadImportFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+              <strong>Select a Leads.xlsx workbook</strong>
+              <span>Excel workbook only. ZIP files and images are not used for lead imports.</span>
+              <small id="leadSelectedFileName">No file selected</small>
+            </label>
+            <button class="btn btn-primary" type="submit" id="previewLeadImportButton">Upload & validate</button>
+          </form>
+          <div id="leadImportMessage" class="inline-message" hidden></div>
+        </article>
+
+        <aside class="panel package-guide lead-template-guide">
+          <div class="panel-head">
+            <div><span class="eyebrow blue">EXCEL TEMPLATE</span><h2>Lead columns</h2></div>
+          </div>
+          <div class="lead-template-copy">
+            <p><strong>Required:</strong> Full Name</p>
+            <p><strong>Optional:</strong> Phone, Email, Lead Source, Stage Code, Purpose, Preferred Area, Property Type, Bedrooms, Currency, Budget Min, Budget Max and Notes.</p>
+            <p>Stage Code uses values such as NEW, QUALIFIED or VIEWING. Purpose accepts SALE or RENT. Phone numbers already on an active lead are flagged.</p>
+            <button class="btn btn-primary" type="button" id="downloadLeadTemplateButton">Download Excel template</button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="leadPreviewSection" class="panel import-preview" hidden>
+        <div class="panel-head">
+          <div><span class="eyebrow blue">VALIDATION PREVIEW</span><h2 id="leadPreviewTitle">Review leads</h2></div>
+          <button class="btn btn-primary compact" id="commitLeadImportButton" type="button" disabled>Import valid leads</button>
+        </div>
+        <div class="preview-stat-grid lead-preview-stats">
+          <article><span>Total rows</span><strong id="leadPreviewTotal">0</strong></article>
+          <article><span>Valid</span><strong id="leadPreviewValid">0</strong></article>
+          <article><span>Invalid</span><strong id="leadPreviewInvalid">0</strong></article>
+        </div>
+        <div class="lead-preview-table table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Excel row</th><th>Full name</th><th>Phone</th><th>Email</th><th>Stage</th><th>Validation</th></tr></thead>
+            <tbody id="leadPreviewRows"></tbody>
+          </table>
+        </div>
+        <div class="import-commit-bar lead-import-commit-bar">
+          <div><strong id="leadCommitSummary">Review the rows before importing.</strong><span>Only valid rows are added. Invalid rows remain in your workbook so you can correct and upload them again.</span></div>
+          <button class="btn btn-primary" id="commitLeadImportButtonSticky" type="button" disabled>Import valid leads</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/static/js/lead_import.js?v=20261018-leadimport1"></script>
+  <script defer src="/static/js/tenant_profile.js?v=20261014-profile1"></script>
+</body>
+</html>

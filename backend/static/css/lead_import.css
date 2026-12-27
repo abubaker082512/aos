@@ -1,0 +1,18 @@
+.lead-template-copy{padding:18px 20px 20px}
+.lead-template-copy p{margin:0 0 12px;color:#6f8298;font-size:12px;line-height:1.6}
+.lead-template-copy p strong{color:#294863}
+.lead-template-copy .btn{width:100%;margin-top:4px}
+.lead-preview-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lead-preview-table{max-height:520px;overflow:auto;padding:0 20px}
+.lead-preview-table .data-table{min-width:900px}
+.lead-import-row-status{display:inline-block;max-width:360px;padding:5px 8px;border-radius:8px;font-size:11px;line-height:1.45;white-space:normal}
+.lead-import-row-status.valid{background:#eaf8f1;color:#1c754b}
+.lead-import-row-status.invalid{background:#fff2f1;color:#a33c3c}
+.lead-import-commit-bar{margin-top:12px}
+.lead-import-commit-bar .btn{white-space:nowrap}
+@media(max-width:700px){
+  .lead-preview-stats{grid-template-columns:1fr}
+  .lead-preview-table{padding:0 12px}
+  .lead-import-commit-bar{align-items:flex-start;flex-direction:column}
+  .lead-import-commit-bar .btn{width:100%}
+}

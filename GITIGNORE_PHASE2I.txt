@@ -1,0 +1,3 @@
+# Phase 2I runtime uploads
+storage/property_imports/
+storage/media/

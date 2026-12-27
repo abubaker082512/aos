@@ -1,0 +1,20 @@
+/* Leads-only refinement: no application logic changes */
+.tenant-app .lead-page-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tenant-app .lead-page-actions .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.tenant-app #leadRows td {font-size:clamp(13px,.25vw + 12px,14px);vertical-align:middle;line-height:1.45;padding-block:13px}
+.tenant-app #leadRows .table-strong,.tenant-app #leadRows .lead-requirement-text {font-size:clamp(13px,.2vw + 12.5px,14px);font-weight:650;color:#193454;display:block}
+.tenant-app #leadRows small {display:block;color:#8290a4;font-size:12px;margin-top:4px}
+.tenant-app #leadRows .lead-updated {white-space:nowrap;color:#475e77;font-variant-numeric:tabular-nums}
+.tenant-app .lead-stage {display:inline-flex;align-items:center;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700;white-space:nowrap;background:#edf1f5;color:#526074}
+.tenant-app .lead-stage-new {background:#e9f6ee;color:#217346}.tenant-app .lead-stage-qualified{background:#eaf1ff;color:#315fba}.tenant-app .lead-stage-viewing{background:#fff1dd;color:#95611b}.tenant-app .lead-stage-won{background:#e2f6e9;color:#167c44}
+.tenant-app .lead-icon-action{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #d9e4ef;background:#fff;border-radius:8px;color:#2170b9;margin-right:5px;cursor:pointer;padding:0;vertical-align:middle}
+.tenant-app .lead-icon-action svg{width:15px;height:15px}.tenant-app .lead-icon-action:hover{background:#eef6ff;border-color:#aac9e4}.tenant-app .lead-icon-action.danger{color:#cb5050}.tenant-app .lead-icon-action.danger:hover{background:#fff0f0;border-color:#ecc2c2}
+.tenant-app .sales-content .table-wrap{overflow-x:auto;max-width:100%}.tenant-app .sales-content .data-table{min-width:1160px}
+.tenant-app #leadRows .actions-cell{white-space:nowrap;min-width:92px}
+.tenant-app .lead-phone-row{display:grid;grid-template-columns:minmax(132px,.9fr) minmax(0,1.4fr);gap:8px;align-items:center;width:100%}
+.tenant-app .lead-phone-row select,.tenant-app .lead-phone-row input{min-width:0;width:100%}
+.tenant-app .lead-phone-error{display:block;min-height:0;margin-top:5px;color:#c43d3d;font-size:12px;line-height:1.35}
+.tenant-app #leadPhone.invalid{border-color:#cf4444;box-shadow:0 0 0 2px rgba(207,68,68,.1)}
+@media (max-width:760px){.tenant-app .sales-content .data-table{min-width:1160px}.tenant-app .lead-page-actions{width:100%;margin-top:14px}.tenant-app .lead-page-actions .btn{flex:1}}
+
+.tenant-app .property-toolbar #leadRefresh.lead-refresh-icon{display:inline-flex;align-items:center;justify-content:center;justify-self:end;width:40px!important;height:40px;min-width:40px;padding:0;border:1px solid #d8e3ef;border-radius:9px;background:#fff;color:#1269b2;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}.tenant-app .property-toolbar #leadRefresh.lead-refresh-icon svg{display:block;width:18px;height:18px;flex:0 0 18px}.tenant-app .property-toolbar #leadRefresh.lead-refresh-icon:hover{background:#f0f7ff;border-color:#a9c7e4;color:#0b5cab}.tenant-app .property-toolbar #leadRefresh.lead-refresh-icon:focus-visible{outline:3px solid rgba(1,118,211,.25);outline-offset:2px}

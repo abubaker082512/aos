@@ -1,0 +1,191 @@
+/* AgentOS tenant accessibility & responsive layer — additive, no data/behavior changes. */
+:root { --agentos-body-size: 14px; --agentos-heading-size: clamp(2rem, 1.5vw + 1rem, 2.35rem); }
+html { font-size: 16px; -webkit-text-size-adjust:100%; }
+body.tenant-app { font-size: var(--agentos-body-size); line-height:1.55; }
+.tenant-app .nav-item { font-size: 14px !important; min-height:42px; height:auto; }
+.tenant-app .nav-section, .tenant-app .eyebrow, .tenant-app .workspace-badge, .tenant-app .environment-badge { font-size: 11px !important; }
+.tenant-app .sidebar-brand strong { font-size: 20px !important; }
+.tenant-app .sidebar-brand span,.tenant-app .tenant-switcher span,.tenant-app .user-mini span { font-size:12px !important; }
+.tenant-app .tenant-switcher strong,.tenant-app .user-mini strong { font-size:14px !important; }
+.tenant-app .breadcrumb,.tenant-app .top-user,.tenant-app .page-heading p { font-size:13px !important; }
+.tenant-app .page-heading h1 { font-size:var(--agentos-heading-size) !important;line-height:1.2; }
+.tenant-app :is(button,input,select,textarea) { font-size: 14px; }
+.tenant-app :is(input,select,textarea) { min-height: 40px; }
+.tenant-app :is(button,a,input,select,textarea):focus-visible { outline:3px solid #1976d2 !important;outline-offset:2px; }
+.tenant-app .content { max-width: 1800px; width:100%; padding:clamp(18px,2vw,36px) !important; }
+.tenant-app .panel { min-width:0; }
+.tenant-app .data-table { font-size:13px !important; }
+.tenant-app .data-table :is(td,th) { padding:11px 10px; line-height:1.45; vertical-align:middle; }
+.tenant-app .data-table th { font-size:11px !important;letter-spacing:.035em; }
+.tenant-app .data-table :is(small,span) { font-size:11px; }
+.tenant-app .property-main strong,.tenant-app .table-strong { font-size:13px !important; }
+.tenant-app .property-main span {font-size:11px !important;}
+.tenant-app :is(.metric-card span,.dashboard-kpi span,.property-stat-grid span,.property-stat-grid article span,.status-pill,.property-status,.workspace-profile span,.health-grid span,.phase-item small,.lead-card small,.lead-card p,.pipeline-head span,.summary-list dt,.summary-list dd,.quick-action span,.quick-action strong,.dashboard-plan,.attention-list span,.attention-list strong,.dashboard-welcome p,.row-action,.pipeline-head strong) { font-size:clamp(11px, .7vw, 13px) !important;line-height:1.4; }
+.tenant-app .metric-card strong,.tenant-app .dashboard-kpi strong {font-size:clamp(22px,1.6vw,28px) !important;}
+.tenant-app .table-wrap { width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch; }
+.tenant-app .property-toolbar { gap:10px; }
+.tenant-app .property-stat-grid {gap:14px;}
+.tenant-app .actions-cell { white-space:nowrap; }
+.tenant-app .actions-cell .icon-row-action { vertical-align:middle; display:inline-flex; align-items:center;justify-content:center; width:32px; height:32px; min-width:32px; padding:0; margin:0 3px 0 0; border:1px solid #dbe5ef; border-radius:9px; background:#fff; color:#1f6cb0; cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease; }
+.tenant-app .actions-cell .icon-row-action svg { width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round; }
+.tenant-app .actions-cell .icon-row-action:hover {background:#eef6ff;border-color:#9ec4ea; transform:translateY(-1px);} 
+.tenant-app .actions-cell .icon-row-action.danger { color:#bd3737; }
+.tenant-app .actions-cell .icon-row-action.danger:hover {background:#fff3f2;border-color:#e7b2ad;}
+.tenant-app .actions-cell .icon-row-action:focus-visible { outline-offset:2px; }
+.tenant-app .modal-card {max-width:min(95vw,1000px);max-height:92dvh;overflow:auto;}
+@media(min-width:1600px){
+ .tenant-app {grid-template-columns:280px minmax(0,1fr) !important;}
+ .tenant-app .content {padding:40px !important;}
+ .tenant-app .data-table {font-size:15px !important;}
+ .tenant-app .data-table th {font-size:13px !important;}
+}
+@media(max-width:1150px){
+ .tenant-app {grid-template-columns:220px minmax(0,1fr) !important;}
+ .tenant-app .content {padding:20px !important;}
+ .tenant-app .property-toolbar {display:flex !important;flex-wrap:wrap !important;}
+ .tenant-app .property-toolbar .search-box {flex:1 1 100%;min-width:0;}
+ .tenant-app .property-toolbar :is(select,button) {flex:1 1 135px;}
+ .tenant-app .metric-grid,.tenant-app .property-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+ .tenant-app .dashboard-grid {grid-template-columns:minmax(0,1fr) !important;}
+}
+@media(max-width:760px){
+ .tenant-app {display:block !important;}
+ .tenant-app .sidebar {position:relative !important; height:auto !important;max-height:none !important;padding:10px 12px !important;overflow:visible !important;}
+ .tenant-app .sidebar-brand {padding:3px 4px 8px;}
+ .tenant-app .tenant-switcher {margin:4px 0 8px;}
+ .tenant-app .nav-list {display:flex !important;gap:6px;overflow-x:auto !important;overflow-y:hidden !important;padding:6px 0 !important;flex-wrap:nowrap;min-height:50px;}
+ .tenant-app .nav-list .nav-section {display:none;}
+ .tenant-app .nav-item {flex:0 0 auto;min-height:42px;white-space:nowrap;}
+ .tenant-app .sidebar-footer {display:none;}
+ .tenant-app .topbar {height:auto;min-height:58px;padding:10px 16px !important;gap:8px;flex-wrap:wrap;position:relative;}
+ .tenant-app .top-user {padding-left:8px;}
+ .tenant-app .content {padding:16px !important;}
+ .tenant-app .page-heading {flex-wrap:wrap;gap:12px;}
+ .tenant-app .heading-actions {display:flex;flex-wrap:wrap;gap:8px;}
+ .tenant-app .panel {padding:14px;}
+ .tenant-app .metric-grid,.tenant-app .property-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+ .tenant-app .property-table {min-width:850px;}
+ .tenant-app .modal-card {width:calc(100vw - 20px);}
+ .tenant-app .form-grid.two {grid-template-columns:1fr !important;}
+}
+@media(max-width:420px){
+ .tenant-app .property-stat-grid,.tenant-app .metric-grid {grid-template-columns:1fr 1fr !important;gap:8px;}
+ .tenant-app .page-heading h1 {font-size:27px !important;}
+}
+@media(prefers-reduced-motion:reduce){ .tenant-app * { scroll-behavior:auto !important;transition-duration:.01ms !important;} }
+
+.tenant-app .refined-property-table { min-width: 1260px; }
+
+/* Mobile uses a left drawer rather than the former horizontal navigation strip. */
+@media(max-width:760px){
+ .tenant-app .sidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(86vw,320px)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;padding:18px 14px 12px!important;overflow:hidden!important;z-index:1200;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 18px 50px rgba(10,30,52,.2)}
+ .tenant-app.mobile-sidebar-open .sidebar{transform:translateX(0)}
+ .tenant-app .sidebar-brand{flex:0 0 auto;padding:3px 6px 16px}
+ .tenant-app .nav-list{display:flex!important;flex:1 1 auto;flex-direction:column!important;align-items:stretch;gap:0;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;padding:2px 4px 12px!important;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+ .tenant-app .nav-list .nav-section{display:block!important}
+ .tenant-app .nav-list .nav-item{flex:0 0 auto;width:100%;white-space:nowrap}
+ .tenant-app .sidebar-footer{display:flex!important;flex:0 0 auto}
+ .tenant-app .mobile-sidebar-toggle{display:inline-flex!important}
+ .tenant-app .mobile-topbar-brand{display:inline-flex!important;align-items:center;gap:8px;min-width:0;color:#153553;font-size:16px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+ .tenant-app .mobile-topbar-brand .brand-mark{flex:0 0 38px}
+ .tenant-app .mobile-topbar-brand .brand-mark svg{width:23px}
+ .tenant-app .topbar{position:sticky!important;top:0;z-index:110;height:58px;min-height:58px;padding:8px 14px!important;gap:8px;flex-wrap:nowrap}
+ .tenant-app .topbar-left{display:flex;align-items:center;gap:9px;min-width:0}
+ .tenant-app .topbar-left .breadcrumb{display:none!important}
+ body.mobile-sidebar-open{overflow:hidden}
+}
+.tenant-app .listing-main { gap:4px; }
+.tenant-app .listing-title { display:block; font-weight:700; color:#16324f; }
+.tenant-app .listing-ref { display:block; color:#7d91a7; }
+.tenant-app .listing-meta { color:#3f5873; }
+.tenant-app .purpose-badge { display:inline-flex; align-items:center; padding:5px 10px; border-radius:999px; font-size:11px !important; font-weight:700; line-height:1; background:#eef4fb; color:#295786; }
+.tenant-app .purpose-badge.sale { background:#eef7ee; color:#2b6d39; }
+.tenant-app .purpose-badge.rent { background:#eef4fb; color:#295786; }
+.tenant-app .property-toolbar { display:grid; grid-template-columns:minmax(260px,1.6fr) repeat(4, minmax(150px, 0.6fr)); align-items:center; }
+.tenant-app .property-toolbar .search-box { min-width: 0; }
+.tenant-app .property-toolbar select, .tenant-app .property-toolbar button { width:100%; }
+.tenant-app .actions-cell { min-width: 120px; }
+@media(min-width:1600px){
+ .tenant-app .content {padding:34px !important;}
+ .tenant-app .data-table {font-size:14px !important;}
+ .tenant-app .data-table th {font-size:11px !important;}
+}
+@media(max-width:1150px){
+ .tenant-app .property-toolbar {grid-template-columns:1fr 1fr; }
+ .tenant-app .property-toolbar .search-box {grid-column:1 / -1;}
+ .tenant-app .refined-property-table {min-width:1180px;}
+}
+@media(max-width:760px){
+ .tenant-app .property-toolbar {grid-template-columns:1fr; }
+ .tenant-app .refined-property-table {min-width:1100px;}
+}
+
+
+/* 2026-10-14 refined property listing presentation */
+:root { --agentos-body-size: clamp(14px, 0.18vw + 13.25px, 14.75px); }
+.tenant-app .content.properties-content { max-width: 1680px; }
+.tenant-app .breadcrumb,.tenant-app .top-user,.tenant-app .page-heading p { font-size:13.5px !important; }
+.tenant-app .data-table { font-size:13.5px !important; }
+.tenant-app .data-table th { font-size:11.5px !important; }
+.tenant-app .property-toolbar { display:grid; grid-template-columns:minmax(270px,1.8fr) repeat(3,minmax(165px,.7fr)) auto; align-items:center; gap:12px; }
+.tenant-app .property-toolbar .search-box { min-width:0; }
+.tenant-app .property-toolbar :is(select,button) { width:100%; }
+.tenant-app .refined-property-table { min-width:1240px; }
+.tenant-app .refined-property-table .listing-title { display:block; font-size:14.5px !important; font-weight:700; color:#18324f; line-height:1.35; }
+.tenant-app .refined-property-table .listing-ref { display:block; font-size:11.5px !important; color:#7f91a6; margin-top:2px; }
+.tenant-app .refined-property-table .listing-meta { font-size:12.9px !important; color:#47607a; line-height:1.45; }
+.tenant-app .refined-property-table .table-strong { display:block; font-size:13.5px !important; line-height:1.35; }
+.tenant-app .refined-property-table small { display:block; font-size:11.7px !important; color:#7f91a6; margin-top:2px; line-height:1.35; }
+.tenant-app .refined-property-table .uploaded-by { white-space:nowrap; }
+.tenant-app .purpose-badge { display:inline-flex; align-items:center; justify-content:center; min-width:72px; padding:5px 10px; border-radius:999px; font-size:11px !important; font-weight:700; line-height:1; }
+.tenant-app .purpose-badge.sale { background:#eef7ee; color:#2c6d3b; }
+.tenant-app .purpose-badge.rent { background:#eef5fd; color:#2b5f92; }
+.tenant-app .actions-cell { min-width:110px; text-align:center; }
+.tenant-app .actions-cell .icon-row-action { width:30px; height:30px; min-width:30px; margin:0 2px; border-radius:8px; border:1px solid #d8e3ee; background:#fff; color:#2a6ba2; transition:background .15s ease,border-color .15s ease,transform .15s ease; }
+.tenant-app .actions-cell .icon-row-action svg { width:14px; height:14px; stroke-width:1.8; }
+.tenant-app .actions-cell .icon-row-action:hover { background:#f2f8fe; border-color:#bad0e6; transform:translateY(-1px); }
+.tenant-app .actions-cell .icon-row-action.danger { color:#d34f4f; }
+.tenant-app .actions-cell .icon-row-action.danger:hover { background:#fff5f5; border-color:#efc7c7; }
+@media(min-width:1600px){
+  .tenant-app .content { padding:36px !important; }
+  .tenant-app .data-table { font-size:14px !important; }
+  .tenant-app .refined-property-table .listing-title { font-size:15px !important; }
+}
+@media(max-width:1150px){
+  .tenant-app .property-toolbar { display:flex !important; flex-wrap:wrap !important; }
+  .tenant-app .property-toolbar .search-box { flex:1 1 100%; }
+  .tenant-app .property-toolbar :is(select,button) { flex:1 1 150px; width:auto; }
+  .tenant-app .refined-property-table { min-width:1160px; }
+}
+@media(max-width:760px){
+  .tenant-app .refined-property-table { min-width:1080px; }
+  .tenant-app .actions-cell .icon-row-action { width:32px; height:32px; min-width:32px; }
+}
+
+/* Focused Properties refinement: compact filter bar and balanced table */
+.tenant-app .properties-toolbar-clean {display:grid !important;grid-template-columns:minmax(260px,2fr) repeat(3,minmax(130px,.7fr)) 38px !important;gap:10px;align-items:center}
+.tenant-app .properties-toolbar-clean .search-box {min-width:0;grid-column:auto !important;flex:none !important}
+.tenant-app .properties-toolbar-clean select {width:100%;min-width:0;font-size:13px;padding-inline:10px}
+.tenant-app .property-date-filters {grid-column:1/-1;display:flex;align-items:flex-end;justify-content:flex-start;gap:12px;min-width:0;padding:13px 0 2px;border-top:1px solid #edf1f5}
+.tenant-app .property-date-heading {display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 2px;color:#52677e;font-size:12px;font-weight:750;white-space:nowrap}
+.tenant-app .property-date-heading svg {width:17px;height:17px;color:#1474c8}
+.tenant-app .property-date-filters label {display:grid;gap:5px;width:172px;min-width:150px;color:#73859a;font-size:10px;font-weight:700;line-height:1.2}
+.tenant-app .property-date-filters input {width:100%;min-width:0;height:40px;padding:0 10px;font-size:12px;background:#fff;border:1px solid #cfdae7;border-radius:9px;color:#243b53}
+.tenant-app .property-date-filters input:focus {outline:0;border-color:#70aee6;box-shadow:0 0 0 3px rgba(20,116,200,.12)}
+.tenant-app .property-date-to {padding:0 0 12px;color:#8291a2;font-size:12px}
+.tenant-app .properties-toolbar-clean .property-date-filters .property-date-clear {width:32px !important;min-width:32px;height:32px;display:inline-flex;flex:0 0 32px !important;align-self:flex-end;align-items:center;justify-content:center;margin:0 0 4px;padding:0;background:#fff;border:1px solid #d8e3ef;border-radius:8px;color:#536579;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.tenant-app .property-date-clear svg {width:16px;height:16px}
+.tenant-app .property-date-clear:not(:disabled):hover {border-color:#e3a6a6;background:#fff5f5;color:#c64747}
+.tenant-app .property-date-clear:disabled {opacity:.7;cursor:not-allowed}
+.tenant-app .property-refresh-icon {width:38px;height:38px;min-width:38px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#1269b2;border:1px solid #d8e3ef;border-radius:9px;cursor:pointer;padding:0}
+.tenant-app .property-refresh-icon svg {width:18px;height:18px}
+.tenant-app .property-refresh-icon:hover {background:#f0f7ff;border-color:#a9c7e4}
+.tenant-app .refined-property-table {min-width:1150px}
+.tenant-app .refined-property-table td,.tenant-app .refined-property-table th {padding:12px 10px;vertical-align:middle}
+.tenant-app .refined-property-table .property-uploaded-at {min-width:165px;white-space:nowrap;color:#47607a;font-variant-numeric:tabular-nums}
+.tenant-app .refined-property-table .actions-cell {min-width:108px}
+.tenant-app .refined-property-table .icon-row-action {width:29px;height:29px;min-width:29px;margin-right:2px;border-radius:7px}
+.tenant-app .refined-property-table .icon-row-action svg {width:14px;height:14px}
+.tenant-app .refined-property-table :is(.listing-meta,.table-strong) {font-size:clamp(12px,.25vw + 11px,13.5px) !important}
+@media (max-width:1250px){.tenant-app .properties-toolbar-clean {grid-template-columns:minmax(220px,1fr) repeat(2,minmax(125px,.5fr)) 38px !important}.tenant-app .properties-toolbar-clean #uploaderFilter{grid-column:2/4}}
+@media (max-width:760px){.tenant-app .properties-toolbar-clean {grid-template-columns:1fr 1fr 38px !important}.tenant-app .properties-toolbar-clean .search-box {grid-column:1/-1 !important}.tenant-app .properties-toolbar-clean #uploaderFilter{grid-column:1/3}.tenant-app .property-date-filters{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px}.tenant-app .property-date-heading{grid-column:1/3;height:auto;padding:0}.tenant-app .property-date-filters label{width:auto;min-width:0}.tenant-app .property-date-to{padding-bottom:12px}.tenant-app .property-date-clear{grid-column:3;grid-row:1;justify-self:end;align-self:center;margin:0}}

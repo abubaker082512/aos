@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Channels &amp; Phones · {{ tenant.business_name }} · AgentOS</title>
+  <link rel="stylesheet" href="/static/css/tenant.css?v=20261209-phase3">
+  <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
+  <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_unified_professional.css?v=20261020-close-cross1">
+  <link rel="stylesheet" href="/static/css/tenant_profile.css?v=20261014-profile1">
+  <link rel="stylesheet" href="/static/css/tenant_readability.css?v=20261014-readability1">
+  <link rel="stylesheet" href="/static/css/tenant_channels.css?v=20261209-phase3">
+</head>
+{% set active_page = 'channels' %}
+{% set breadcrumb = 'Workspace / Administration / Channels & Phones' %}
+<body class="tenant-app" data-tenant-slug="{{ tenant.slug }}">
+{% include "_tenant_sidebar.html" %}
+<main class="main-shell">
+{% include "_tenant_topbar.html" %}
+
+<div class="content channels-page">
+  <section class="channels-hero">
+    <div>
+      <span class="eyebrow blue">BRING YOUR OWN PHONE NUMBER (BYON)</span>
+      <h1>Channels &amp; Phone Integrations</h1>
+      <p>Connect {{ tenant.business_name }}'s own UAE (+971) Voice SIP/Twilio number, WhatsApp Business Account, and embeddable Website Chat Widget directly to your AI Brain.</p>
+    </div>
+    <button type="button" id="refreshChannelsBtn" class="btn btn-secondary compact">Refresh status</button>
+  </section>
+
+  <div class="channels-grid">
+    <!-- 1. VOICE BYON -->
+    <section class="channel-card">
+      <div class="channel-card-head">
+        <div>
+          <span class="eyebrow blue">VOICE TELEPHONY (UAE BYOC / SIP)</span>
+          <h2>Inbound &amp; Outbound Phone Number</h2>
+          <p>Bind your e&amp; / du SIP trunk, Twilio BYOC, or LiveKit SIP number to handle AI voice calls.</p>
+        </div>
+        <span id="voiceStatusBadge" class="channel-badge">Not configured</span>
+      </div>
+
+      <form id="voiceChannelForm" class="channel-form">
+        <div class="form-grid two">
+          <label><span>Provider</span>
+            <select id="voiceProvider">
+              <option value="BYOC_SIP">UAE e&amp; / du BYOC SIP Trunk</option>
+              <option value="TWILIO">Twilio BYOC / Programmable Voice</option>
+              <option value="LIVEKIT_SIP">LiveKit SIP Realtime</option>
+            </select>
+          </label>
+          <label><span>Business Phone Number (E.164) *</span>
+            <input id="voicePhone" placeholder="+97141234567" maxlength="40">
+          </label>
+          <label><span>Voice Language</span>
+            <select id="voiceLang">
+              <option value="en-AE">English (UAE)</option>
+              <option value="ar-AE">Arabic (UAE)</option>
+              <option value="bilingual">Bilingual (English + Arabic)</option>
+            </select>
+          </label>
+          <label><span>SIP Domain / Account SID</span>
+            <input id="voiceAccountSid" placeholder="sip.tenant.ae or AC...">
+          </label>
+          <label><span>Auth Token / SIP Secret</span>
+            <input id="voiceSecret" type="password" placeholder="Leave blank to keep stored secret">
+          </label>
+          <label><span>UAE Calling Window</span>
+            <div style="display:flex;gap:6px">
+              <input id="voiceWinStart" type="time" value="09:00" aria-label="Start time">
+              <input id="voiceWinEnd" type="time" value="18:00" aria-label="End time">
+            </div>
+          </label>
+        </div>
+        <label class="full-field" style="margin-top:0"><span>AI Identity &amp; Recording Disclosure</span>
+          <input id="voiceDisclosure" placeholder="Hello, you are speaking with the AI assistant...">
+        </label>
+        <div class="channel-webhook-box">
+          <div class="channel-webhook-row">
+            <span>Inbound URL</span>
+            <code id="voiceInboundUrl">—</code>
+            <button type="button" class="btn btn-secondary compact" data-copy-target="voiceInboundUrl">Copy</button>
+          </div>
+          <div class="channel-webhook-row">
+            <span>Status URL</span>
+            <code id="voiceStatusUrl">—</code>
+            <button type="button" class="btn btn-secondary compact" data-copy-target="voiceStatusUrl">Copy</button>
+          </div>
+        </div>
+        <div id="voiceChannelMsg"></div>
+        <div class="channel-actions">
+          <button type="button" id="testVoiceBtn" class="btn btn-secondary compact">Test connection</button>
+          <button type="submit" class="btn btn-primary compact">Save Voice channel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. WHATSAPP BYON -->
+    <section class="channel-card">
+      <div class="channel-card-head">
+        <div>
+          <span class="eyebrow blue">WHATSAPP BUSINESS API</span>
+          <h2>WhatsApp Number Integration</h2>
+          <p>Connect your verified Meta WhatsApp Business number for AI chat replies and approved campaigns.</p>
+        </div>
+        <span id="waStatusBadge" class="channel-badge">Not configured</span>
+      </div>
+
+      <form id="waChannelForm" class="channel-form">
+        <div class="form-grid two">
+          <label><span>WhatsApp Provider</span>
+            <select id="waProvider">
+              <option value="META_CLOUD_API">Meta WhatsApp Cloud API (Direct)</option>
+              <option value="TWILIO_WHATSAPP">Twilio WhatsApp Business</option>
+              <option value="360DIALOG">360dialog BSP</option>
+            </select>
+          </label>
+          <label><span>WhatsApp Number (E.164) *</span>
+            <input id="waPhone" placeholder="+971501234567" maxlength="40">
+          </label>
+          <label><span>WABA ID / Account SID</span>
+            <input id="waWabaId" placeholder="Meta WABA ID">
+          </label>
+          <label><span>Phone Number ID</span>
+            <input id="waPhoneNumberId" placeholder="Meta Phone Number ID">
+          </label>
+          <label><span>Permanent Access Token</span>
+            <input id="waAccessToken" type="password" placeholder="Leave blank to keep stored token">
+          </label>
+          <label><span>Webhook Verify Token</span>
+            <input id="waVerifyToken" placeholder="agentos-verify-token">
+          </label>
+        </div>
+        <label class="switch-row">
+          <div>
+            <strong>AI Brain Auto-Reply on WhatsApp</strong>
+            <small>Automatically respond to incoming WhatsApp enquiries with grounded property inventory.</small>
+          </div>
+          <input id="waAutoReply" type="checkbox" checked>
+        </label>
+        <div class="channel-webhook-box">
+          <div class="channel-webhook-row">
+            <span>Inbound Webhook</span>
+            <code id="waInboundUrl">—</code>
+            <button type="button" class="btn btn-secondary compact" data-copy-target="waInboundUrl">Copy</button>
+          </div>
+        </div>
+        <div id="waChannelMsg"></div>
+        <div class="channel-actions">
+          <button type="button" id="testWaBtn" class="btn btn-secondary compact">Test connection</button>
+          <button type="submit" class="btn btn-primary compact">Save WhatsApp channel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. WEBSITE CHAT WIDGET -->
+    <section class="channel-card full-span">
+      <div class="channel-card-head">
+        <div>
+          <span class="eyebrow blue">PUBLIC WEBSITE CHANNEL</span>
+          <h2>Embeddable Website Chat Widget</h2>
+          <p>Paste this single script tag before <code>&lt;/body&gt;</code> on {{ tenant.business_name }}'s website to launch the live AI assistant.</p>
+        </div>
+        <span id="widgetStatusBadge" class="channel-badge connected">Connected</span>
+      </div>
+
+      <form id="widgetChannelForm" class="channel-form">
+        <div class="form-grid two">
+          <label><span>Assistant Display Name</span>
+            <input id="widgetTitle" placeholder="{{ tenant.business_name }} Assistant">
+          </label>
+          <label><span>Brand Accent Color</span>
+            <input id="widgetColor" type="color" value="#0176d3" style="padding:4px 6px">
+          </label>
+          <label><span>Welcome Greeting</span>
+            <input id="widgetWelcome" placeholder="Hi! How can I help you find a property today?">
+          </label>
+          <label><span>Allowed Website Domains</span>
+            <input id="widgetDomains" placeholder="* or https://apexrealty.ae">
+          </label>
+        </div>
+        <label class="full-field" style="margin-top:0">
+          <span>Embed Code Snippet</span>
+          <textarea id="widgetEmbedCode" class="embed-code-box" rows="3" readonly></textarea>
+        </label>
+        <div id="widgetChannelMsg"></div>
+        <div class="channel-actions">
+          <button type="button" class="btn btn-secondary compact" data-copy-target="widgetEmbedCode">Copy embed code</button>
+          <button type="submit" class="btn btn-primary compact">Save Widget settings</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+</main>
+<script src="/static/js/tenant_channels.js?v=20261209-phase3"></script>
+<script defer src="/static/js/tenant_profile.js?v=20261209-phase3"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+{% extends "public_base.html" %}
+
+{% block content %}
+<!-- HERO STAGE -->
+<section id="experience" class="signin-gradient pub-hero">
+  <div class="pub-container pub-hero-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+        <div class="cyber-orb">
+          <img src="/static/img/brand/agentos-emblem.png" alt="AgentOS Cyber-A Emblem">
+        </div>
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.1);border:1px solid rgba(120,234,255,0.3);margin-bottom:5px">
+            <span class="cyan-dot"></span>
+            <span class="sci-eyebrow" style="color:#9beeff">ENTERPRISE INTELLIGENCE</span>
+          </div>
+          <div style="font-size:12.5px;color:#cfe3f8;font-weight:600">Multi-Tenant AI CRM, +971 Voice &amp; WhatsApp Operating System</div>
+        </div>
+      </div>
+
+      <h1 class="pub-h1" style="color:#fff">
+        Intelligence is <span style="color:#78eaff">evolving.</span><br>
+        Every conversation, one OS.
+      </h1>
+
+      <p style="font-size:17px;line-height:1.72;color:#d8eaff;max-width:610px;margin:18px 0 26px">
+        Purpose-built AI &amp; CRM workspaces for UAE brokerages and high-velocity businesses. Answer <strong style="color:#fff">WhatsApp, +971 Voice &amp; Web</strong> inquiries 24/7, qualify buyers against live inventory, and isolate every company inside its own PostgreSQL database.
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="{{ marketing_url('/signup') }}" class="pub-btn pub-btn-cyan lg">
+          <span>Create Company Workspace</span>
+          <span>→</span>
+        </a>
+        <button type="button" data-open-enquiry="demo" class="pub-btn pub-btn-ghost-dark lg">
+          Book a Live Demo
+        </button>
+      </div>
+
+      <div class="hero-glass-grid">
+        <div class="glass-pill-card">
+          <span class="security-dot" style="margin-top:5px"></span>
+          <div><strong>Isolated Tenant DBs</strong><span>1 Company = 1 Postgres DB</span></div>
+        </div>
+        <div class="glass-pill-card">
+          <span class="cyan-dot" style="margin-top:5px"></span>
+          <div><strong>Guide-First AI Brain</strong><span>Grounded search in EN &amp; عربي</span></div>
+        </div>
+        <div class="glass-pill-card">
+          <span class="security-dot" style="margin-top:5px"></span>
+          <div><strong>BYON +971 Channels</strong><span>Your SIP Voice, WABA &amp; Web</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5-Industry Conversation Simulator -->
+    <div class="elevated-card" style="padding:22px;color:var(--text)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+        <span class="sci-eyebrow" style="color:var(--blue-700);font-size:9.5px">LIVE INDUSTRY SIMULATOR</span>
+        <button type="button" id="simReplayBtn" style="border:1px solid #c8e0f8;background:var(--blue-100);color:var(--blue-800);border-radius:7px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer">↻ Replay</button>
+      </div>
+
+      <div class="ind-tabs" role="tablist">
+        <button type="button" class="ind-pill active" data-ind-idx="0">Real Estate</button>
+        <button type="button" class="ind-pill" data-ind-idx="1">Medical</button>
+        <button type="button" class="ind-pill" data-ind-idx="2">Hospitality</button>
+        <button type="button" class="ind-pill" data-ind-idx="3">Restaurants</button>
+        <button type="button" class="ind-pill" data-ind-idx="4">Accounting</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #edf1f5">
+        <div style="width:40px;height:40px;border-radius:11px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0">
+          <img src="/static/img/brand/agentos-emblem.png" alt="AgentOS" style="width:28px;height:28px;object-fit:contain">
+        </div>
+        <div style="min-width:0;flex:1">
+          <strong id="simTitle" style="display:block;font-size:13.5px;color:var(--navy)">AgentOS · Real Estate (Live CRM)</strong>
+          <span id="simSub" style="display:block;font-size:11.5px;color:var(--muted)">WhatsApp &amp; Website Brain · EN / عربي</span>
+        </div>
+        <span class="status-chip ok">ONLINE</span>
+      </div>
+
+      <div id="simMessages" class="sim-stream"></div>
+
+      <div style="padding:10px 12px;border-radius:11px;background:var(--blue-050);border:1px solid #d6e8fa;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px">
+        <span style="font-weight:700;color:var(--text)">✓ <span id="simOutcomeText">4/4 search fields verified · Viewing queued in CRM</span></span>
+        <span style="font-size:10px;font-weight:800;color:var(--blue-800)">SYNCED</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cyan-line"></div>
+
+<!-- MICHROMA INDUSTRY TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track sci-eyebrow">
+    <span>REAL ESTATE<i>✦</i></span><span>MEDICAL &amp; CLINICS<i>✦</i></span><span>HOSPITALITY<i>✦</i></span><span>RESTAURANTS<i>✦</i></span><span>ACCOUNTING &amp; ADVISORY<i>✦</i></span>
+    <span>REAL ESTATE<i>✦</i></span><span>MEDICAL &amp; CLINICS<i>✦</i></span><span>HOSPITALITY<i>✦</i></span><span>RESTAURANTS<i>✦</i></span><span>ACCOUNTING &amp; ADVISORY<i>✦</i></span>
+  </div>
+</div>
+
+<!-- 4-STEP SIGNAL JOURNEY -->
+<section class="pub-section">
+  <div class="pub-container">
+    <div style="max-width:640px;margin-bottom:36px">
+      <span class="sci-eyebrow" style="color:var(--blue-700)">OUR APPROACH</span>
+      <h2 class="pub-h2">From conversation to clarity.</h2>
+      <p class="pub-lead">AgentOS handles the instant front-line response while keeping your sales and operations team in complete control.</p>
+    </div>
+
+    <div class="grid-4">
+      <article class="app-panel hoverable" style="padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <span class="sci-num" style="color:var(--blue-700);font-size:18px;font-weight:700">01</span>
+          <div class="icon-badge">💬</div>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:17px;color:var(--navy)">Customer reaches out</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)">Enquiries arrive on your own +971 WhatsApp Business number, SIP Voice trunk, or 1-line Website Widget.</p>
+      </article>
+
+      <article class="app-panel hoverable" style="padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <span class="sci-num" style="color:var(--blue-700);font-size:18px;font-weight:700">02</span>
+          <div class="icon-badge">⚡</div>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:17px;color:var(--navy)">Guide-First Brain qualifies</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)">Extracts intent, area, bedrooms &amp; budget naturally in English or Arabic using Gemini, GPT-4o, Claude, or Ollama.</p>
+      </article>
+
+      <article class="app-panel hoverable" style="padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <span class="sci-num" style="color:var(--blue-700);font-size:18px;font-weight:700">03</span>
+          <div class="icon-badge">🗄️</div>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:17px;color:var(--navy)">Grounded CRM matching</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)">Searches only verified active listings inside your isolated company database—zero hallucinated inventory.</p>
+      </article>
+
+      <article class="app-panel hoverable" style="padding:24px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <span class="sci-num" style="color:var(--success);font-size:18px;font-weight:700">04</span>
+          <div class="icon-badge green">✓</div>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:17px;color:var(--navy)">1-Click team handoff</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)">Queues viewing requests &amp; lead cards on <strong>{{ app_domain }}</strong> so agents confirm appointments in one click.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WORKSPACE PRODUCT TOUR -->
+<section id="workspace" class="pub-section alt">
+  <div class="pub-container">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px">
+      <div style="max-width:640px">
+        <span class="sci-eyebrow" style="color:var(--blue-700)">{{ app_domain | upper }}</span>
+        <h2 class="pub-h2">Inside every company's dedicated workspace.</h2>
+      </div>
+      <a href="{{ marketing_url('/signup') }}" class="pub-btn pub-btn-primary">Provision Your Workspace →</a>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:22px">
+      <button type="button" class="tour-tab-btn active" data-tour-idx="0"><span class="sci-num">01</span><span>CRM &amp; 1-Click Viewings</span></button>
+      <button type="button" class="tour-tab-btn" data-tour-idx="1"><span class="sci-num">02</span><span>Inbox &amp; +971 Voice AI</span></button>
+      <button type="button" class="tour-tab-btn" data-tour-idx="2"><span class="sci-num">03</span><span>WhatsApp Campaigns</span></button>
+      <button type="button" class="tour-tab-btn" data-tour-idx="3"><span class="sci-num">04</span><span>Multi-User RBAC &amp; BYON</span></button>
+    </div>
+
+    <div id="tourBody" class="app-panel split-12" style="padding:32px">
+      <div style="display:grid;gap:14px">
+        <span class="sci-eyebrow" style="color:var(--blue-700)">REAL ESTATE OPERATIONS</span>
+        <h3 style="margin:0;font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-0.03em">Excel Property Import, Pipeline &amp; 1-Click Viewings</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--muted);line-height:1.7">Upload hundreds of listings via validated .xlsx sheets, track leads across pipeline stages, and turn AI Brain viewing requests into confirmed appointments in one click.</p>
+        <div style="display:grid;gap:8px;font-size:13.5px;font-weight:600;color:var(--text)">
+          <div><span style="color:var(--success)">✓</span> Automatic phone deduplication &amp; marketing consent tracking</div>
+          <div><span style="color:var(--success)">✓</span> Pre-filled Confirm &amp; Schedule Viewing modal</div>
+        </div>
+      </div>
+      <div style="background:#f7faff;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px">
+        <div class="grid-3" style="gap:12px">
+          <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px"><span style="font-size:11px;font-weight:700;color:var(--muted);display:block">Active Listings</span><strong style="font-size:24px;color:var(--navy)">248</strong></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px"><span style="font-size:11px;font-weight:700;color:var(--muted);display:block">CRM Leads</span><strong style="font-size:24px;color:var(--navy)">1,420</strong></div>
+          <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px"><span style="font-size:11px;font-weight:700;color:var(--muted);display:block">AI Viewings</span><strong style="font-size:24px;color:var(--blue-700)">12</strong></div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden">
+          <div style="padding:13px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px"><div><strong style="display:block;font-size:13px;color:var(--navy)">Anam Ali · +971 50 323 2323</strong><span style="font-size:11.5px;color:var(--muted)">Marina Gate 2BR · Tomorrow 16:00</span></div><span class="status-chip blue">Confirm &amp; Schedule</span></div>
+          <div style="padding:13px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #edf1f5"><div><strong style="display:block;font-size:13px;color:var(--navy)">Khalid Al Mansoori · +971 55 891 4410</strong><span style="font-size:11.5px;color:var(--muted)">Dubai Hills 4BR Villa · Thu 11:30</span></div><span class="status-chip ok">CONFIRMED</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY & PRICING PREVIEW -->
+<section class="pub-section">
+  <div class="pub-container">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px">
+      <div>
+        <span class="sci-eyebrow" style="color:var(--blue-700)">TRANSPARENT PLANS</span>
+        <h2 class="pub-h2">Workspace pricing that scales with every company.</h2>
+      </div>
+      <div style="display:inline-flex;padding:4px;border-radius:11px;background:var(--bg);border:1px solid var(--line)">
+        <button type="button" data-currency-btn="AED" style="padding:6px 14px;border-radius:8px;border:0;font-size:12px;font-weight:800;background:var(--blue-700);color:#fff;cursor:pointer">AED (UAE)</button>
+        <button type="button" data-currency-btn="USD" style="padding:6px 14px;border-radius:8px;border:0;font-size:12px;font-weight:800;background:transparent;color:#394b60;cursor:pointer">USD ($)</button>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <article class="app-panel" style="padding:26px;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <span class="sci-eyebrow" style="color:var(--muted);font-size:10px">TRIAL</span>
+          <div style="font-size:32px;font-weight:800;color:var(--navy);margin-top:8px" data-price-aed="AED 0" data-price-usd="$0">AED 0</div>
+          <span style="font-size:12px;color:var(--muted)">14-day self-serve evaluation</span>
+          <ul style="margin:18px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:8px">
+            <li>Up to <strong>5 company users</strong></li>
+            <li>Dedicated PostgreSQL tenant DB</li>
+            <li>Website Brain &amp; Excel Importer</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=trial') }}" class="pub-btn pub-btn-secondary full" style="margin-top:22px">Start Free Trial →</a>
+      </article>
+
+      <article class="app-panel" style="padding:26px;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <span class="sci-eyebrow" style="color:var(--blue-700);font-size:10px">STARTER</span>
+          <div style="font-size:32px;font-weight:800;color:var(--navy);margin-top:8px" data-price-aed="AED 365" data-price-usd="$99">AED 365</div>
+          <span style="font-size:12px;color:var(--muted)">per month · boutique teams</span>
+          <ul style="margin:18px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:8px">
+            <li>Up to <strong>10 company users</strong></li>
+            <li>1 BYON +971 Voice &amp; WhatsApp line</li>
+            <li>1-line Website AI Chat Widget</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=starter') }}" class="pub-btn pub-btn-primary full" style="margin-top:22px">Choose Starter →</a>
+      </article>
+
+      <article class="elevated-card" style="padding:26px;border:2px solid var(--blue-700);position:relative;display:flex;flex-direction:column;justify-content:space-between">
+        <span style="position:absolute;top:-11px;right:18px;padding:3px 10px;border-radius:999px;background:var(--blue-700);color:#fff;font-size:10px;font-weight:800;text-transform:uppercase">Most Popular</span>
+        <div>
+          <span class="sci-eyebrow" style="color:var(--blue-800);font-size:10px">GROWTH</span>
+          <div style="font-size:32px;font-weight:800;color:var(--navy);margin-top:8px" data-price-aed="AED 915" data-price-usd="$249">AED 915</div>
+          <span style="font-size:12px;color:var(--muted)">per month · scaling brokerages</span>
+          <ul style="margin:18px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:8px">
+            <li>Up to <strong>50 users</strong> &amp; custom RBAC</li>
+            <li>Multi-number BYON Voice &amp; WA</li>
+            <li>Approved WhatsApp Campaigns</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=growth') }}" class="pub-btn pub-btn-primary full" style="margin-top:22px">Choose Growth →</a>
+      </article>
+
+      <article class="signin-gradient" style="padding:26px;border-radius:18px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="position:relative;z-index:2">
+          <span class="sci-eyebrow" style="color:#9beeff;font-size:10px">ENTERPRISE</span>
+          <div style="font-size:32px;font-weight:800;color:#fff;margin-top:8px">Custom</div>
+          <span style="font-size:12px;color:#d8eaff">Developers &amp; multi-branch groups</span>
+          <ul style="margin:18px 0 0;padding-left:18px;font-size:13.5px;color:#eaf4ff;display:grid;gap:8px">
+            <li><strong>Unlimited seats</strong> &amp; dedicated RDS</li>
+            <li>Custom e&amp; / du SIP trunking</li>
+            <li>Custom Agent Guide &amp; Arabic Voice</li>
+          </ul>
+        </div>
+        <button type="button" data-open-enquiry="business" class="pub-btn pub-btn-cyan full" style="margin-top:22px;position:relative;z-index:2">Contact Nextio Sales</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NEXTIO PRINCIPLES & CTA -->
+<section class="pub-section alt">
+  <div class="pub-container" style="display:grid;gap:36px">
+    <div class="grid-3">
+      <div class="app-panel" style="padding:24px">
+        <strong style="display:block;font-size:16px;color:var(--navy);margin-bottom:6px">Your choice of AI model</strong>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)">Route each workspace to Gemini 2.5 Flash, OpenAI GPT-4o, Claude Sonnet, or self-hosted Ollama.</p>
+      </div>
+      <div class="app-panel" style="padding:24px">
+        <strong style="display:block;font-size:16px;color:var(--navy);margin-bottom:6px">UAE TDRA &amp; PDPL guardrails</strong>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)">Built-in 09:00–18:00 Asia/Dubai calling windows, DNCR checks, and audio recording redaction.</p>
+      </div>
+      <div class="app-panel" style="padding:24px">
+        <strong style="display:block;font-size:16px;color:var(--navy);margin-bottom:6px">Built by Nextio (Dubai, UAE)</strong>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)">Engineered by Nextio Branding Co. in Dubai. Your Brand. Next Level.</p>
+      </div>
+    </div>
+
+    <div class="signin-gradient" style="border-radius:24px;padding:52px 28px;text-align:center">
+      <div style="position:relative;z-index:2;max-width:660px;margin:0 auto">
+        <span class="sci-eyebrow" style="color:#9beeff">GET STARTED TODAY</span>
+        <h2 style="font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800;color:#fff;letter-spacing:-0.04em;margin:10px 0 12px">See AgentOS on your own business.</h2>
+        <p style="color:#d8eaff;font-size:15.5px;margin:0 0 24px">Provision your isolated company trial in seconds, or connect with our partnerships &amp; investor team.</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+          <a href="{{ marketing_url('/signup') }}" class="pub-btn pub-btn-cyan lg">Start 14-Day Free Trial →</a>
+          <button type="button" data-open-enquiry="investor" class="pub-btn pub-btn-ghost-dark lg">Investor Relations</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

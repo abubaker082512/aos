@@ -1,0 +1,83 @@
+
+/* AgentOS unified tenant shell */
+.tenant-app{
+  grid-template-columns:264px minmax(0,1fr);
+}
+.sidebar{
+  padding:18px 14px 12px;
+  overflow:hidden;
+}
+.sidebar-brand{
+  padding:4px 8px 17px;
+}
+.tenant-switcher{
+  margin:2px 0 14px;
+  padding:11px 12px;
+}
+.nav-list{
+  min-height:0;
+  flex:1 1 auto;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:2px 4px 12px;
+  scrollbar-width:thin;
+  scrollbar-color:#b9c8d8 transparent;
+}
+.nav-list::-webkit-scrollbar{width:5px}
+.nav-list::-webkit-scrollbar-track{background:transparent}
+.nav-list::-webkit-scrollbar-thumb{background:#c1cedb;border-radius:20px}
+.nav-section{
+  margin:16px 10px 6px;
+  font-size:8px;
+}
+.nav-item{
+  height:39px;
+  padding:0 10px;
+  margin:2px 0;
+  border:1px solid transparent;
+  border-radius:10px;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.nav-item:hover{
+  background:#f5f9fe;
+  color:#0b5cab;
+}
+.nav-item.active{
+  background:#eaf4ff;
+  border-color:#d7e9fb;
+  color:#0b5cab;
+  box-shadow:inset 3px 0 0 #0176d3;
+}
+.nav-item span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.sidebar-footer{
+  flex:0 0 auto;
+  background:#fff;
+  padding:12px 6px 2px;
+}
+.topbar{
+  height:66px;
+  padding:0 28px;
+}
+.workspace-badge{
+  display:inline-flex;
+  align-items:center;
+  height:27px;
+  padding:0 10px;
+  border-radius:20px;
+  background:#edf6ff;
+  color:#0b5cab;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.05em;
+}
+.content{
+  padding:30px 34px 38px;
+}
+@media(max-width:1100px){
+  .tenant-app{grid-template-columns:230px minmax(0,1fr)}
+}

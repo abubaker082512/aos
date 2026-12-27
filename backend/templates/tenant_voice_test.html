@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voice Test · {{ tenant.business_name }} · AgentOS</title>
+  <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
+  <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_unified_professional.css?v=20261106-voice-layout1">
+  <link rel="stylesheet" href="/static/css/tenant_profile.css?v=20261104-topbar1">
+  <link rel="stylesheet" href="/static/css/tenant_voice_test.css?v=20261110-audio-playback1">
+</head>
+{% set active_page = 'voice_test' %}
+{% set breadcrumb = 'Workspace / Communication / Voice Test' %}
+<body class="tenant-app" data-tenant-slug="{{ tenant.slug }}" data-local-voice-ready="{{ 'true' if local_voice_status.ready else 'false' }}" data-local-brain-ready="{{ 'true' if local_brain_status.ready else 'false' }}">
+{% include "_tenant_sidebar.html" %}
+<main class="main-shell">
+{% include "_tenant_topbar.html" %}
+<div class="content voice-test-content">
+  <section class="page-heading voice-test-heading">
+    <div><span class="eyebrow blue">CUSTOMER COMMUNICATION</span><h1>Voice Test</h1><p>Talk live with your AgentOS AI Assistant right in your browser (Chrome/Edge) in English, Arabic, or Urdu with real-time voice replies.</p></div>
+    <a class="btn btn-secondary compact" href="/t/{{ tenant.slug }}/calls/recordings">View transcripts</a>
+  </section>
+  <div class="voice-test-notice"><strong>Real-Time Live Voice AI (Bidirectional Streaming)</strong><p>Direct bidirectional WebSocket audio powered by your configured Workspace AI Brain (Contabo Qwen + Whisper + Kokoro/Piper or Gemini Live). Supports natural human voice, mid-sentence interruption, and English, Arabic, and Urdu conversations grounded in your live CRM inventory.</p></div>
+  <section class="voice-test-layout">
+    <aside class="voice-test-card voice-test-setup">
+      <span class="eyebrow blue">TEST CUSTOMER</span><h2>Choose the customer context</h2>
+      <p>Use a CRM customer’s phone or email to load their saved context when available. Otherwise, the test starts as a new customer.</p>
+      <label>Customer name<input id="voiceCustomerName" maxlength="180" value="{{ user.full_name }}" autocomplete="name"></label>
+      <label>Phone (optional)<input id="voiceCustomerPhone" type="tel" maxlength="60" autocomplete="tel" placeholder="Match a saved customer record"></label>
+      <label>Email (optional)<input id="voiceCustomerEmail" type="email" maxlength="220" autocomplete="email" placeholder="Match a saved customer record"></label>
+      <label>Call Direction
+        <select id="voiceDirection" style="width:100%;height:40px;border:1px solid #cfdbe7;border-radius:9px;padding:0 10px;background:#fff;color:#24364b;margin-top:4px">
+          <option value="INBOUND" selected>Inbound Call (Customer calls AI Agent)</option>
+          <option value="OUTBOUND">Outbound Call (AI Agent calls Customer)</option>
+        </select>
+      </label>
+      <label>Spoken Language
+        <select id="voiceLanguage" style="width:100%;height:40px;border:1px solid #cfdbe7;border-radius:9px;padding:0 10px;background:#fff;color:#24364b;margin-top:4px">
+          <option value="en-US" selected>English (en-US)</option>
+          <option value="ar-AE">Arabic — UAE (ar-AE)</option>
+          <option value="ur-PK">Urdu (ur-PK)</option>
+        </select>
+      </label>
+      <label class="voice-test-consent" style="margin-top:8px"><input id="voiceLiveHandsFree" type="checkbox" checked><span>Hands-free Live Call mode (auto-listen again after AI finishes speaking).</span></label>
+      <label class="voice-test-consent"><input id="voiceTranscriptConsent" type="checkbox" checked><span>I consent to saving the conversation transcript and AI replies in Communication.</span></label>
+      <button class="btn btn-primary" id="voiceStart" type="button">Start Live Voice Call</button>
+      <p class="voice-test-status" id="voiceStatus" role="status" aria-live="polite">Ready when you are.</p>
+      <p class="voice-test-browser-note" id="voiceLocalStatus">{{ local_voice_status.message }}</p>
+      <p class="voice-test-browser-note" id="voiceBrainStatus">{{ local_brain_status.message }}</p>
+      <p class="voice-test-browser-note" id="voiceBrowserNote"></p>
+    </aside>
+    <section class="voice-test-card voice-test-session" aria-label="Voice conversation">
+      <div class="voice-test-session-heading"><div><span class="eyebrow blue">LIVE SESSION</span><h2 id="voiceSessionTitle">Your conversation</h2></div><span id="voiceSessionState" class="voice-test-pill">Not started</span></div>
+      <ol id="voiceTranscript" class="voice-test-transcript" aria-live="polite"><li class="voice-test-empty">Your spoken messages and AgentOS replies will appear here.</li></ol>
+      <form id="voiceTextForm" class="voice-test-composer" hidden>
+        <label for="voiceTextInput">Type a message</label>
+        <div><input id="voiceTextInput" maxlength="5000" placeholder="Type if microphone transcription is unavailable"><button class="btn btn-secondary compact" type="submit">Send</button></div>
+      </form>
+      <div class="voice-test-actions"><button id="voiceListen" class="btn btn-primary" type="button" disabled>Start speaking</button><button id="voiceStop" class="btn btn-secondary" type="button" disabled>End call</button></div>
+      <p class="voice-test-footnote">Powered by your configured Workspace AI Brain (Contabo Qwen + Whisper + Kokoro or Gemini Live) with English, Arabic, and Urdu speech and browser voice playback.</p>
+    </section>
+  </section>
+</div>
+</main>
+<script src="/static/js/tenant_voice_test.js?v=20261225-voice-fix1"></script>
+<script defer src="/static/js/tenant_profile.js?v=20261014-profile1"></script>
+</body>
+</html>

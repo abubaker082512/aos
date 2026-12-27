@@ -1,0 +1,83 @@
+/* AgentOS Unified Professional UI v2 — additive presentation only. */
+:root {--ui-accent:#086fc5;--ui-border:#dce6f1;--ui-subtle:#61758d;--ui-surface:#fff;--ui-soft:#f6f9fd}
+body.tenant-app {font-size:14px !important;line-height:1.5}
+.tenant-app :is(button,input,select,textarea) {font:inherit;font-size:14px !important}
+.tenant-app .main-shell,.tenant-app .content,.tenant-app .panel {min-width:0}
+.tenant-app .content {width:100%;max-width:1680px;margin-inline:auto;padding:clamp(16px,2vw,32px) !important}
+.tenant-app .page-heading h1 {font-size:clamp(25px,1.65vw + 6px,32px) !important;letter-spacing:-.035em;line-height:1.16}
+.tenant-app :is(.page-heading p,.dashboard-welcome p,.brain-hero p) {font-size:clamp(13px,.3vw + 12px,14px) !important;line-height:1.55}
+.tenant-app :is(.breadcrumb,.top-user,.nav-item) {font-size:13.5px !important}
+.tenant-app :is(.eyebrow,.nav-section) {font-size:10.5px !important;letter-spacing:.08em}
+.tenant-app .nav-item {min-height:40px !important;border-radius:9px}
+.tenant-app :is(.btn,button.btn) {min-height:36px;border-radius:9px;font-weight:650}
+.tenant-app :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {border-radius:9px;min-height:39px}
+.tenant-app :is(.panel,.dashboard-panel,.brain-side-card,.pipeline-filter-card,.pipeline-title-card,.pipeline-summary-card,.task-panel,.access-panel) {border-color:var(--ui-border);border-radius:15px}
+.tenant-app :is(.property-stat-grid,.task-stat-grid,.conversation-stat-grid,.access-summary-grid,.dashboard-kpis) {gap:12px}
+.tenant-app :is(.property-stat-grid article,.task-stat-grid article,.conversation-stat-grid article,.access-summary-grid article,.dashboard-kpi) {border:1px solid var(--ui-border);border-radius:13px;min-width:0}
+.tenant-app :is(.property-stat-grid article span,.dashboard-kpi span) {font-size:12px !important;letter-spacing:0}
+.tenant-app :is(.property-stat-grid article strong,.dashboard-kpi strong) {font-size:clamp(22px,1.4vw,28px) !important}
+.tenant-app .table-wrap {max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.tenant-app .data-table {width:100%;font-size:13.5px !important;border-collapse:collapse}
+.tenant-app .data-table th {font-size:11.5px !important;letter-spacing:.055em;font-weight:750;color:#71849a;white-space:nowrap;background:#f7f9fc}
+.tenant-app .data-table :is(th,td) {padding:12px 11px;vertical-align:middle;line-height:1.4}
+.tenant-app .data-table tbody tr:hover {background:#f8fbff}
+.tenant-app .data-table :is(small,span) {font-size:12px}
+.tenant-app .property-toolbar,.tenant-app .task-toolbar,.tenant-app .access-toolbar {gap:10px}
+.tenant-app .modal-card {width:min(900px,calc(100vw - 28px));max-height:92dvh;overflow:auto;border-radius:16px}
+.tenant-app .modal-head h2 {font-size:clamp(21px,1.5vw,26px)}
+.tenant-app :is(.form-grid,.modal-actions) {min-width:0}
+.tenant-app :is(.form-grid input,.form-grid select,.form-grid textarea) {max-width:100%}
+.tenant-app .actions-cell .icon-row-action {width:30px;height:30px;min-width:30px;border-radius:8px;margin:0 2px}
+.tenant-app .actions-cell .icon-row-action svg {width:14px;height:14px}
+/* Shared icon action utility, without changing existing button functionality. */
+.tenant-app .ui-icon-action {display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid var(--ui-border);border-radius:8px;background:white;color:#246aa5;cursor:pointer}
+.tenant-app .ui-icon-action svg {height:15px;width:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tenant-app .ui-icon-action:hover {background:#eff7ff;border-color:#b6d3ef}
+/* Keep close controls recognizable, with a light, balanced cross mark. */
+body.tenant-app :is(.modal-head button.modal-close,.property-media-close,.property-drawer-close,.import-property-view-close,.pipeline-dialog-close,.brain-media-lightbox-close){position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;min-width:42px;min-height:42px;padding:0;border:1px solid #d7e1eb;border-radius:12px;background:#f5f8fb;color:#53677b;font-size:0!important;line-height:0;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+body.tenant-app :is(.modal-head button.modal-close,.property-media-close,.property-drawer-close,.import-property-view-close,.pipeline-dialog-close,.brain-media-lightbox-close) svg{display:none}
+body.tenant-app :is(.modal-head button.modal-close,.property-media-close,.property-drawer-close,.import-property-view-close,.pipeline-dialog-close,.brain-media-lightbox-close)::before,body.tenant-app :is(.modal-head button.modal-close,.property-media-close,.property-drawer-close,.import-property-view-close,.pipeline-dialog-close,.brain-media-lightbox-close)::after{position:absolute;top:50%;left:50%;width:16px;height:1.8px;border-radius:2px;background:currentColor;content:"";pointer-events:none}
+body.tenant-app :is(.modal-head button.modal-close,.property-media-close,.property-drawer-close,.import-property-view-close,.pipeline-dialog-close,.brain-media-lightbox-close)::before{transform:translate(-50%,-50%) rotate(45deg)}
+body.tenant-app :is(.modal-head button.modal-close,.property-media-close,.property-drawer-close,.import-property-view-close,.pipeline-dialog-close,.brain-media-lightbox-close)::after{transform:translate(-50%,-50%) rotate(-45deg)}
+body.tenant-app :is(.modal-head button.modal-close,.property-media-close,.property-drawer-close,.import-property-view-close,.pipeline-dialog-close,.brain-media-lightbox-close):hover{background:#fff4f3;border-color:#e8b8b3;color:#bc4b45;transform:translateY(-1px)}
+body.tenant-app :is(.modal-head button.modal-close,.property-media-close,.property-drawer-close,.import-property-view-close,.pipeline-dialog-close,.brain-media-lightbox-close):focus-visible{outline:3px solid rgba(1,118,211,.28);outline-offset:2px}
+body.tenant-app .brain-media-lightbox-close{position:absolute;top:22px;right:26px}
+/* Brain messages must remain readable and never overflow horizontally. */
+.tenant-app .brain-page {min-width:0}
+.tenant-app .brain-layout-pro {min-width:0;max-width:100%}
+.tenant-app .brain-chat-card-pro,.tenant-app .brain-side-pro {min-width:0}
+.tenant-app .brain-messages-pro {overflow-x:hidden}
+.tenant-app .brain-messages-pro :is(p,span,div) {overflow-wrap:anywhere}
+.tenant-app .brain-composer-pro {max-width:100%}
+/* Responsive patterns shared across CRM and management views. */
+@media (max-width:1250px) {
+ .tenant-app .content {padding:20px !important}
+ .tenant-app .dashboard-main-grid,.tenant-app .dashboard-bottom-grid {grid-template-columns:minmax(0,1fr) !important}
+ .tenant-app :is(.property-toolbar,.task-toolbar,.access-toolbar) {display:flex !important;flex-wrap:wrap !important}
+ .tenant-app :is(.property-toolbar,.task-toolbar,.access-toolbar) :is(select,input,button) {max-width:100%}
+ .tenant-app .data-table {min-width:800px}
+ .tenant-app .refined-property-table {min-width:1160px}
+}
+@media (max-width:850px) {
+ .tenant-app .content {padding:16px !important}
+ .tenant-app .page-heading {display:flex;flex-wrap:wrap;align-items:start;gap:12px}
+ .tenant-app .heading-actions {display:flex;flex-wrap:wrap;gap:8px}
+ .tenant-app :is(.property-stat-grid,.task-stat-grid,.conversation-stat-grid,.access-summary-grid,.dashboard-kpis) {grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+ .tenant-app .brain-layout-pro {grid-template-columns:minmax(0,1fr) !important}
+ .tenant-app .brain-side-pro {min-width:0}
+ .tenant-app .form-grid.two {grid-template-columns:1fr !important}
+}
+@media (max-width:760px) {
+ .tenant-app .page-heading h1 {font-size:26px !important}
+ .tenant-app .data-table {min-width:760px}
+ .tenant-app .refined-property-table {min-width:1090px}
+ .tenant-app .brain-chat-card-pro {min-height:420px}
+ .tenant-app .property-toolbar .search-box {flex:1 1 100%}
+ .tenant-app .modal-card {width:calc(100vw - 20px)}
+}
+@media (max-width:440px) {
+ .tenant-app .content {padding:12px !important}
+ .tenant-app :is(.property-stat-grid,.task-stat-grid,.conversation-stat-grid,.access-summary-grid,.dashboard-kpis) {gap:8px}
+ .tenant-app .page-heading p {font-size:13px !important}
+}
+@media(prefers-reduced-motion:reduce){.tenant-app *{animation-duration:.01ms !important;transition-duration:.01ms !important}}

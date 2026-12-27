@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Workspace Settings · {{ tenant.business_name }} · AgentOS</title>
+  <link rel="stylesheet" href="/static/css/tenant.css?v=20261209-phase3">
+  <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
+  <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_unified_professional.css?v=20261020-close-cross1">
+  <link rel="stylesheet" href="/static/css/tenant_profile.css?v=20261014-profile1">
+  <link rel="stylesheet" href="/static/css/tenant_readability.css?v=20261014-readability1">
+  <link rel="stylesheet" href="/static/css/tenant_channels.css?v=20261209-phase3">
+</head>
+{% set active_page = 'settings' %}
+{% set breadcrumb = 'Workspace / Administration / Workspace Settings' %}
+<body class="tenant-app" data-tenant-slug="{{ tenant.slug }}">
+{% include "_tenant_sidebar.html" %}
+<main class="main-shell">
+{% include "_tenant_topbar.html" %}
+
+<div class="content settings-page">
+  <section class="channels-hero">
+    <div>
+      <span class="eyebrow blue">WORKSPACE CONFIGURATION</span>
+      <h1>Workspace Settings &amp; Compliance</h1>
+      <p>Manage {{ tenant.business_name }}'s company profile, UAE telemarketing calling windows, AI language defaults, and team alert preferences.</p>
+    </div>
+  </section>
+
+  <form id="workspaceSettingsForm" class="channels-grid">
+    <section class="channel-card">
+      <div class="channel-card-head">
+        <div>
+          <span class="eyebrow blue">COMPANY PROFILE</span>
+          <h2>Business Identity</h2>
+          <p>Shown to customers in Website Chat, AI Voice disclosures, and viewing confirmations.</p>
+        </div>
+      </div>
+      <div class="form-grid two">
+        <label><span>Business name *</span><input id="setBusinessName" required maxlength="200"></label>
+        <label><span>Workspace slug</span><input id="setSlug" disabled></label>
+        <label><span>Company email</span><input id="setCompanyEmail" type="email" maxlength="255"></label>
+        <label><span>Company phone</span><input id="setCompanyPhone" maxlength="60" placeholder="+97141234567"></label>
+        <label><span>Country</span><input id="setCountry" maxlength="100" value="UAE"></label>
+        <label><span>City</span><input id="setCity" maxlength="100" value="Dubai"></label>
+        <label><span>Timezone</span><input id="setTimezone" maxlength="100" value="Asia/Dubai"></label>
+        <label><span>Brand Accent Color</span><input id="setAccentColor" type="color" value="#0176d3" style="padding:4px 6px"></label>
+      </div>
+    </section>
+
+    <section class="channel-card">
+      <div class="channel-card-head">
+        <div>
+          <span class="eyebrow blue">UAE COMPLIANCE &amp; AI BEHAVIOR</span>
+          <h2>Calling Windows, Language &amp; Alerts</h2>
+          <p>Enforce UAE TDRA telemarketing hours (9:00 AM – 6:00 PM) and automated CRM handoff behavior.</p>
+        </div>
+      </div>
+      <div class="form-grid two">
+        <label><span>Allowed Calling Start</span><input id="setCallStart" type="time" value="09:00"></label>
+        <label><span>Allowed Calling End</span><input id="setCallEnd" type="time" value="18:00"></label>
+        <label><span>Default AI Language</span>
+          <select id="setDefaultLang">
+            <option value="en">English</option>
+            <option value="ar">Arabic</option>
+          </select>
+        </label>
+        <label><span>Staff Alert Email</span><input id="setNotifEmail" type="email" placeholder="team@company.ae"></label>
+      </div>
+      <label class="switch-row">
+        <div><strong>Bilingual Arabic + English Support</strong><small>Allow AI Brain to mirror Arabic or English customer messages automatically.</small></div>
+        <input id="setBilingual" type="checkbox" checked>
+      </label>
+      <label class="switch-row">
+        <div><strong>UAE DNCR Compliance Check</strong><small>Require opt-in / DNCR verification before outbound marketing calls.</small></div>
+        <input id="setDncr" type="checkbox" checked>
+      </label>
+      <label class="switch-row">
+        <div><strong>Auto-Create CRM Lead from AI Brain</strong><small>Automatically link verified Website/WhatsApp/Voice enquiries to Leads.</small></div>
+        <input id="setAutoLead" type="checkbox" checked>
+      </label>
+      <label class="switch-row">
+        <div><strong>Notify Team on Pending Viewing Requests</strong><small>Surface instant topbar alerts when the AI Brain captures a viewing request.</small></div>
+        <input id="setNotifyViewing" type="checkbox" checked>
+      </label>
+    </section>
+
+    <section class="channel-card full-span" style="flex-direction:row;align-items:center;justify-content:space-between">
+      <div id="settingsStatusMsg" style="flex:1"></div>
+      <button type="submit" class="btn btn-primary compact">Save workspace settings</button>
+    </section>
+  </form>
+</div>
+</main>
+<script src="/static/js/tenant_settings.js?v=20261209-phase3"></script>
+<script defer src="/static/js/tenant_profile.js?v=20261209-phase3"></script>
+</body>
+</html>

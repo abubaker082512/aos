@@ -1,0 +1,33 @@
+/* AgentOS tenant account dropdown + appearance settings */
+.tenant-app .topbar{overflow:visible}
+.tenant-account{position:relative;z-index:40}
+.tenant-account-trigger{border:1px solid transparent;background:transparent;color:var(--navy,#172b48);display:flex;align-items:center;gap:10px;border-radius:12px;padding:6px 9px;min-height:42px;cursor:pointer;font-size:13px;font-weight:700}
+.tenant-account-trigger:hover,.tenant-account-trigger[aria-expanded="true"]{background:#f2f7fd;border-color:#dce7f1}
+.tenant-account-chevron{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#7c8fa5}
+.tenant-account-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(320px,calc(100vw - 28px));padding:12px;background:#fff;color:#273b50;border:1px solid #dce6ef;border-radius:16px;box-shadow:0 20px 48px rgba(20,43,76,.18);z-index:60}
+.tenant-account-menu[hidden]{display:none!important}
+.tenant-account-heading{display:flex;align-items:center;gap:11px;padding:8px 6px 13px}
+.tenant-account-avatar{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:13px;color:#075caa;background:#eaf4ff;font-weight:800;font-size:16px}
+.tenant-account-heading strong{display:block;font-size:14px;color:#122c4b}
+.tenant-account-heading small{display:block;font-size:12px;color:#718398;margin-top:3px}
+.tenant-menu-label{font-size:10px;letter-spacing:.1em;font-weight:800;color:#8494a6;margin:7px 7px 9px}
+.tenant-theme-picker{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;background:#f2f5f9;border-radius:10px;padding:4px}
+.tenant-theme-picker button{min-height:35px;border:0;border-radius:8px;background:transparent;color:#566a80;font-weight:700;font-size:12px;cursor:pointer}
+.tenant-theme-picker button[aria-pressed="true"]{background:#fff;color:#0868b8;box-shadow:0 1px 5px rgba(11,31,58,.12)}
+.tenant-account-divider{border-top:1px solid #e9eef4;margin:11px 0}
+.tenant-account-menu-link,.tenant-account-logout{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;background:transparent;border:0;border-radius:9px;padding:11px 10px;color:#354d67;font-size:13px;font-weight:600;line-height:1.4;font-family:inherit;text-decoration:none;cursor:pointer;text-align:left}
+.tenant-account-menu-link:hover{background:#f0f6fd;color:#0868b8}
+.tenant-account-logout{color:#b63d3d;font-weight:700}.tenant-account-logout:hover{background:#fff2f2}
+.tenant-menu-note{font-size:12px;color:#b63d3d;margin:0 6px;line-height:1.4}.tenant-menu-note:empty{display:none}
+.tenant-account-trigger:focus-visible,.tenant-account-menu button:focus-visible,.tenant-account-menu a:focus-visible{outline:2px solid #1976d2;outline-offset:2px}
+@media(max-width:650px){.tenant-account-name{display:none}.tenant-account-trigger{padding:4px;gap:4px}.tenant-account-menu{right:-8px}}
+/* Theme applies only to tenant workspace pages. Existing content remains operational. */
+html[data-agentos-theme="dark"] body.tenant-app{--bg:#101c2c;--white:#17263a;--navy:#eff6ff;--text:#d5e3f2;--muted:#9fb0c5;--line:#35465d;background:#101c2c;color:#d5e3f2}
+html[data-agentos-theme="dark"] .tenant-app :is(.topbar,.sidebar,.tenant-switcher,.content,.panel,.metric-card,.property-stat-grid article,.login-card,.data-table td,.dashboard-welcome,.modal-card,.tenant-account-menu){background-color:#17263a!important;color:#d5e3f2}
+html[data-agentos-theme="dark"] .tenant-app :is(.page-heading h1,.panel-heading h2,.table-strong,.property-main strong,.tenant-account-trigger,.tenant-account-heading strong,.sidebar-brand strong,.tenant-switcher strong,.user-mini strong){color:#f0f6ff!important}
+html[data-agentos-theme="dark"] .tenant-app :is(.data-table th,.data-table tr:hover td,.nav-item:hover,.property-toolbar,.modal-head){background:#21334a!important;color:#ccdced}
+html[data-agentos-theme="dark"] .tenant-app :is(input,select,textarea,.btn-secondary,.icon-row-action){background:#20344d!important;border-color:#485d75!important;color:#edf5ff!important}
+html[data-agentos-theme="dark"] .tenant-app .tenant-account-menu{border-color:#43546b!important}
+html[data-agentos-theme="dark"] .tenant-app .tenant-theme-picker{background:#20344d}
+html[data-agentos-theme="dark"] .tenant-app .tenant-theme-picker button[aria-pressed="true"]{background:#33516f;color:#fff}
+html[data-agentos-theme="dark"] .tenant-app .tenant-account-heading small{color:#aec0d3}

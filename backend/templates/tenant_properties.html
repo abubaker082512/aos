@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Properties · {{ tenant.business_name }} · AgentOS</title>
+    <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
+    <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
+    <link rel="stylesheet" href="/static/css/property_media_viewer.css?v=20261016-full-property-view1">
+    <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261020-upload-dates5">
+    <link rel="stylesheet" href="/static/css/tenant_profile.css?v=20261014-profile12">
+    <link rel="stylesheet" href="/static/css/tenant_unified_professional.css?v=20261020-close-cross1">
+    <link rel="stylesheet" href="/static/css/property_updated_by.css?v=20261020-close-cross1">
+</head>
+{% set active_page = 'properties' %}
+{% set breadcrumb = 'Workspace / Sales / Properties' %}
+<body class="tenant-app" data-tenant-slug="{{ tenant.slug }}">
+    {% include "_tenant_sidebar.html" %}
+
+    <main class="main-shell">
+        {% include "_tenant_topbar.html" %}
+        <div class="content properties-content">
+            <section class="page-heading property-heading">
+                <div><span class="eyebrow blue">REAL ESTATE INVENTORY</span><h1>Properties</h1><p>Maintain clean, searchable inventory used by your team and the AgentOS Brain.</p></div>
+                <div class="heading-actions">
+                    <button class="btn btn-secondary compact"
+                            type="button"
+                            id="bulkImportButton"
+                            onclick="window.location.href='/t/{{ tenant.slug }}/properties/import'">
+                        Bulk import
+                    </button>
+                    <button class="btn btn-primary compact" id="addPropertyButton" type="button">+ Add property</button>
+                </div>
+            </section>
+
+            <section class="property-stat-grid">
+                <article><span>Total listings</span><strong id="statTotal">0</strong></article>
+                <article><span>Active</span><strong id="statActive">0</strong></article>
+                <article><span>Draft</span><strong id="statDraft">0</strong></article>
+                <article><span>Sold / Rented</span><strong id="statClosed">0</strong></article>
+            </section>
+
+            <section class="panel property-panel">
+                <div class="property-toolbar properties-toolbar-clean">
+                    <div class="search-box"><input id="propertySearch" type="search" placeholder="Search reference, title, area, community or building"></div>
+                    <select id="statusFilter"><option value="">All statuses</option><option>ACTIVE</option><option>INACTIVE</option><option>DRAFT</option><option>SOLD</option><option>RENTED</option></select>
+                    <select id="purposeFilter"><option value="">All intents</option><option value="SALE">For sale</option><option value="RENT">For rent</option></select>
+                    <select id="uploaderFilter" aria-label="Filter properties by uploader"><option value="">All uploaders</option></select>
+                    <button class="property-refresh-icon" id="refreshProperties" type="button" title="Refresh properties" aria-label="Refresh properties"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-5L4 8" /><path d="M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14 5l2-2" /><path d="M20 20v-4h-4" /></svg></button>
+                    <div class="property-date-filters" role="group" aria-label="Filter properties by upload date">
+                        <div class="property-date-heading"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Upload date</span></div>
+                        <label><span>From</span><input id="uploadedFrom" type="date" aria-label="Uploaded from date"></label>
+                        <span class="property-date-to">to</span>
+                        <label><span>To</span><input id="uploadedTo" type="date" aria-label="Uploaded to date"></label>
+                        <button class="property-date-clear" id="clearUploadDates" type="button" title="Clear upload date filter" aria-label="Clear upload date filter" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></button>
+                    </div>
+                </div>
+                <div id="propertiesMessage" class="inline-message" hidden></div>
+                <div class="table-wrap">
+                    <table class="data-table property-table refined-property-table">
+                        <thead><tr><th>Area</th><th>Location</th><th>Purpose</th><th>Property type</th><th>Price</th><th>Status</th><th>Uploaded by</th><th>Last Edited By</th><th>Uploaded at</th><th>Actions</th></tr></thead>
+                        <tbody id="propertiesBody"><tr><td colspan="10" class="empty-row">Loading properties…</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="propertyModal" hidden>
+        <div class="modal-card property-modal-card">
+            <div class="modal-head"><div><span class="eyebrow blue">PROPERTY RECORD</span><h2 id="propertyModalTitle">Add property</h2></div><button type="button" class="modal-close" id="closePropertyModal" aria-label="Close property form"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+            <form id="propertyForm">
+                <input type="hidden" id="propertyId">
+                <div class="form-grid two">
+                    <label><span>Reference number *</span><input id="reference_number" required placeholder="APT-0001"></label>
+                    <label><span>Title *</span><input id="title" required placeholder="Marina 4BR Apartment"></label>
+                    <label><span>Purpose *</span><select id="purpose"><option value="SALE">For sale</option><option value="RENT">For rent</option></select></label>
+                    <label><span>Property type *</span><select id="propertyCategory" required><option value="RESIDENTIAL">Residential</option><option value="COMMERCIAL">Commercial</option></select></label>
+                    <label><span>Subtype *</span><select id="property_type" required><option value="">Select a property type</option></select></label>
+                    <label><span>Area</span><input id="area" placeholder="Dubai Marina"></label>
+                    <label><span>Community</span><input id="community" placeholder="Marina Gate"></label>
+                    <label><span>Building</span><input id="building" placeholder="Tower 1"></label>
+                    <label><span>Status</span><select id="status"><option>ACTIVE</option><option>INACTIVE</option><option>DRAFT</option><option>SOLD</option><option>RENTED</option></select></label>
+                    <label><span>Bedrooms</span><input id="bedrooms" type="number" min="0" step="1"></label>
+                    <label><span>Bathrooms</span><input id="bathrooms" type="number" min="0" step="0.5"></label>
+                    <label><span>Price</span><input id="price" type="number" min="0" step="0.01"></label>
+                    <label><span>Currency</span><input id="currency" value="AED"></label>
+                    <label><span>Size</span><input id="size" type="number" min="0" step="0.01"></label>
+                    <label><span>Size unit</span><select id="size_unit"><option value="sqft">sq ft</option><option value="sqm">sq m</option></select></label>
+                    <label><span>Furnishing</span><select id="furnishing"><option value="">Not specified</option><option>Furnished</option><option>Semi-Furnished</option><option>Unfurnished</option></select></label>
+                    <label id="uploadedByField" hidden><span>Uploaded by</span><input id="uploaded_by_display" type="text" readonly aria-label="Uploaded by"></label>
+                    <label id="agentPhoneField"><span>Agent phone</span><input id="agent_phone"></label>
+                    <label id="updatedByField" hidden><span>Last Edited By</span><input id="updated_by_display" type="text" readonly aria-label="Last Edited By"></label>
+                    <label>
+                        <span>Latitude *</span>
+                        <input id="latitude"
+                               type="number"
+                               min="-90"
+                               max="90"
+                               step="0.0000001"
+                               required
+                               placeholder="25.0800000">
+                    </label>
+                    <label>
+                        <span>Longitude *</span>
+                        <input id="longitude"
+                               type="number"
+                               min="-180"
+                               max="180"
+                               step="0.0000001"
+                               required
+                               placeholder="55.1400000">
+                    </label>
+                </div>
+                <label class="full-field"><span>Description</span><textarea id="description" rows="4" placeholder="Property highlights and useful customer-facing details"></textarea></label>
+                <div id="formError" class="form-error" hidden></div>
+                <div class="modal-actions"><button type="button" class="btn btn-secondary" id="cancelProperty">Cancel</button><button type="submit" class="btn btn-primary" id="saveProperty">Save property</button></div>
+            </form>
+        </div>
+    </div>
+
+
+
+
+    <div class="modal-backdrop property-media-backdrop" id="propertyViewModal" hidden>
+        <div class="property-media-viewer">
+
+            <header class="property-media-header">
+                <div class="property-media-title">
+                    <span class="eyebrow blue">PROPERTY RECORD</span>
+                    <h2 id="viewPropertyTitle">Property</h2>
+                    <div class="property-media-reference">
+                        <span id="viewPropertyReference">—</span>
+                        <span class="property-media-dot"></span>
+                        <strong id="viewMediaCount">0 files</strong>
+                    </div>
+                </div>
+
+                <button class="property-media-close"
+                        id="closePropertyViewModal"
+                        type="button"
+                        aria-label="Close media viewer">
+                    Close
+                </button>
+            </header>
+
+            <div class="property-media-filterbar">
+                <div class="property-media-filters" id="propertyMediaFilters">
+                    <button class="media-filter active" type="button" data-type="ALL">
+                        All <span id="mediaCountAll">0</span>
+                    </button>
+                    <button class="media-filter" type="button" data-type="IMAGE">
+                        Images <span id="mediaCountImages">0</span>
+                    </button>
+                    <button class="media-filter" type="button" data-type="VIDEO">
+                        Videos <span id="mediaCountVideos">0</span>
+                    </button>
+                    <button class="media-filter" type="button" data-type="FLOORPLAN">
+                        Floorplans <span id="mediaCountFloorplans">0</span>
+                    </button>
+                    <button class="media-filter" type="button" data-type="BROCHURE">
+                        Brochures <span id="mediaCountBrochures">0</span>
+                    </button>
+                    <button class="media-filter" type="button" data-type="PDF">
+                        Documents <span id="mediaCountDocuments">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <main class="property-media-content">
+
+                <aside class="property-details-panel">
+                    <span class="eyebrow blue">PROPERTY DETAILS</span>
+                    <h3>Listing information</h3>
+                    <div id="propertyDetailsList" class="property-details-list"></div>
+                </aside>
+
+                <section class="property-media-preview-column">
+                    <div id="propertyHeroMedia" class="property-media-hero">
+                        <div class="property-media-empty-state">
+                            <div class="property-media-empty-icon">▣</div>
+                            <strong>No media attached</strong>
+                            <span>Images and property files will appear here.</span>
+                        </div>
+                    </div>
+
+                    <div id="propertyMediaThumbs" class="property-media-thumbnails"></div>
+                </section>
+
+                <aside class="property-media-library">
+                    <div class="property-media-library-head">
+                        <div>
+                            <span class="eyebrow blue">MEDIA LIBRARY</span>
+                            <h3>Attached files</h3>
+                        </div>
+
+                        <button type="button"
+                                id="openAllPropertyMedia"
+                                class="property-open-all"
+                                hidden>
+                            Open all
+                        </button>
+                    </div>
+
+                    <div id="propertyFileList" class="property-media-file-list">
+                        <div class="property-media-empty-state small">
+                            No property media attached.
+                        </div>
+                    </div>
+                </aside>
+
+            </main>
+
+            <footer class="property-media-footer">
+                <div class="property-media-footer-copy">
+                    <strong id="viewFooterReference">—</strong>
+                    <span>Property details and media</span>
+                </div>
+
+                <button class="btn btn-secondary"
+                        type="button"
+                        id="closePropertyViewFooter">
+                    Close
+                </button>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="/static/js/tenant_properties.js?v=20261020-property-subtypes1"></script>
+    <script defer src="/static/js/tenant_profile.js?v=20261014-profile1"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ tenant.business_name }} · Dashboard · AgentOS</title>
+  <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
+  <link rel="stylesheet" href="/static/css/tenant_dashboard_pro.css?v=20261018-workspacestatus1">
+  <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261110-mobile-sidebar-logo1">
+
+  <link rel="stylesheet" href="/static/css/tenant_unified_professional.css?v=20261020-close-cross1">
+  <link rel="stylesheet" href="/static/css/tenant_profile.css?v=20261014-profile1">
+  <link rel="stylesheet" href="/static/css/tenant_readability.css?v=20261014-readability1">
+  <link rel="stylesheet" href="/static/css/tenant_dashboard_layout_fix.css?v=20261014-dashgrid1">
+</head>
+
+{% set active_page = 'dashboard' %}
+{% set breadcrumb = 'Workspace / Dashboard' %}
+
+<body class="tenant-app" data-tenant-slug="{{ tenant.slug }}">
+  {% include "_tenant_sidebar.html" %}
+
+  <main class="main-shell">
+    {% include "_tenant_topbar.html" %}
+
+    <div class="content dashboard-pro">
+      <section class="dashboard-welcome">
+        <div>
+          <span class="eyebrow blue">BUSINESS OVERVIEW</span>
+          <h1>Welcome back, {{ user.full_name.split(' ')[0] }}.</h1>
+          <p>Here’s a live snapshot of {{ tenant.business_name }} and the areas that need your attention.</p>
+        </div>
+
+        <div class="dashboard-welcome-actions">
+          <span class="workspace-status"><span></span> Workspace online</span>
+          <!--{% if tenant.industry_code == 'real_estate' %}
+          <a class="btn btn-primary compact" href="/t/{{ tenant.slug }}/properties">+ Add property</a>
+          {% endif %}-->
+        </div>
+      </section>
+
+      <section class="dashboard-kpis">
+        <a class="dashboard-kpi" href="/t/{{ tenant.slug }}/properties">
+          <div class="dashboard-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 19V8.5L12 4l8 4.5V19h-5v-6H9v6H4Z"/></svg>
+          </div>
+          <div>
+            <span>Total listings</span>
+            <strong id="propertiesStat">0</strong>
+            <small>Tenant inventory</small>
+          </div>
+        </a>
+
+        <a class="dashboard-kpi" href="/t/{{ tenant.slug }}/leads">
+          <div class="dashboard-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM8 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 0c-2.7 0-8 1.35-8 4v3h12v-3c0-2.65-2.7-4-4-4Z"/></svg>
+          </div>
+          <div>
+            <span>Active leads</span>
+            <strong id="leadsStat">0</strong>
+            <small>Open opportunities</small>
+          </div>
+        </a>
+
+        <a class="dashboard-kpi" href="/t/{{ tenant.slug }}/viewings">
+          <div class="dashboard-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm11 8H6v10h12V10Z"/></svg>
+          </div>
+          <div>
+            <span>Upcoming viewings</span>
+            <strong id="viewingsStat">0</strong>
+            <small>Scheduled visits</small>
+          </div>
+        </a>
+
+        <a class="dashboard-kpi" href="/t/{{ tenant.slug }}/conversations">
+          <div class="dashboard-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Zm4 5h8V7H8v2Zm0 4h6v-2H8v2Z"/></svg>
+          </div>
+          <div>
+            <span>Conversations</span>
+            <strong id="conversationsStat">0</strong>
+            <small>Open / pending</small>
+          </div>
+        </a>
+
+        <a class="dashboard-kpi" href="/t/{{ tenant.slug }}/tasks">
+          <div class="dashboard-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6L20 8.5l-1.4-1.4-9.1 9.1Z"/></svg>
+          </div>
+          <div>
+            <span>Open tasks</span>
+            <strong id="tasksStat">0</strong>
+            <small>Follow-ups to complete</small>
+          </div>
+        </a>
+
+        <a class="dashboard-kpi" href="/t/{{ tenant.slug }}/users">
+          <div class="dashboard-kpi-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5Z"/></svg>
+          </div>
+          <div>
+            <span>Active users</span>
+            <strong id="activeUsersStat">0</strong>
+            <small>Workspace members</small>
+          </div>
+        </a>
+      </section>
+
+      <section class="dashboard-main-grid">
+        <article class="dashboard-panel dashboard-actions-panel">
+          <div class="dashboard-panel-head">
+            <div>
+              <span class="eyebrow blue">QUICK ACTIONS</span>
+              <h2>Keep the business moving</h2>
+            </div>
+          </div>
+
+          <div class="quick-action-grid">
+            <a href="/t/{{ tenant.slug }}/properties" class="quick-action">
+              <div class="quick-action-icon">01</div>
+              <div><strong>Manage inventory</strong><span>Add, edit and review active listings.</span></div>
+              <b>→</b>
+            </a>
+
+            <a href="/t/{{ tenant.slug }}/leads" class="quick-action">
+              <div class="quick-action-icon">02</div>
+              <div><strong>Work your leads</strong><span>Review new prospects and qualification details.</span></div>
+              <b>→</b>
+            </a>
+
+            <a href="/t/{{ tenant.slug }}/pipeline" class="quick-action">
+              <div class="quick-action-icon">03</div>
+              <div><strong>Review pipeline</strong><span>Move opportunities through sales stages.</span></div>
+              <b>→</b>
+            </a>
+
+            <a href="/t/{{ tenant.slug }}/brain" class="quick-action">
+              <div class="quick-action-icon">04</div>
+              <div><strong>Open AI Brain</strong><span>Test memory, conversation and grounded search.</span></div>
+              <b>→</b>
+            </a>
+          </div>
+        </article>
+
+        <article class="dashboard-panel workspace-profile-panel">
+          <div class="dashboard-panel-head">
+            <div>
+              <span class="eyebrow blue">WORKSPACE</span>
+              <h2>Account summary</h2>
+            </div>
+            <span class="dashboard-plan">{{ tenant.plan_name }}</span>
+          </div>
+
+          <div class="workspace-profile">
+            <div><span>Business</span><strong>{{ tenant.business_name }}</strong></div>
+            <div><span>Industry</span><strong>{{ tenant.industry_name }}</strong></div>
+            <div><span>Location</span><strong>{{ tenant.city or '—' }}{% if tenant.country %}, {{ tenant.country }}{% endif %}</strong></div>
+            <div><span>Timezone</span><strong>{{ tenant.timezone }}</strong></div>
+            <div><span>Database</span><strong class="mono">{{ tenant.database_name }}</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="dashboard-bottom-grid">
+        <article class="dashboard-panel">
+          <div class="dashboard-panel-head">
+            <div>
+              <span class="eyebrow blue">OPERATIONS</span>
+              <h2>Workspace health</h2>
+            </div>
+            <span class="health-status"><i></i> Operational</span>
+          </div>
+
+          <div class="health-grid">
+            <div><span>Tenant database</span><strong>Connected</strong><small>Dedicated PostgreSQL workspace</small></div>
+            <div><span>Authentication</span><strong>Active</strong><small>Isolated tenant session</small></div>
+            <div><span>RBAC</span><strong>Enabled</strong><small>Roles and permissions enforced</small></div>
+            <div><span>AI Brain</span><strong>Available</strong><small>Human conversation testing</small></div>
+          </div>
+        </article>
+
+        <article class="dashboard-panel attention-panel">
+          <div class="dashboard-panel-head">
+            <div>
+              <span class="eyebrow blue">FOCUS</span>
+              <h2>What to check next</h2>
+            </div>
+          </div>
+
+          <div class="attention-list">
+            <a href="/t/{{ tenant.slug }}/leads"><span>Lead pipeline</span><strong id="focusLeads">0 active</strong></a>
+            <a href="/t/{{ tenant.slug }}/viewings"><span>Upcoming viewings</span><strong id="focusViewings">0 scheduled</strong></a>
+            <a href="/t/{{ tenant.slug }}/tasks"><span>Open follow-ups</span><strong id="focusTasks">0 tasks</strong></a>
+            <a href="/t/{{ tenant.slug }}/conversations"><span>Customer conversations</span><strong id="focusConversations">0 open</strong></a>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/js/tenant_dashboard.js?v=20260924-ui1"></script>
+<script defer src="/static/js/tenant_profile.js?v=20261014-profile1"></script>
+</body>
+</html>

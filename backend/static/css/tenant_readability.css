@@ -1,0 +1,73 @@
+/* AgentOS tenant readable typography layer — scoped to workspace, typography only. */
+/* Loaded after other styles. Existing layout, events and backend remain untouched. */
+body.tenant-app {
+  --agentos-readable: clamp(14px, .14vw + 12.9px, 14px);
+  --agentos-secondary: clamp(12px, .17vw + 10.7px, 13.5px);
+  font-size: var(--agentos-readable);
+}
+/* Stat cards: retain prominent numbers, improve supporting values */
+.tenant-app .dashboard-kpi span,
+.tenant-app .metric-card span,
+.tenant-app .property-stat-grid article span,
+.tenant-app .property-stat-grid span {
+  font-size: clamp(12px, .18vw + 10.7px, 13.5px) !important;
+  line-height: 1.4 !important;
+}
+.tenant-app .dashboard-kpi small,
+.tenant-app .metric-card small,
+.tenant-app .dashboard-kpi .subtext,
+.tenant-app .dashboard-welcome p {
+  font-size: var(--agentos-secondary) !important;
+  line-height: 1.45 !important;
+}
+.tenant-app .dashboard-kpi strong { font-size: clamp(23px, 1.15vw + 8px, 28px) !important; }
+/* Workspace summary, panels, operational health, and quick actions */
+.tenant-app .workspace-profile span,
+.tenant-app .workspace-profile strong,
+.tenant-app .health-grid span,
+.tenant-app .health-grid strong,
+.tenant-app .health-grid small,
+.tenant-app .attention-list span,
+.tenant-app .attention-list strong,
+.tenant-app .quick-action span,
+.tenant-app .quick-action strong,
+.tenant-app .dashboard-plan,
+.tenant-app .health-status,
+.tenant-app .dashboard-panel p {
+  font-size: var(--agentos-secondary) !important;
+  line-height: 1.48 !important;
+}
+.tenant-app .workspace-profile .mono {
+  font-size: clamp(11px, .12vw + 9.8px, 12px) !important;
+  line-height: 1.5 !important;
+}
+/* General tables, forms and detail labels */
+.tenant-app .data-table { font-size: var(--agentos-readable) !important; }
+.tenant-app .data-table th { font-size: clamp(11.5px, .12vw + 10.4px, 12.5px) !important; }
+.tenant-app .data-table td { font-size: var(--agentos-readable) !important; }
+.tenant-app .data-table :is(small, span):not(.property-status):not(.purpose-badge) {
+  font-size: var(--agentos-secondary) !important;
+}
+.tenant-app .data-table .table-strong,
+.tenant-app .data-table .listing-title { font-size: var(--agentos-readable) !important; }
+.tenant-app .listing-meta,
+.tenant-app .listing-ref,
+.tenant-app .page-heading p,
+.tenant-app .breadcrumb,
+.tenant-app .top-user,
+.tenant-app label,
+.tenant-app .inline-message { font-size: var(--agentos-secondary) !important; line-height: 1.5 !important; }
+.tenant-app :is(input, select, textarea, button) { font-size: var(--agentos-readable); }
+/* Conversation content must be comfortably readable */
+.tenant-app :is(.chat-message,.message-bubble,.message-content,.conversation-message,.brain-message,.chat-bubble) {
+  font-size: var(--agentos-readable) !important;
+  line-height: 1.55 !important;
+}
+/* Tiny badges and summary metadata */
+.tenant-app :is(.status-pill,.property-status,.purpose-badge,.workspace-badge,.environment-badge) {
+  font-size: clamp(11px, .14vw + 9.8px, 12px) !important;
+}
+@media (max-width: 760px) {
+  body.tenant-app { --agentos-readable:14px; --agentos-secondary:12px; }
+  .tenant-app .data-table { font-size:14px !important; }
+}

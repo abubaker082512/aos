@@ -1,0 +1,12 @@
+.venv/
+.venv_local/
+.vs/
+.env
+.env.*
+__pycache__/
+*.pyc
+*.log
+~$*
+.pytest_cache/
+storage/voice_models/
+storage/voice_recordings/

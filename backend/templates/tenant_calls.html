@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calls · {{ tenant.business_name }} · AgentOS</title>
+  <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
+  <link rel="stylesheet" href="/static/css/tasks.css?v=20260922-phase2d">
+  <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/tenant_unified_professional.css?v=20261020-close-cross1">
+  <link rel="stylesheet" href="/static/css/tenant_profile.css?v=20261014-profile1">
+  <link rel="stylesheet" href="/static/css/tenant_readability.css?v=20261014-readability1">
+  <link rel="stylesheet" href="/static/css/tenant_calls.css?v=20261102-call-modules1">
+</head>
+{% set active_page = 'inbound_calls' if call_module == 'inbound' else 'outbound_calls' %}
+{% set module_label = 'Inbound Calls' if call_module == 'inbound' else 'Outbound Calls' %}
+{% set breadcrumb = 'Workspace / Communication / ' ~ module_label %}
+<body class="tenant-app" data-tenant-slug="{{ tenant.slug }}" data-call-module="{{ call_module }}" data-can-manage-calls="{{ 'true' if can_manage_calls else 'false' }}">
+{% include "_tenant_sidebar.html" %}
+<main class="main-shell">
+{% include "_tenant_topbar.html" %}
+<div class="content calls-content">
+  <section class="page-heading property-heading calls-heading">
+    <div><span class="eyebrow blue">CUSTOMER COMMUNICATION</span><h1>{{ module_label }}</h1><p>{% if call_module == 'inbound' %}Review inbound activity, missed callers, routing notes and call outcomes.{% else %}Manage permissioned outbound follow-ups, schedules, attempts and customer opt-outs.{% endif %}</p></div>
+    {% if can_manage_calls %}<div class="calls-heading-actions">
+      <button id="logCall" class="btn btn-primary compact" type="button">{% if call_module == 'inbound' %}＋ Log inbound call{% else %}＋ Schedule outbound call{% endif %}</button>
+    </div>{% endif %}
+  </section>
+
+  <div class="calls-provider-note"><span aria-hidden="true">☎</span><p><strong id="voiceProviderStatus">Checking telephony provider…</strong><br><span id="voiceProviderDescription">{% if call_module == 'inbound' %}Twilio inbound calls disclose AI identity and request consent before speech recognition or transcript storage.{% else %}Outbound calls require recorded customer authorization and honor opt-outs and attempt limits.{% endif %}</span><small id="voiceProviderSetup" hidden></small></p></div>
+
+  {% if call_module == 'inbound' %}
+  <section class="voice-profile-panel">
+    <div><span class="eyebrow blue">VOICE AI PROFILE</span><h2>Inbound assistant</h2><p id="voiceProfileSubtitle">Profile and disclosure controls sync with your connected voice channel.</p></div>
+    <div class="voice-profile-fields"><label><span>Voice profile</span><select id="voiceProfileSelect" disabled><option>Not configured</option></select></label><label><span>Language</span><select id="voiceLanguageSelect" disabled><option>Provider required</option></select></label><label><span>AI disclosure</span><input id="voiceDisclosureInput" disabled value="Voice AI should disclose its identity before assisting."></label></div>
+    <span id="voiceProfileState" class="integration-state">Checking provider…</span>
+  </section>
+  {% endif %}
+
+  <section class="calls-stat-grid" aria-label="Call activity summary">
+    {% if call_module == 'inbound' %}
+    <article><span>Live</span><strong id="callLive">0</strong></article>
+    <article><span>Missed</span><strong id="callMissed">0</strong></article>
+    <article><span>Transferred</span><strong id="callTransferred">0</strong></article>
+    <article><span>Completed</span><strong id="callCompleted">0</strong></article>
+    {% else %}
+    <article><span>Queued</span><strong id="callQueued">0</strong></article>
+    <article><span>Attempts</span><strong id="callAttempts">0</strong></article>
+    <article><span>Opt-outs</span><strong id="callOptedOut">0</strong></article>
+    <article><span>Completed</span><strong id="callCompleted">0</strong></article>
+    {% endif %}
+  </section>
+
+  <section class="panel calls-panel">
+    {% if call_module == 'inbound' %}<div class="call-queue-tabs" role="group" aria-label="Inbound call views"><button type="button" class="active" data-call-view="">All inbound</button><button type="button" data-call-view="LIVE">Live queue</button><button type="button" data-call-view="MISSED">Missed calls</button></div>{% endif %}
+    <div class="calls-toolbar">
+      <label class="calls-search"><span aria-hidden="true">⌕</span><input id="callSearch" type="search" placeholder="Search name, phone or notes" aria-label="Search calls"></label>
+      <select id="callStatus" aria-label="Filter call status"><option value="">All statuses</option><option value="LIVE">Live queue</option><option value="QUEUED">Queued</option><option value="SCHEDULED">Scheduled</option><option value="RINGING">Ringing</option><option value="CONNECTED">Connected</option><option value="ON_HOLD">On hold</option><option value="IN_PROGRESS">In progress</option><option value="TRANSFERRED">Transferred</option><option value="COMPLETED">Completed</option><option value="MISSED">Missed</option><option value="NO_ANSWER">No answer</option><option value="BUSY">Busy</option><option value="FAILED">Failed</option><option value="VOICEMAIL">Voicemail</option><option value="CANCELLED">Cancelled</option></select>
+      <button id="callRefresh" class="btn btn-secondary compact" type="button">Refresh</button>
+    </div>
+    <div id="callMessage" class="calls-message" role="status" aria-live="polite"></div>
+    <div class="table-wrap calls-table-wrap">
+      <table class="data-table calls-table">
+        <thead>{% if call_module == 'inbound' %}<tr><th>Caller</th><th>Received</th><th>Call SID</th><th>Routing</th><th>Disposition</th><th>Status</th><th>Transfer</th></tr>{% else %}<tr><th>Lead / customer</th><th>Campaign</th><th>Schedule</th><th>Attempts</th><th>Authorization</th><th>Status</th><th>Call</th></tr>{% endif %}</thead>
+        <tbody id="callRows"><tr><td colspan="7" class="empty-row">Loading calls…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</main>
+
+<div id="callModal" class="modal-backdrop" hidden>
+  <div class="modal-card calls-modal-card" role="dialog" aria-modal="true" aria-labelledby="callModalTitle">
+    <div class="modal-head"><div><span class="eyebrow blue">CALL LOG</span><h2 id="callModalTitle">Record a call</h2></div><button type="button" id="closeCallModal" class="modal-close" aria-label="Close call form"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <form id="callForm">
+      <div class="form-grid two">
+        <label><span>Status *</span><select id="callFormStatus" required>{% if call_module == 'inbound' %}<option value="MISSED">Missed</option><option value="COMPLETED">Completed</option><option value="TRANSFERRED">Transferred</option><option value="IN_PROGRESS">In progress</option>{% else %}<option value="SCHEDULED">Scheduled</option><option value="QUEUED">Queued</option><option value="NO_ANSWER">No answer</option><option value="BUSY">Busy</option><option value="COMPLETED">Completed</option><option value="VOICEMAIL">Voicemail</option><option value="CANCELLED">Cancelled</option>{% endif %}</select></label>
+        <label><span>Customer name *</span><input id="callCustomerName" maxlength="180" required autocomplete="name"></label>
+        <label><span>Phone number *</span><input id="callCustomerPhone" type="tel" maxlength="60" required autocomplete="tel" placeholder="+971 50 123 4567"></label>
+        {% if call_module == 'inbound' %}
+        <label><span>Call SID</span><input id="callSid" maxlength="160" placeholder="Provider reference, if available"></label>
+        <label><span>Routed to</span><input id="routingTarget" maxlength="180" placeholder="Team or agent"></label>
+        <label><span>Disposition</span><select id="callDisposition"><option value="">Choose disposition</option><option>PROPERTY_ENQUIRY</option><option>VIEWING_REQUEST</option><option>CALLBACK</option><option>TRANSFER_REQUESTED</option><option>WRONG_NUMBER</option><option>OTHER</option></select></label>
+        <label><span>Start time</span><input id="callStartedAt" type="datetime-local"></label>
+        <label><span>End time</span><input id="callEndedAt" type="datetime-local"></label>
+        <label><span>QA score (0–100)</span><input id="callQaScore" type="number" min="0" max="100" step="1" placeholder="Optional"></label>
+        <label><span>Retention until</span><input id="retentionUntil" type="datetime-local"></label>
+        <label class="call-consent-field"><span><input id="callConsentNotice" type="checkbox"> Consent notice was given before any recording</span></label>
+        <label class="call-consent-field"><span><input id="recordingConsent" type="checkbox"> Caller consented to recording / transcript retention</span></label>
+        <label class="call-consent-field"><span><input id="callOptOut" type="checkbox"> Caller requested no future outbound calls</span></label>
+        {% else %}
+        <label><span>Campaign</span><input id="campaignName" maxlength="180" placeholder="Optional campaign name"></label>
+        <label><span>Lead reference</span><input id="leadReference" maxlength="120" placeholder="Lead ID or CRM reference"></label>
+        <label><span>Customer time zone *</span><input id="phoneTimezone" required placeholder="Asia/Dubai" value="Asia/Dubai"></label>
+        <label><span>Schedule in customer time</span><input id="scheduledAt" type="datetime-local"></label>
+        <label><span>Maximum attempts</span><input id="attemptLimit" type="number" min="1" max="20" value="3"></label>
+        <label class="call-consent-field"><span><input id="dialingAuthorized" type="checkbox" required> Customer has authorized outbound calls</span></label>
+        <label><span>Authorization basis *</span><select id="dialingAuthBasis" required><option value="">Select documented basis</option><option value="CUSTOMER_CONSENT">Customer consent</option><option value="CUSTOMER_REQUEST">Customer requested a call</option><option value="EXISTING_RELATIONSHIP">Existing customer relationship</option><option value="OTHER">Other documented permission</option></select></label>
+        {% endif %}
+        <label><span>Duration (seconds)</span><input id="callDuration" type="number" min="0" max="86400" step="1" value="0"></label>
+      </div>
+      <label class="full-field"><span>{% if call_module == 'inbound' %}Call summary / notes{% else %}Approved objective / notes{% endif %}</span><textarea id="callNotes" rows="4" maxlength="5000" placeholder="Add call context and follow-up details"></textarea></label>
+      {% if call_module == 'inbound' %}<label class="full-field"><span>Transcript (only with caller consent)</span><textarea id="callTranscript" rows="5" maxlength="100000" placeholder="Enter transcript text, if consent was obtained"></textarea></label>{% endif %}
+      <div id="callFormMessage" class="calls-message" role="alert"></div>
+      <div class="modal-actions"><button type="button" id="cancelCall" class="btn btn-secondary compact">Cancel</button><button type="submit" class="btn btn-primary compact">Save call log</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/js/tenant_calls.js?v=20261103-retry-brain-recording1"></script>
+<script defer src="/static/js/tenant_profile.js?v=20261014-profile1"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+-- Phase 2 placeholder: Medical module tables will be added here.
+-- Keeping industry schema separate prevents the platform core from becoming industry-specific.

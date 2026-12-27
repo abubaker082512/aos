@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ tenant.business_name }} · AgentOS</title>
+  <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
+  <link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1">
+</head>
+<body class="tenant-login-page" data-tenant-slug="{{ tenant.slug }}">
+  <main class="tenant-login-shell">
+    <section class="login-brand-panel">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 18.5 10.1 5h3.8L19 18.5h-3.8l-.9-2.7H9.6l-.9 2.7H5Zm5.6-5.7h2.8L12 8.6l-1.4 4.2Z"/></svg>
+        </div>
+        <div>
+          <strong>AgentOS</strong>
+          <span>Business Intelligence Platform</span>
+        </div>
+      </div>
+      <div class="login-brand-copy">
+        <span class="eyebrow">SECURE WORKSPACE</span>
+        <h1>Run your business from one intelligent workspace.</h1>
+        <p>Manage customers, inventory, tasks and future AI operations without mixing your data with another tenant.</p>
+      </div>
+      <div class="security-note">
+        <span class="security-dot"></span>
+        Dedicated tenant database
+      </div>
+    </section>
+
+    <section class="login-form-panel">
+      <div class="login-card">
+        <div class="workspace-avatar">{{ tenant.business_name[:1] | upper }}</div>
+        <div class="workspace-copy">
+          <span>{{ tenant.industry_name }}</span>
+          <h2>{{ tenant.business_name }}</h2>
+          <p>Sign in to your workspace</p>
+        </div>
+
+        {% if workspace_error %}
+        <div class="alert alert-error">{{ workspace_error }}</div>
+        {% endif %}
+
+        <form id="tenantLoginForm" autocomplete="on">
+          <label>
+            <span>Email address</span>
+            <input id="email" type="email" autocomplete="username" placeholder="owner@company.com" required {% if workspace_error %}disabled{% endif %}>
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required {% if workspace_error %}disabled{% endif %}>
+          </label>
+          <div id="loginError" class="form-error" hidden></div>
+          <button class="btn btn-primary btn-block" type="submit" {% if workspace_error %}disabled{% endif %}>
+            Sign in to workspace
+          </button>
+        </form>
+
+        <div class="login-footer">Workspace: <strong>{{ tenant.slug }}</strong></div>
+      </div>
+    </section>
+  </main>
+  <script src="/static/js/tenant_login.js"></script>
+  <script src="/static/js/password_visibility.js?v=20261110-eye1"></script>
+</body>
+</html>

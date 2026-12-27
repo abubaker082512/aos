@@ -1,0 +1,76 @@
+/* AgentOS dashboard layout correction, October 2026.
+   Layout only. Existing API, actions, and readable typography are preserved. */
+.tenant-app .dashboard-pro { min-width: 0; }
+.tenant-app .dashboard-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px;
+  align-items: stretch;
+}
+.tenant-app .dashboard-kpi {
+  min-width: 0;
+  min-height: 112px;
+  padding: 17px;
+  gap: 12px;
+  overflow: hidden;
+  align-items: center;
+}
+.tenant-app .dashboard-kpi > :not(.dashboard-kpi-icon) {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 auto;
+}
+.tenant-app .dashboard-kpi span,
+.tenant-app .dashboard-kpi small,
+.tenant-app .dashboard-kpi strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal !important;
+  text-overflow: clip !important;
+}
+.tenant-app .dashboard-kpi span {
+  line-height: 1.35 !important;
+}
+.tenant-app .dashboard-kpi small {
+  line-height: 1.4 !important;
+}
+.tenant-app .dashboard-kpi-icon { flex-shrink: 0; }
+.tenant-app .dashboard-main-grid,
+.tenant-app .dashboard-bottom-grid {
+  min-width: 0;
+}
+.tenant-app .dashboard-main-grid > *,
+.tenant-app .dashboard-bottom-grid > *,
+.tenant-app .dashboard-panel,
+.tenant-app .quick-action-grid > *,
+.tenant-app .quick-action {
+  min-width: 0;
+}
+.tenant-app .quick-action strong,
+.tenant-app .quick-action span,
+.tenant-app .workspace-profile strong {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+/* Six cards only when they can comfortably fit beside the sidebar. */
+@media (min-width: 1920px) {
+  .tenant-app .dashboard-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+}
+@media (min-width: 1600px) and (max-width: 1919px) {
+  .tenant-app .dashboard-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 1199px) {
+  .tenant-app .dashboard-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .tenant-app .dashboard-main-grid,
+  .tenant-app .dashboard-bottom-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 760px) {
+  .tenant-app .dashboard-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
+  .tenant-app .dashboard-kpi { padding: 12px; gap: 9px; min-height: 100px; }
+  .tenant-app .dashboard-kpi-icon { width: 34px; height: 34px; flex-basis: 34px; }
+  .tenant-app .dashboard-welcome { flex-direction: column; align-items: flex-start; }
+  .tenant-app .quick-action-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 420px) {
+  .tenant-app .dashboard-kpis { grid-template-columns: minmax(0, 1fr) !important; }
+}

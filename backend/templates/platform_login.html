@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentOS Platform Login</title><link rel="stylesheet" href="/static/css/platform.css"><link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1"></head>
+<body class="login-shell">
+  <section class="login-brand-panel">
+    <div class="brand-mark"><span>A</span></div>
+    <div><h1>AgentOS</h1><p>Multi-Tenant AI Business Platform</p></div>
+    <div class="login-copy"><span class="eyebrow">PLATFORM CONTROL CENTER</span><h2>Manage every tenant from one secure workspace.</h2><p>Provision customer databases, manage subscriptions, monitor tenant status and keep the platform separated from business data.</p></div>
+    <div class="login-feature-grid"><div><b>Isolated tenant DBs</b><span>Strong customer separation</span></div><div><b>Central governance</b><span>One master registry</span></div><div><b>Industry ready</b><span>Add modules without rebuilding</span></div></div>
+  </section>
+  <main class="login-card-wrap"><form class="login-card" id="loginForm"><div class="mobile-brand"><div class="brand-mark small"><span>A</span></div><b>AgentOS</b></div><span class="eyebrow blue">SUPER ADMIN</span><h2>Welcome back</h2><p>Sign in to the platform control center.</p><label>Email<input id="email" type="email" placeholder="admin@agentos.local" required></label><label>Password<input id="password" type="password" placeholder="Enter password" required></label><button class="btn primary full" type="submit">Sign in</button><div id="loginError" class="form-error"></div></form></main>
+<script src="/static/js/password_visibility.js?v=20261110-eye1"></script><script>document.getElementById('loginForm').addEventListener('submit',async(e)=>{e.preventDefault();let r=await fetch('/api/platform/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:password.value})});if(r.ok)location='/platform';else{let j=await r.json();loginError.textContent=j.detail||'Login failed';}})</script></body></html>
