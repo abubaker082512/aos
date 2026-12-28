@@ -31,6 +31,7 @@ def get_workspace_settings(tenant: dict[str, Any]) -> dict[str, Any]:
     profile = {
         "business_name": tenant.get("business_name") or "",
         "slug": tenant.get("slug") or "",
+        "logo_url": tenant.get("logo_url") or "",
         "industry_code": tenant.get("industry_code") or "real_estate",
         "company_email": tenant.get("company_email") or "",
         "company_phone": tenant.get("company_phone") or "",

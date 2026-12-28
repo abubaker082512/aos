@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}AgentOS by Nextio | Intelligence is evolving.{% endblock %}</title>
+  <meta name="description" content="{% block meta_desc %}AgentOS by Nextio — Multi-tenant AI CRM, WhatsApp & +971 Voice AI operating system with isolated PostgreSQL databases for UAE real estate brokerages and growing businesses.{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}AgentOS, Nextio, UAE AI CRM, Dubai real estate AI, WhatsApp AI agent, +971 voice AI, TDRA compliant CRM, multi-tenant SaaS{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{% block canonical %}{{ marketing_url(request.url.path) }}{% endblock %}">
+
+  <!-- OpenGraph / Social SEO -->
+  <meta property="og:site_name" content="AgentOS by Nextio">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}AgentOS by Nextio | Intelligence is evolving.{% endblock %}">
+  <meta property="og:description" content="{% block og_desc %}Purpose-built AI operating system for UAE real estate and modern enterprises. WhatsApp, +971 Voice, Website Brain & isolated CRM databases.{% endblock %}">
+  <meta property="og:image" content="{{ marketing_url('/static/img/brand/agentos-lockup-original.jpg') }}">
+  <meta property="og:url" content="{{ marketing_url(request.url.path) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block tw_title %}AgentOS by Nextio | Intelligence is evolving.{% endblock %}">
+  <meta name="twitter:description" content="{% block tw_desc %}Multi-tenant AI CRM, WhatsApp & +971 Voice AI operating system built in Dubai, UAE.{% endblock %}">
+  <meta name="twitter:image" content="{{ marketing_url('/static/img/brand/agentos-lockup-original.jpg') }}">
+
+  <link rel="icon" type="image/png" href="/static/img/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/public_dark.css?v=20261228-dark2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AgentOS by Nextio",
+    "legalName": "Nextio Branding Co.",
+    "url": "https://{{ public_domain }}",
+    "logo": "https://{{ public_domain }}/static/img/brand/agentos-emblem.png",
+    "email": "support@agentosbynextio.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dubai",
+      "addressCountry": "AE"
+    }
+  }
+  </script>
+  {% block extra_schema %}{% endblock %}
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div id="dkProgressBar" aria-hidden="true"></div>
+  <div class="dk-bg-field" aria-hidden="true">
+    <div class="dk-bg-grid"></div>
+    <canvas id="dkConstellation"></canvas>
+  </div>
+
+  <!-- Shared Glass Header -->
+  <header class="dk-header">
+    <div class="dk-wrap dk-header-inner">
+      <a href="{{ marketing_url('/') }}" class="dk-logo" aria-label="AgentOS by Nextio Home">
+        <img src="/static/img/brand/agentos-emblem.png" alt="AgentOS" class="emblem">
+        <img src="/static/img/brand/agentos-wordmark-dark.png" alt="AgentOS by Nextio" class="wordmark">
+      </a>
+
+      <nav class="dk-nav" aria-label="Primary navigation">
+        <a href="{{ marketing_url('/features') }}" class="{% if active_nav == 'features' %}active{% endif %}">Product</a>
+        <a href="{{ marketing_url('/industries') }}" class="{% if active_nav == 'industries' %}active{% endif %}">Industries</a>
+        <a href="{{ marketing_url('/pricing') }}" class="{% if active_nav == 'pricing' %}active{% endif %}">Pricing</a>
+        <a href="{{ marketing_url('/blog') }}" class="{% if active_nav == 'blog' %}active{% endif %}">Blog</a>
+        <a href="{{ marketing_url('/security') }}" class="{% if active_nav == 'security' %}active{% endif %}">Security</a>
+        <a href="{{ marketing_url('/about') }}" class="{% if active_nav == 'about' %}active{% endif %}">About</a>
+      </nav>
+
+      <div class="dk-header-actions">
+        {% if session_slug %}
+        <a href="{{ app_url('/t/' ~ session_slug ~ '/') }}" class="dk-btn sm">Open Workspace →</a>
+        {% else %}
+        <a href="{{ marketing_url('/login') }}" class="dk-btn secondary sm hide-xs">Log in</a>
+        <a href="{{ marketing_url('/signup') }}" class="dk-btn sm">Start Free Trial</a>
+        {% endif %}
+        <button type="button" id="dkMobileBtn" class="dk-mobile-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="dkMobileDrawer" class="dk-mobile-drawer">
+      <nav aria-label="Mobile navigation">
+        <a href="{{ marketing_url('/') }}" class="{% if active_nav == 'home' %}active{% endif %}">Home</a>
+        <a href="{{ marketing_url('/features') }}" class="{% if active_nav == 'features' %}active{% endif %}">Product &amp; AI Brain</a>
+        <a href="{{ marketing_url('/industries') }}" class="{% if active_nav == 'industries' %}active{% endif %}">Industries</a>
+        <a href="{{ marketing_url('/pricing') }}" class="{% if active_nav == 'pricing' %}active{% endif %}">Pricing (AED &amp; USD)</a>
+        <a href="{{ marketing_url('/blog') }}" class="{% if active_nav == 'blog' %}active{% endif %}">Blog &amp; Guides</a>
+        <a href="{{ marketing_url('/security') }}" class="{% if active_nav == 'security' %}active{% endif %}">Security &amp; UAE Compliance</a>
+        <a href="{{ marketing_url('/about') }}" class="{% if active_nav == 'about' %}active{% endif %}">About Nextio</a>
+        <a href="{{ marketing_url('/contact') }}" class="{% if active_nav == 'contact' %}active{% endif %}">Contact &amp; Book Demo</a>
+      </nav>
+      <div class="drawer-cta">
+        <a href="{{ marketing_url('/login') }}" class="dk-btn secondary">Log in</a>
+        <a href="{{ marketing_url('/signup') }}" class="dk-btn">Start Free Trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <!-- Proper 4-Column Enterprise SaaS Footer -->
+  <footer class="dk-footer">
+    <div class="dk-wrap">
+      <div class="dk-footer-grid">
+        <div class="dk-footer-brand">
+          <a href="{{ marketing_url('/') }}" class="dk-logo" aria-label="AgentOS by Nextio">
+            <img src="/static/img/brand/agentos-emblem.png" alt="AgentOS" class="emblem">
+            <img src="/static/img/brand/agentos-wordmark-dark.png" alt="AgentOS by Nextio" class="wordmark">
+          </a>
+          <p>Purpose-built multi-tenant AI CRM, WhatsApp &amp; +971 Voice operating system. Engineered by <strong style="color:#eaf4ff">Nextio Branding Co.</strong> in Dubai, United Arab Emirates.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+            <a href="mailto:support@agentosbynextio.com" style="font-size:13px;color:#8ee5fa;font-weight:600">support@agentosbynextio.com</a>
+            <span class="dk-status-pill"><i class="dk-dot"></i> All systems operational · UAE Cloud</span>
+          </div>
+        </div>
+
+        <div class="dk-footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="{{ marketing_url('/features') }}">Features &amp; AI Brain</a></li>
+            <li><a href="{{ marketing_url('/industries') }}">Industries</a></li>
+            <li><a href="{{ marketing_url('/pricing') }}">Pricing (AED &amp; USD)</a></li>
+            <li><a href="{{ marketing_url('/security') }}">DB Isolation &amp; TDRA</a></li>
+            <li><a href="{{ marketing_url('/login') }}">Workspace Login</a></li>
+            <li><a href="{{ marketing_url('/signup') }}">Start 14-Day Trial</a></li>
+          </ul>
+        </div>
+
+        <div class="dk-footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="{{ marketing_url('/blog') }}">Blog &amp; SEO Guides</a></li>
+            <li><a href="{{ marketing_url('/blog/category/real-estate-ai') }}">UAE Real Estate AI</a></li>
+            <li><a href="{{ marketing_url('/blog/uae-tdra-telemarketing-compliance-guide') }}">TDRA Compliance Guide</a></li>
+            <li><a href="{{ marketing_url('/about') }}">About Nextio</a></li>
+            <li><a href="{{ marketing_url('/contact') }}">Book a Live Demo</a></li>
+            <li><a href="{{ marketing_url('/contact?type=investor') }}">Investor Relations</a></li>
+          </ul>
+        </div>
+
+        <div class="dk-footer-col">
+          <h4>Legal &amp; Trust</h4>
+          <ul>
+            <li><a href="{{ marketing_url('/terms') }}">Terms of Service</a></li>
+            <li><a href="{{ marketing_url('/privacy') }}">Privacy Policy (PDPL)</a></li>
+            <li><a href="{{ marketing_url('/refund-policy') }}">Refund &amp; Cancellation</a></li>
+            <li><a href="{{ marketing_url('/security#pdpl') }}">UAE PDPL Controls</a></li>
+            <li><a href="{{ marketing_url('/sitemap.xml') }}">XML Sitemap</a></li>
+            <li><a href="{{ app_url('/platform/login') }}">Platform Admin</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dk-footer-bottom">
+        <span>© 2026 AgentOS by Nextio Branding Co. All rights reserved. · Dubai, United Arab Emirates.</span>
+        <div class="dk-footer-badges">
+          <span>AED &amp; USD Billing</span>
+          <span>UAE PDPL Ready</span>
+          <span>TDRA 09:00–18:00</span>
+          <span>Isolated Postgres DBs</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  {% endblock %}
+
+  <!-- Universal Enquiry Dialog (wired to POST /api/public/enquiries) -->
+  <dialog id="dkEnquiryDialog" class="dk-dialog" aria-labelledby="dkDlgTitle">
+    <button type="button" class="dk-dialog-close" data-close-dialog aria-label="Close dialog">×</button>
+    <div class="dk-eyebrow" style="margin-bottom:8px">AgentOS by Nextio</div>
+    <h2 id="dkDlgTitle" style="margin:0 0 8px;font-size:1.65rem;color:#fff;letter-spacing:-0.03em">Book a live demo</h2>
+    <p id="dkDlgSub" style="margin:0 0 20px;font-size:14px;color:var(--dk-mute)">Share your details and our Dubai team will reach out.</p>
+    <form id="dkEnquiryForm">
+      <input type="hidden" name="enquiry_type" id="dkDlgType" value="demo">
+      <div class="dk-grid-2" style="gap:12px">
+        <label class="dk-field"><span>Full name *</span><input class="dk-input" name="full_name" required placeholder="Tariq Al Habtoor"></label>
+        <label class="dk-field"><span>Work email *</span><input class="dk-input" type="email" name="email" required placeholder="name@company.ae"></label>
+      </div>
+      <div class="dk-grid-2" style="gap:12px">
+        <label class="dk-field"><span>Company name</span><input class="dk-input" name="company_name" placeholder="Marina Luxe Properties"></label>
+        <label class="dk-field"><span>Phone / WhatsApp</span><input class="dk-input" name="phone" placeholder="+971 50 000 0000"></label>
+      </div>
+      <label class="dk-field">
+        <span>Industry</span>
+        <select class="dk-input" name="industry">
+          <option value="Real Estate">Real Estate</option>
+          <option value="Medical">Medical / Clinic</option>
+          <option value="Hospitality">Hospitality</option>
+          <option value="Restaurants">Restaurants</option>
+          <option value="Accounting">Accounting &amp; Advisory</option>
+          <option value="Other">Other Enterprise</option>
+        </select>
+      </label>
+      <label class="dk-field">
+        <span>Requirements / Message</span>
+        <textarea class="dk-input" name="message" placeholder="Tell us about your team size, +971 channels, or enquiry..."></textarea>
+      </label>
+      <div id="dkDlgAlert" class="dk-alert" hidden></div>
+      <button type="submit" class="dk-btn lg full">Submit Request →</button>
+    </form>
+  </dialog>
+
+  <script src="/static/js/public_dark.js?v=20261228-dark1"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,161 @@
+{% extends "public_dark_base.html" %}
+{% block title %}Sign in | AgentOS by Nextio{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="dk-auth-shell">
+  <section class="dk-auth-brand">
+    <div class="dk-badge" style="width:fit-content"><i class="dk-cyan-dot"></i> {{ app_domain | upper }}</div>
+
+    <div style="max-width:480px;margin:36px 0">
+      <div class="dk-eyebrow">Universal workspace portal</div>
+      <h1 class="dk-h1" style="font-size:clamp(2rem,3.4vw,2.85rem);margin-bottom:16px">
+        One sign-in for every <span class="accent">company &amp; team.</span>
+      </h1>
+      <p class="dk-lead">
+        Owners, Managers, Agents, and Viewers sign in with their work email—AgentOS locates your isolated company database and routes you directly to <strong style="color:#fff">{{ app_domain }}</strong>.
+      </p>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dk-mute)">
+      <span class="dk-dot"></span>
+      <span>Dedicated per-company PostgreSQL database · Encrypted session</span>
+    </div>
+  </section>
+
+  <section class="dk-auth-main">
+    <div class="dk-card dk-auth-card">
+      <div id="loginFormStep">
+        {% if prefilled_tenant %}
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+          {% if prefilled_tenant.logo_url %}
+          <img src="{{ prefilled_tenant.logo_url }}" alt="{{ prefilled_tenant.business_name }}" style="width:46px;height:46px;border-radius:12px;object-fit:cover;border:1px solid var(--dk-line)">
+          {% else %}
+          <div style="width:46px;height:46px;border-radius:12px;background:rgba(101,233,255,0.12);border:1px solid var(--dk-line-strong);color:#8ee5fa;font-weight:800;font-size:18px;display:grid;place-items:center">{{ prefilled_tenant.business_name[:1] | upper }}</div>
+          {% endif %}
+          <div>
+            <span class="dk-sci" style="font-size:9.5px;color:var(--dk-cy)">{{ prefilled_tenant.industry_name }}</span>
+            <h2 style="margin:2px 0 0;font-size:22px;color:#fff">{{ prefilled_tenant.business_name }}</h2>
+          </div>
+        </div>
+        {% else %}
+        <div class="dk-eyebrow" style="margin-bottom:8px">Workspace access</div>
+        <h2 style="margin:0 0 6px;font-size:26px;color:#fff;letter-spacing:-0.03em">Welcome back</h2>
+        <p style="margin:0 0 22px;font-size:13.5px;color:var(--dk-mute)">Sign in with your work email to launch your workspace.</p>
+        {% endif %}
+
+        <form id="universalLoginForm" autocomplete="on">
+          <label class="dk-field">
+            <span>Work Email</span>
+            <input id="loginEmail" class="dk-input" type="email" autocomplete="username" placeholder="name@company.ae" required>
+          </label>
+          <label class="dk-field">
+            <span>
+              Password
+              <a href="{{ marketing_url('/forgot-password') }}" style="color:var(--dk-cy);font-weight:600;font-size:12px">Forgot password?</a>
+            </span>
+            <input id="loginPassword" class="dk-input" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          </label>
+
+          <div id="slugToggleWrap" style="margin-bottom:14px;{% if not prefilled_slug %}display:none{% endif %}">
+            <label class="dk-field" style="margin-bottom:0">
+              <span>Workspace Slug <small style="font-weight:400;color:var(--dk-mute-2)">(optional)</small></span>
+              <input id="loginSlug" class="dk-input" type="text" value="{{ prefilled_slug }}" placeholder="e.g. apex">
+            </label>
+          </div>
+
+          {% if not prefilled_slug %}
+          <button type="button" id="toggleSlugFieldBtn" style="border:0;background:none;padding:0;margin-bottom:16px;font-size:12px;font-weight:600;color:var(--dk-cy);cursor:pointer">
+            + Specify workspace slug manually
+          </button>
+          {% endif %}
+
+          <div id="loginErrorBox" class="dk-alert error" hidden></div>
+
+          <button type="submit" id="loginSubmitBtn" class="dk-btn full lg">
+            Sign in to Workspace →
+          </button>
+        </form>
+      </div>
+
+      <div id="workspacePickerStep" hidden>
+        <div class="dk-eyebrow" style="margin-bottom:8px">Multiple workspaces</div>
+        <h2 style="margin:0 0 6px;font-size:24px;color:#fff">Choose your company</h2>
+        <p style="margin:0 0 18px;font-size:13.5px;color:var(--dk-mute)">Your account belongs to multiple active AgentOS workspaces:</p>
+        <div id="workspaceChoicesList" style="display:grid;gap:10px;margin-bottom:16px"></div>
+        <button type="button" id="backToCredentialsBtn" style="border:0;background:none;padding:0;font-size:12.5px;font-weight:600;color:var(--dk-mute);cursor:pointer">← Sign in with a different email</button>
+      </div>
+
+      <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--dk-line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--dk-mute)">
+        <span>New company? <a href="{{ marketing_url('/signup') }}" style="color:var(--dk-cy);font-weight:700">Create workspace →</a></span>
+        <a href="{{ app_url('/platform/login') }}" style="color:var(--dk-mute)">Platform Admin</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(() => {
+  const form = document.getElementById('universalLoginForm');
+  const errBox = document.getElementById('loginErrorBox');
+  const btn = document.getElementById('loginSubmitBtn');
+  const toggleBtn = document.getElementById('toggleSlugFieldBtn');
+  const slugWrap = document.getElementById('slugToggleWrap');
+  if (toggleBtn && slugWrap) {
+    toggleBtn.addEventListener('click', () => {
+      slugWrap.style.display = 'block';
+      toggleBtn.style.display = 'none';
+      document.getElementById('loginSlug').focus();
+    });
+  }
+  async function submitAuth(workspaceOverride = null) {
+    errBox.hidden = true;
+    btn.disabled = true;
+    try {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const manualSlug = document.getElementById('loginSlug') ? document.getElementById('loginSlug').value.trim() : '';
+      const r = await fetch('/api/public/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, workspace: workspaceOverride || manualSlug || null }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.detail || 'Invalid email or password.');
+      if (d.mode === 'select_workspace' && Array.isArray(d.workspaces)) {
+        const listEl = document.getElementById('workspaceChoicesList');
+        listEl.innerHTML = d.workspaces.map(w => `
+          <button type="button" class="dk-ws-btn" data-pick-slug="${w.slug}">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(101,233,255,0.12);border:1px solid var(--dk-line-strong);color:#8ee5fa;font-weight:800;display:grid;place-items:center">${(w.business_name || 'W')[0].toUpperCase()}</div>
+              <div>
+                <strong style="display:block;font-size:14px;color:#fff">${w.business_name}</strong>
+                <span style="font-size:12px;color:var(--dk-mute)">/t/${w.slug} · ${w.industry_name || ''}</span>
+              </div>
+            </div>
+            <span class="dk-badge">${w.role_code || 'MEMBER'} →</span>
+          </button>
+        `).join('');
+        listEl.querySelectorAll('[data-pick-slug]').forEach(b => b.addEventListener('click', () => submitAuth(b.dataset.pickSlug)));
+        document.getElementById('loginFormStep').hidden = true;
+        document.getElementById('workspacePickerStep').hidden = false;
+        return;
+      }
+      if (d.redirect) window.location.href = d.redirect;
+    } catch (err) {
+      errBox.textContent = err.message;
+      errBox.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); submitAuth(null); });
+  document.getElementById('backToCredentialsBtn')?.addEventListener('click', () => {
+    document.getElementById('workspacePickerStep').hidden = true;
+    document.getElementById('loginFormStep').hidden = false;
+  });
+})();
+</script>
+{% endblock %}

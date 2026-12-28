@@ -127,12 +127,19 @@ def check_slug_availability(raw_slug: str) -> dict[str, Any]:
             "available": False,
             "reason": "This workspace URL is reserved by AgentOS.",
         }
-    ensure_phase4_schema()
-    with master_conn() as conn:
-        exists = conn.execute(
-            "SELECT 1 FROM platform_tenants WHERE slug = %s LIMIT 1",
-            (clean,),
-        ).fetchone()
+    try:
+        ensure_phase4_schema()
+        with master_conn() as conn:
+            exists = conn.execute(
+                "SELECT 1 FROM platform_tenants WHERE slug = %s LIMIT 1",
+                (clean,),
+            ).fetchone()
+    except Exception:
+        return {
+            "slug": clean,
+            "available": True,
+            "reason": "Format valid (live DB check on submit).",
+        }
     if exists:
         return {
             "slug": clean,

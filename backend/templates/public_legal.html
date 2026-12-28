@@ -1,0 +1,60 @@
+{% extends "public_dark_base.html" %}
+{% block title %}
+  {% if legal_doc == 'privacy' %}Privacy Policy (UAE PDPL){% elif legal_doc == 'refund' %}Refund & Cancellation Policy{% else %}Terms of Service{% endif %} | AgentOS by Nextio
+{% endblock %}
+
+{% block content %}
+<section class="dk-page-hero">
+  <div class="dk-wrap" style="max-width:900px">
+    <div class="dk-eyebrow">
+      {% if legal_doc == 'privacy' %}UAE PDPL Compliance{% elif legal_doc == 'refund' %}Billing & Merchant Policy{% else %}Legal Agreement{% endif %}
+    </div>
+    <h1 class="dk-h1" style="font-size:clamp(2rem,3.6vw,3rem)">
+      {% if legal_doc == 'privacy' %}Privacy Policy{% elif legal_doc == 'refund' %}Refund &amp; Cancellation Policy{% else %}Terms of Service{% endif %}
+    </h1>
+    <p class="dk-lead" style="margin-top:10px">Last updated: December 2026 · Nextio Branding Co. (Dubai, United Arab Emirates)</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">
+      <a href="{{ marketing_url('/terms') }}" class="dk-filter-pill {% if legal_doc == 'terms' %}active{% endif %}">Terms of Service</a>
+      <a href="{{ marketing_url('/privacy') }}" class="dk-filter-pill {% if legal_doc == 'privacy' %}active{% endif %}">Privacy Policy (PDPL)</a>
+      <a href="{{ marketing_url('/refund-policy') }}" class="dk-filter-pill {% if legal_doc == 'refund' %}active{% endif %}">Refund &amp; Cancellation</a>
+    </div>
+  </div>
+</section>
+
+<section class="dk-section first">
+  <div class="dk-wrap" style="max-width:900px">
+    <article class="dk-card dk-prose" style="padding:clamp(24px,4vw,44px)">
+      {% if legal_doc == 'privacy' %}
+        <h2>1. Data Controller &amp; Processor Roles</h2>
+        <p>Nextio Branding Co. ("Nextio", "we") operates AgentOS (<strong>{{ public_domain }}</strong> and <strong>{{ app_domain }}</strong>). For CRM leads, property listings, and customer communications stored inside an isolated tenant workspace, your company acts as the Data Controller and Nextio acts as the Data Processor under UAE Federal Decree-Law No. 45 of 2021 regarding the Protection of Personal Data (PDPL).</p>
+        <h2>2. Database-per-Tenant Isolation</h2>
+        <p>Each subscribed company workspace is provisioned in a dedicated PostgreSQL database with Fernet-encrypted database and telephony credentials. The Master routing directory stores only user login routing metadata (email, tenant ID, role code) and never commingles customer CRM records across tenants.</p>
+        <h2>3. AI Processing &amp; Telephony</h2>
+        <p>Messages and voice turns processed by the AgentOS Brain are routed strictly to the AI provider configured for your workspace (Google Gemini, OpenAI, Anthropic, or self-hosted Ollama) and your connected BYON telephony/WhatsApp channels.</p>
+        <h2>4. Data Subject Rights &amp; Contact</h2>
+        <p>End-customers may opt out of marketing messages at any time (STOP / consent revocation). For privacy inquiries or data export requests, contact <a href="mailto:support@agentosbynextio.com" style="color:var(--dk-cy)">support@agentosbynextio.com</a>.</p>
+
+      {% elif legal_doc == 'refund' %}
+        <h2>1. 14-Day Free Trial</h2>
+        <p>New eligible companies can evaluate AgentOS on the Trial tier (AED 0) for 14 days with up to 5 active seats before upgrading to a paid Starter, Growth, or Enterprise plan.</p>
+        <h2>2. Subscription Cancellation</h2>
+        <p>Monthly workspace subscriptions (Starter — AED 365/mo, Growth — AED 915/mo) may be cancelled at any time prior to the next monthly renewal cycle. Access remains active through the end of the paid billing period.</p>
+        <h2>3. Refund Eligibility</h2>
+        <p>If a technical provisioning failure prevents access to your isolated tenant database within the first 7 days of an initial paid subscription and cannot be resolved by Nextio engineering within 3 UAE business days, a full refund will be issued to the original payment card within 5–10 business days in AED (or original transaction currency).</p>
+        <h2>4. Telecom &amp; Third-Party Usage</h2>
+        <p>Direct carrier charges billed by your own BYON SIP/Twilio/Meta WhatsApp providers are governed by those providers directly. Billing support: <a href="mailto:support@agentosbynextio.com" style="color:var(--dk-cy)">support@agentosbynextio.com</a>.</p>
+
+      {% else %}
+        <h2>1. Workspace Access &amp; Accounts</h2>
+        <p>By registering a workspace on <strong>{{ public_domain }}/signup</strong> or accessing <strong>{{ app_domain }}</strong>, you confirm you are authorized to act on behalf of your business entity and maintain accurate Owner and staff user credentials.</p>
+        <h2>2. UAE TDRA &amp; WhatsApp Compliance</h2>
+        <p>Customers using outbound voice or WhatsApp campaign features agree to comply with UAE TDRA telemarketing regulations (including UAE Cabinet Resolutions No. 56 &amp; 57 of 2024, 09:00–18:00 Asia/Dubai calling windows, Do-Not-Call Registry rules, and verifiable recipient opt-in consent).</p>
+        <h2>3. Customer Data Ownership</h2>
+        <p>Your organization retains 100% ownership of all property listings, leads, call recordings, and customer conversations stored in your isolated tenant database.</p>
+        <h2>4. Governing Law</h2>
+        <p>These Terms are governed by the laws of the United Arab Emirates as applicable in the Emirate of Dubai. Questions: <a href="mailto:support@agentosbynextio.com" style="color:var(--dk-cy)">support@agentosbynextio.com</a>.</p>
+      {% endif %}
+    </article>
+  </div>
+</section>
+{% endblock %}

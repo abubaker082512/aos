@@ -49,8 +49,10 @@ async function loadUsers(){
   users=d.items||[];roles=d.roles||[];summary=d.summary||{};
   renderQuota();
   document.querySelector('#userRole').innerHTML=usableRoles().map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('');
+  if(document.querySelector('#inviteRole'))document.querySelector('#inviteRole').innerHTML=usableRoles().map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('');
   document.querySelector('#userRoleFilter').innerHTML='<option value="">All roles</option>'+roles.map(r=>`<option value="${esc(r.code)}">${esc(r.name)}</option>`).join('');
   document.querySelector('#addUserButton').disabled=summary.remaining===0;
+  if(document.querySelector('#inviteUserButton'))document.querySelector('#inviteUserButton').disabled=summary.remaining===0;
   renderDirectory();
 }
 
@@ -88,4 +90,36 @@ function closePasswordModal(){document.querySelector('#passwordModal').hidden=tr
 document.querySelector('#closePasswordModal').onclick=closePasswordModal;document.querySelector('#cancelPassword').onclick=closePasswordModal;
 document.querySelector('#passwordForm').onsubmit=async e=>{e.preventDefault();const id=document.querySelector('#passwordUserId').value,password=document.querySelector('#newUserPassword').value;const r=await api(`/api/users/${id}/reset-password`,{method:'POST',body:JSON.stringify({password})});const d=await r.json().catch(()=>({}));if(!r.ok){msg(document.querySelector('#passwordFormMessage'),d.detail||'Unable to reset password.');return}closePasswordModal()};
 if (document.querySelector('#logoutButton')) document.querySelector('#logoutButton').onclick=async()=>{const r=await api('/api/auth/logout',{method:'POST'});const d=await r.json();location.href=d.redirect};
+
+const inviteModal=document.querySelector('#inviteModal');
+if(inviteModal){
+  const closeInv=()=>{inviteModal.hidden=true;document.body.classList.remove('modal-open')};
+  document.querySelector('#inviteUserButton')?.addEventListener('click',()=>{
+    document.querySelector('#inviteForm').reset();
+    document.querySelector('#inviteResultBox').hidden=true;
+    msg(document.querySelector('#inviteFormMessage'),'');
+    inviteModal.hidden=false;document.body.classList.add('modal-open');
+  });
+  document.querySelector('#closeInviteModal')?.addEventListener('click',closeInv);
+  document.querySelector('#cancelInvite')?.addEventListener('click',closeInv);
+  document.querySelector('#inviteForm')?.addEventListener('submit',async e=>{
+    e.preventDefault();
+    msg(document.querySelector('#inviteFormMessage'),'');
+    const r=await api('/api/users/invite',{method:'POST',body:JSON.stringify({
+      full_name:document.querySelector('#inviteFullName').value.trim(),
+      email:document.querySelector('#inviteEmail').value.trim(),
+      role_id:document.querySelector('#inviteRole').value,
+    })});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok){msg(document.querySelector('#inviteFormMessage'),d.detail||'Unable to create invite link.');return}
+    document.querySelector('#inviteLinkOutput').value=d.invite_url||'';
+    document.querySelector('#inviteResultBox').hidden=false;
+  });
+  document.querySelector('#copyInviteLinkBtn')?.addEventListener('click',async()=>{
+    const inp=document.querySelector('#inviteLinkOutput');
+    try{await navigator.clipboard.writeText(inp.value);msg(document.querySelector('#inviteFormMessage'),'Invite link copied to clipboard!','success')}
+    catch{inp.select();document.execCommand('copy');msg(document.querySelector('#inviteFormMessage'),'Invite link copied!','success')}
+  });
+}
+
 loadUsers();

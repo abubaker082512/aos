@@ -1,0 +1,410 @@
+{% extends "public_dark_base.html" %}
+{% block title %}AgentOS by Nextio | AI CRM, WhatsApp & +971 Voice OS for UAE Businesses{% endblock %}
+{% block meta_desc %}Purpose-built multi-tenant AI operating system for UAE real estate brokerages and modern enterprises. Grounded AI Brain, WhatsApp campaigns, +971 Voice AI, and dedicated PostgreSQL databases.{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AgentOS by Nextio",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Multi-tenant AI CRM, WhatsApp Business & +971 Voice AI operating system with isolated PostgreSQL database per company.",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "AED",
+    "lowPrice": "0",
+    "highPrice": "915"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- HERO STAGE (Tightened above the fold with clean centered wordmark!) -->
+<section class="dk-hero-stage dk-wrap">
+  <div class="dk-orb" aria-hidden="true">
+    <div class="dk-orb-halo"></div>
+    <div class="dk-orb-ring dashed"></div>
+    <div class="dk-orb-ring"></div>
+    <div class="dk-orb-ring inner"></div>
+    <img src="/static/img/brand/agentos-emblem.png" alt="AgentOS Emblem">
+  </div>
+  <img src="/static/img/brand/agentos-wordmark-centered.png" alt="AgentOS by Nextio" class="dk-hero-wordmark">
+  <div class="dk-eyebrow" style="margin-bottom:4px">Enterprise intelligence</div>
+  <h1 class="dk-h1">Intelligence is <span class="accent">evolving.</span></h1>
+  <p class="dk-lead" style="max-width:650px">
+    Purpose-built AI for the next generation of business. Qualify leads on WhatsApp, answer +971 voice calls, and run your CRM inside your own isolated PostgreSQL database.
+  </p>
+  <div class="dk-hero-actions">
+    <a href="{{ marketing_url('/signup') }}" class="dk-btn lg">Start 14-Day Free Trial →</a>
+    <button type="button" data-open-dialog="demo" class="dk-btn secondary lg">Book a Live Demo</button>
+    <a href="#experience" class="dk-btn ghost lg">Explore Experience ↓</a>
+  </div>
+  <div class="dk-hero-trust">
+    <span><i class="dk-dot"></i> 1 Company = 1 Isolated PostgreSQL DB</span>
+    <span><i class="dk-cyan-dot"></i> English &amp; Arabic Bilingual AI Brain</span>
+    <span><i class="dk-dot"></i> UAE TDRA 09:00–18:00 &amp; PDPL Ready</span>
+  </div>
+</section>
+
+<!-- TICKER TAPE -->
+<div class="dk-tape" aria-hidden="true">
+  <div class="dk-tape-track">
+    <span>Real estate</span><span>Medical</span><span>Hospitality</span><span>Restaurants</span><span>Accounting</span>
+    <span>Real estate</span><span>Medical</span><span>Hospitality</span><span>Restaurants</span><span>Accounting</span>
+    <span>Real estate</span><span>Medical</span><span>Hospitality</span><span>Restaurants</span><span>Accounting</span>
+  </div>
+</div>
+
+<!-- 5-INDUSTRY INTERACTIVE EXPERIENCE -->
+<section class="dk-section" id="experience">
+  <div class="dk-wrap dk-split">
+    <div>
+      <div class="dk-eyebrow">Interactive experience</div>
+      <h2 class="dk-h2">Every conversation.<br><span class="accent">More possibility.</span></h2>
+      <p class="dk-lead" style="max-width:480px;margin-bottom:24px">
+        AgentOS is an AI operating system that replies to customers in seconds, verifies the right details against your real inventory, and hands hot opportunities straight to your team.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button type="button" data-open-dialog="demo" class="dk-btn">Book a live demo</button>
+        <a href="{{ marketing_url('/features') }}" class="dk-btn secondary">Explore all features →</a>
+      </div>
+    </div>
+
+    <div class="dk-sim-shell">
+      <div class="dk-sim-tabs" role="tablist" aria-label="Choose an industry">
+        <button type="button" class="dk-sim-tab active" data-sim-idx="0">Real estate</button>
+        <button type="button" class="dk-sim-tab" data-sim-idx="1">Medical</button>
+        <button type="button" class="dk-sim-tab" data-sim-idx="2">Hospitality</button>
+        <button type="button" class="dk-sim-tab" data-sim-idx="3">Restaurants</button>
+        <button type="button" class="dk-sim-tab" data-sim-idx="4">Accounting</button>
+      </div>
+      <div class="dk-phone">
+        <div class="dk-phone-head">
+          <div class="dk-chat-avatar"><img src="/static/img/brand/agentos-emblem.png" alt=""></div>
+          <div>
+            <b id="dkSimTitle">AgentOS · Real estate</b>
+            <small id="dkSimSub">WhatsApp &amp; Website Brain · Live CRM</small>
+          </div>
+          <button type="button" class="dk-replay-btn" id="dkSimReplay" aria-label="Replay conversation">
+            <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8"/></svg>
+            Replay
+          </button>
+        </div>
+        <div id="dkSimStream" class="dk-chat-stream"></div>
+        <div class="dk-sim-outcome">
+          <span>✓ <strong id="dkSimOutcome">4/4 search fields verified · Viewing queued in CRM</strong></span>
+          <span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5ee9a8">SYNCED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES BENTO GRID -->
+<section class="dk-section" id="industries">
+  <div class="dk-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px">
+      <div>
+        <div class="dk-eyebrow">Industries</div>
+        <h2 class="dk-h2" style="margin-bottom:0">One intelligence. Multiple industries.</h2>
+      </div>
+      <a href="{{ marketing_url('/industries') }}" class="dk-btn secondary sm">View all industry solutions →</a>
+    </div>
+
+    <div class="dk-bento">
+      <article class="dk-card hoverable">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12H3z M9 21v-7h6v7"/></svg></div>
+          <span class="dk-badge live">Live Now</span>
+        </div>
+        <h3 class="dk-h3">Real estate</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--dk-mute)">Full CRM, Excel property importer, grounded 4-field listing search, media sharing, and 1-click viewing confirmations.</p>
+      </article>
+
+      <article class="dk-card hoverable">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div>
+          <span class="dk-badge soon">Early Access</span>
+        </div>
+        <h3 class="dk-h3">Medical &amp; clinics</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--dk-mute)">Take patient appointment requests, triage specialties &amp; preferred times, and route cleanly to the front desk.</p>
+      </article>
+
+      <article class="dk-card hoverable">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 19V5h18v14M3 15h18M7 10h4"/></svg></div>
+          <span class="dk-badge">Configurable</span>
+        </div>
+        <h3 class="dk-h3">Hospitality</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--dk-mute)">Handle 24/7 guest enquiries, suite availability requests, and late-checkout coordination in English &amp; Arabic.</p>
+      </article>
+
+      <article class="dk-card hoverable">
+        <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 3v8m4-8v8M5 7h4M7 11v10M17 3v18m0-18c-4 3-4 9 0 9"/></svg></div>
+        <h3 class="dk-h3">Restaurants &amp; F&amp;B</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--dk-mute)">Manage table requests, terrace preferences, group dining enquiries, and menu questions automatically on WhatsApp.</p>
+      </article>
+
+      <article class="dk-card hoverable">
+        <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M5 3h14v18H5z M8 7h8M8 11h8M8 15h5"/></svg></div>
+        <h3 class="dk-h3">Accounting &amp; advisory</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--dk-mute)">Collect UAE Corporate Tax &amp; VAT queries, capture Mainland vs. Free Zone intake details, and schedule advisor calls.</p>
+      </article>
+    </div>
+
+    <!-- Scrollable Possibility Rail -->
+    <div style="margin-top:58px">
+      <div class="dk-rail-head">
+        <div>
+          <div class="dk-eyebrow">Beyond industry boundaries</div>
+          <h3 style="margin:0;font-size:clamp(1.35rem,2.4vw,2rem);color:#fff;letter-spacing:-0.03em">Explore illustrative business scenarios</h3>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="dk-btn secondary sm" id="dkRailPrev">← Prev</button>
+          <button type="button" class="dk-btn secondary sm" id="dkRailNext">Next →</button>
+        </div>
+      </div>
+
+      <div class="dk-rail" id="dkPossibilityRail" role="region" aria-label="Scrollable business scenarios">
+        <article class="dk-card dk-rail-card hoverable">
+          <div>
+            <span class="dk-badge">Automotive</span>
+            <h3 class="dk-h3" style="margin-top:12px">Sales enquiries</h3>
+          </div>
+          <div class="dk-mini-tx">
+            <div class="dk-mini-msg"><span>Customer</span><p>Hi, is the SUV still available for a test drive?</p></div>
+            <div class="dk-mini-msg reply"><span>AgentOS</span><p>I can help with that. What day works for you?</p></div>
+          </div>
+          <small style="color:var(--dk-green);font-weight:700">✓ Capture buying interest</small>
+        </article>
+
+        <article class="dk-card dk-rail-card hoverable">
+          <div>
+            <span class="dk-badge">Education</span>
+            <h3 class="dk-h3" style="margin-top:12px">Intelligent follow-ups</h3>
+          </div>
+          <div class="dk-mini-tx">
+            <div class="dk-mini-msg"><span>Customer</span><p>I received the course details yesterday.</p></div>
+            <div class="dk-mini-msg reply"><span>AgentOS</span><p>Would you like help with the next intake requirements?</p></div>
+          </div>
+          <small style="color:var(--dk-green);font-weight:700">✓ Continue the conversation</small>
+        </article>
+
+        <article class="dk-card dk-rail-card hoverable">
+          <div>
+            <span class="dk-badge">Retail &amp; E-Commerce</span>
+            <h3 class="dk-h3" style="margin-top:12px">Customer enquiries</h3>
+          </div>
+          <div class="dk-mini-tx">
+            <div class="dk-mini-msg"><span>Customer</span><p>Can I exchange my order for a different size?</p></div>
+            <div class="dk-mini-msg reply"><span>AgentOS</span><p>Let me help. May I have your order reference?</p></div>
+          </div>
+          <small style="color:var(--dk-green);font-weight:700">✓ Collect relevant details</small>
+        </article>
+
+        <article class="dk-card dk-rail-card hoverable">
+          <div>
+            <span class="dk-badge">Logistics</span>
+            <h3 class="dk-h3" style="margin-top:12px">Service requests</h3>
+          </div>
+          <div class="dk-mini-tx">
+            <div class="dk-mini-msg"><span>Customer</span><p>I need to arrange a shipment from Dubai.</p></div>
+            <div class="dk-mini-msg reply"><span>AgentOS</span><p>Where is it going and when should we collect?</p></div>
+          </div>
+          <small style="color:var(--dk-green);font-weight:700">✓ Record service intake</small>
+        </article>
+
+        <article class="dk-card dk-rail-card hoverable">
+          <div>
+            <span class="dk-badge">Business Services</span>
+            <h3 class="dk-h3" style="margin-top:12px">Client onboarding</h3>
+          </div>
+          <div class="dk-mini-tx">
+            <div class="dk-mini-msg"><span>Customer</span><p>What documents do you need to get started?</p></div>
+            <div class="dk-mini-msg reply"><span>AgentOS</span><p>Let me first check your entity type so I can guide you.</p></div>
+          </div>
+          <small style="color:var(--dk-green);font-weight:700">✓ Organise initial requirements</small>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4-STEP SIGNAL JOURNEY -->
+<section class="dk-section" id="vision">
+  <div class="dk-wrap">
+    <div style="max-width:640px;margin-bottom:34px">
+      <div class="dk-eyebrow">Our approach</div>
+      <h2 class="dk-h2">From conversation to clarity.</h2>
+    </div>
+    <ol class="dk-steps">
+      <li>
+        <div class="dk-step-num"><span>01</span></div>
+        <h3 class="dk-h3">Customer writes or calls</h3>
+        <p style="margin:0;font-size:14px;color:var(--dk-mute)">Enquiries arrive on your own +971 WhatsApp, SIP Voice line, or 1-line embedded Website Widget.</p>
+      </li>
+      <li>
+        <div class="dk-step-num"><span>02</span></div>
+        <h3 class="dk-h3">Intelligence understands</h3>
+        <p style="margin:0;font-size:14px;color:var(--dk-mute)">The Guide-First Brain extracts budget, intent &amp; requirements naturally in English or Arabic.</p>
+      </li>
+      <li>
+        <div class="dk-step-num"><span>03</span></div>
+        <h3 class="dk-h3">Details are organised</h3>
+        <p style="margin:0;font-size:14px;color:var(--dk-mute)">Verified records match inside your isolated PostgreSQL tenant database—zero hallucinations.</p>
+      </li>
+      <li>
+        <div class="dk-step-num"><span>04</span></div>
+        <h3 class="dk-h3">Your team follows up</h3>
+        <p style="margin:0;font-size:14px;color:var(--dk-mute)">Leads, call transcripts &amp; viewing requests appear on <code>{{ app_domain }}</code> for 1-click action.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- PRICING PREVIEW -->
+<section class="dk-section">
+  <div class="dk-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px">
+      <div>
+        <div class="dk-eyebrow">Simple pricing</div>
+        <h2 class="dk-h2" style="margin-bottom:0">Plans built to scale with every company.</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="dk-currency-switch">
+          <button type="button" class="active" data-cur="AED">AED (UAE)</button>
+          <button type="button" data-cur="USD">USD ($)</button>
+        </div>
+        <a href="{{ marketing_url('/pricing') }}" class="dk-btn secondary sm">Compare all plans →</a>
+      </div>
+    </div>
+
+    <div class="dk-grid-4">
+      <article class="dk-card dk-price-card hoverable">
+        <div>
+          <span class="dk-badge">Trial</span>
+          <div class="dk-price-amount" data-aed="AED 0" data-usd="$0">AED 0</div>
+          <small style="color:var(--dk-mute)">14-day evaluation</small>
+          <ul class="dk-check-list">
+            <li>Up to 5 company users</li>
+            <li>Dedicated PostgreSQL DB</li>
+            <li>Website Brain &amp; Excel Import</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=trial') }}" class="dk-btn secondary full" style="margin-top:22px">Start Free Trial</a>
+      </article>
+
+      <article class="dk-card dk-price-card hoverable">
+        <div>
+          <span class="dk-badge">Starter</span>
+          <div class="dk-price-amount" data-aed="AED 365" data-usd="$99">AED 365</div>
+          <small style="color:var(--dk-mute)">per month · boutique teams</small>
+          <ul class="dk-check-list">
+            <li>Up to 10 company users</li>
+            <li>1 BYON +971 Voice &amp; WA line</li>
+            <li>1-line Website Chat Widget</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=starter') }}" class="dk-btn full" style="margin-top:22px">Choose Starter</a>
+      </article>
+
+      <article class="dk-card dk-price-card featured hoverable">
+        <div>
+          <span class="dk-badge live">Most Popular</span>
+          <div class="dk-price-amount" data-aed="AED 915" data-usd="$249">AED 915</div>
+          <small style="color:var(--dk-mute)">per month · scaling brokerages</small>
+          <ul class="dk-check-list">
+            <li>Up to 50 users &amp; custom RBAC</li>
+            <li>Multi-number BYON Voice &amp; WA</li>
+            <li>Approved WhatsApp Campaigns</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=growth') }}" class="dk-btn full" style="margin-top:22px">Choose Growth</a>
+      </article>
+
+      <article class="dk-card dk-price-card hoverable">
+        <div>
+          <span class="dk-badge soon">Enterprise</span>
+          <div class="dk-price-amount">Custom</div>
+          <small style="color:var(--dk-mute)">multi-branch &amp; developers</small>
+          <ul class="dk-check-list">
+            <li>Unlimited seats &amp; dedicated RDS</li>
+            <li>e&amp; / du SIP trunk onboarding</li>
+            <li>Custom Agent Guide &amp; Arabic Voice</li>
+          </ul>
+        </div>
+        <button type="button" data-open-dialog="business" class="dk-btn secondary full" style="margin-top:22px">Contact Sales</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST SEO BLOG GUIDES -->
+<section class="dk-section">
+  <div class="dk-wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:30px">
+      <div>
+        <div class="dk-eyebrow">Insights &amp; guides</div>
+        <h2 class="dk-h2" style="margin-bottom:0">Latest from the AgentOS blog.</h2>
+      </div>
+      <a href="{{ marketing_url('/blog') }}" class="dk-btn secondary sm">Browse all articles →</a>
+    </div>
+
+    <div class="dk-grid-3">
+      {% for post in latest_posts %}
+      <article class="dk-card dk-blog-card hoverable">
+        <div>
+          <div class="dk-blog-meta" style="margin-bottom:12px">
+            <span class="dk-badge">{{ post.category }}</span>
+            <span>{{ post.reading_time }}</span>
+          </div>
+          <h3 class="dk-h3"><a href="{{ marketing_url('/blog/' ~ post.slug) }}">{{ post.title }}</a></h3>
+          <p style="margin:0;font-size:13.5px;color:var(--dk-mute)">{{ post.excerpt }}</p>
+        </div>
+        <a href="{{ marketing_url('/blog/' ~ post.slug) }}" style="color:var(--dk-cy);font-size:13px;font-weight:700">Read article →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="dk-section">
+  <div class="dk-wrap dk-grid-3">
+    <div class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z M9 9h6v6H9z"/></svg></div>
+      <h3 class="dk-h3">Your choice of AI model</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">Route per tenant to Google Gemini, OpenAI GPT-4o, Claude Sonnet, or self-hosted Ollama.</p>
+    </div>
+    <div class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2 5 5v6c0 5 3.4 9.7 7 11 3.6-1.3 7-6 7-11V5l-7-3Z"/></svg></div>
+      <h3 class="dk-h3">Strict tenant isolation</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">Every company gets its own PostgreSQL database and Fernet-encrypted credentials—zero data sharing.</p>
+    </div>
+    <div class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8z M3 8l9 5 9-5M12 13v8"/></svg></div>
+      <h3 class="dk-h3">Built by Nextio</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">From Nextio Branding Co. in Dubai, UAE. Your Brand. Next Level.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="dk-section" style="border-top:0;padding-top:16px">
+  <div class="dk-wrap">
+    <div class="dk-cta-banner">
+      <div class="dk-eyebrow" style="justify-content:center">AgentOS by Nextio</div>
+      <h2 class="dk-h2" style="max-width:720px;margin:0 auto 14px">See AgentOS on your own business</h2>
+      <p class="dk-lead" style="max-width:560px;margin:0 auto 28px">Launch your isolated 14-day trial workspace in seconds, or talk directly with our Dubai engineering team.</p>
+      <div class="dk-hero-actions">
+        <a href="{{ marketing_url('/signup') }}" class="dk-btn lg">Start 14-Day Free Trial →</a>
+        <button type="button" data-open-dialog="access" class="dk-btn secondary lg">Request Early Access</button>
+        <button type="button" data-open-dialog="investor" class="dk-btn secondary lg">Investor Relations</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

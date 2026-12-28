@@ -114,12 +114,19 @@ async function loadPlatformSettings(){
     if($('#psAiModel'))$('#psAiModel').value=s.default_ai_model||'gemini-2.5-flash';
     if($('#psCallStart'))$('#psCallStart').value=s.default_calling_window_start||'09:00';
     if($('#psCallEnd'))$('#psCallEnd').value=s.default_calling_window_end||'18:00';
+    if($('#psSignupMode'))$('#psSignupMode').value=s.self_serve_signup_mode||'instant';
     if($('#psDncr'))$('#psDncr').checked=s.dncr_enforcement_enabled!==false;
     if($('#psByon'))$('#psByon').checked=s.byon_onboarding_enabled!==false;
     const rows=d.channels||[];
     const tbody=$('#platformChannelsRows');
     if(tbody){
       tbody.innerHTML=rows.length?rows.map(c=>`<tr><td><b>${c.business_name||c.slug}</b><br><small>/t/${c.slug}</small></td><td>${c.channel_type}</td><td>${c.provider}</td><td>${c.phone_number||'—'}</td><td><span class="pill ${String(c.status||'').toLowerCase()}">${c.status}</span></td><td>${c.updated_at?new Date(c.updated_at).toLocaleString():'—'}</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">No tenant BYON channels configured yet. Configure them inside any tenant workspace under Administration → Channels &amp; Phones.</td></tr>';
+    }
+    const enqBody=$('#platformEnquiriesRows');
+    if(enqBody){
+      const eq=await api('/api/platform/enquiries').catch(()=>({items:[]}));
+      const items=eq.items||[];
+      enqBody.innerHTML=items.length?items.map(x=>`<tr><td><span class="badge active">${(x.enquiry_type||'demo').toUpperCase()}</span></td><td><b>${x.full_name}</b><br><small>${x.email}</small></td><td>${x.company_name||'—'}</td><td>${x.industry||'—'}</td><td>${x.phone||'—'}</td><td>${x.created_at?new Date(x.created_at).toLocaleString():'—'}</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">No public website enquiries received yet.</td></tr>';
     }
   }catch(e){/* ignore on initial load */}
 }
@@ -136,6 +143,7 @@ $('#platformSettingsForm')?.addEventListener('submit',async e=>{
       default_ai_model:$('#psAiModel').value.trim(),
       default_calling_window_start:$('#psCallStart').value,
       default_calling_window_end:$('#psCallEnd').value,
+      self_serve_signup_mode:$('#psSignupMode')?$('#psSignupMode').value:'instant',
       dncr_enforcement_enabled:$('#psDncr').checked,
       byon_onboarding_enabled:$('#psByon').checked,
     })});

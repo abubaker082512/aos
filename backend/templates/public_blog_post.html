@@ -1,0 +1,127 @@
+{% extends "public_dark_base.html" %}
+{% block title %}{{ post.title }} | AgentOS by Nextio Blog{% endblock %}
+{% block meta_desc %}{{ post.meta_description }}{% endblock %}
+{% block meta_keywords %}{{ post.keywords }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_desc %}{{ post.meta_description }}{% endblock %}
+{% block tw_title %}{{ post.title }}{% endblock %}
+{% block tw_desc %}{{ post.meta_description }}{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ post.title | tojson }},
+  "description": {{ post.meta_description | tojson }},
+  "keywords": {{ post.keywords | tojson }},
+  "datePublished": "{{ post.published_at }}",
+  "author": {
+    "@type": "Organization",
+    "name": {{ post.author | tojson }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AgentOS by Nextio",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://{{ public_domain }}/static/img/brand/agentos-emblem.png"
+    }
+  },
+  "mainEntityOfPage": "https://{{ public_domain }}/blog/{{ post.slug }}"
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="dk-page-hero">
+  <div class="dk-wrap" style="max-width:960px">
+    <nav aria-label="Breadcrumb" style="font-size:12.5px;color:var(--dk-mute);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px">
+      <a href="{{ marketing_url('/') }}" style="color:#8ee5fa">Home</a>
+      <span>/</span>
+      <a href="{{ marketing_url('/blog') }}" style="color:#8ee5fa">Blog</a>
+      <span>/</span>
+      <a href="{{ marketing_url('/blog/category/' ~ post.category_slug) }}" style="color:#8ee5fa">{{ post.category }}</a>
+    </nav>
+    <div class="dk-blog-meta" style="margin-bottom:14px">
+      <span class="dk-badge">{{ post.category }}</span>
+      <span>{{ post.published_label }}</span>
+      <span>· {{ post.reading_time }}</span>
+      <span>· {{ post.author }} ({{ post.author_role }})</span>
+    </div>
+    <h1 class="dk-h1" style="font-size:clamp(1.85rem,3.6vw,3rem);line-height:1.12;margin-bottom:16px">{{ post.title }}</h1>
+    <p class="dk-lead">{{ post.excerpt }}</p>
+  </div>
+</section>
+
+<section class="dk-section first">
+  <div class="dk-wrap dk-article-layout">
+    <article class="dk-card dk-prose" style="padding:clamp(24px,4vw,44px)">
+      {% for sec in post.sections %}
+      <section id="{{ sec.id }}">
+        <h2>{{ sec.heading }}</h2>
+        {% for para in sec.paragraphs or [] %}
+        <p>{{ para }}</p>
+        {% endfor %}
+        {% if sec.bullets %}
+        <ul>
+          {% for b in sec.bullets %}
+          <li>{{ b }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if sec.callout %}
+        <div class="dk-callout">{{ sec.callout }}</div>
+        {% endif %}
+      </section>
+      {% endfor %}
+
+      <div style="margin-top:34px;padding-top:22px;border-top:1px solid var(--dk-line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+        <div style="font-size:13px;color:var(--dk-mute)">
+          Tags: <strong style="color:#9eefff">{{ post.keywords }}</strong>
+        </div>
+        <a href="{{ marketing_url('/blog') }}" class="dk-btn secondary sm">← All articles</a>
+      </div>
+    </article>
+
+    <aside class="dk-toc">
+      <div class="dk-card" style="padding:22px;margin-bottom:16px">
+        <div class="dk-sci" style="font-size:10px;color:var(--dk-cy);margin-bottom:10px">IN THIS GUIDE</div>
+        {% for sec in post.sections %}
+        <a href="#{{ sec.id }}">{{ sec.heading }}</a>
+        {% endfor %}
+      </div>
+
+      <div class="dk-card" style="padding:22px;text-align:left">
+        <span class="dk-badge live" style="margin-bottom:10px">Try AgentOS Free</span>
+        <h3 class="dk-h3" style="font-size:1.05rem">Launch your isolated workspace today</h3>
+        <p style="margin:0 0 16px;font-size:13px;color:var(--dk-mute)">14-day free trial with dedicated PostgreSQL DB, Excel import, and Website AI Brain.</p>
+        <a href="{{ marketing_url('/signup') }}" class="dk-btn full sm">Start Free Trial →</a>
+        <button type="button" data-open-dialog="demo" class="dk-btn secondary full sm" style="margin-top:8px">Book a Live Demo</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="dk-section">
+  <div class="dk-wrap">
+    <div class="dk-eyebrow">Keep reading</div>
+    <h2 class="dk-h2" style="margin-bottom:26px">Related guides</h2>
+    <div class="dk-grid-3">
+      {% for rp in related_posts %}
+      <article class="dk-card dk-blog-card hoverable">
+        <div>
+          <div class="dk-blog-meta" style="margin-bottom:10px">
+            <span class="dk-badge">{{ rp.category }}</span>
+            <span>{{ rp.reading_time }}</span>
+          </div>
+          <h3 class="dk-h3" style="font-size:1.05rem"><a href="{{ marketing_url('/blog/' ~ rp.slug) }}">{{ rp.title }}</a></h3>
+        </div>
+        <a href="{{ marketing_url('/blog/' ~ rp.slug) }}" style="color:var(--dk-cy);font-size:13px;font-weight:700">Read article →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

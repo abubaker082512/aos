@@ -3,13 +3,13 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.encoders import jsonable_encoder
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
 from backend.core.config import ROOT, settings
 from backend.tenant import service as tenant_service
-from backend.website import auth_service
+from backend.website import auth_service, blog_data
 from backend.website.domains import app_url, classify_host, marketing_url
 
 router = APIRouter()
@@ -62,9 +62,190 @@ def home_or_app_root(request: Request):
 
     return templates.TemplateResponse(
         request=request,
+        name="public_home_dark_v2.html",
+        context=_base_ctx(
+            request,
+            active_nav="home",
+            extra={"latest_posts": blog_data.BLOG_POSTS[:3]},
+        ),
+    )
+
+
+@router.get("/dark", response_class=HTMLResponse)
+@router.get("/home-dark", response_class=HTMLResponse)
+def home_dark_preview(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="public_home_dark_v2.html",
+        context=_base_ctx(
+            request,
+            active_nav="home",
+            extra={"latest_posts": blog_data.BLOG_POSTS[:3]},
+        ),
+    )
+
+
+@router.get("/light", response_class=HTMLResponse)
+def home_light_archive(request: Request):
+    return templates.TemplateResponse(
+        request=request,
         name="public_home.html",
         context=_base_ctx(request, active_nav="home"),
     )
+
+
+@router.get("/features", response_class=HTMLResponse)
+@router.get("/product", response_class=HTMLResponse)
+def features_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="public_features.html",
+        context=_base_ctx(request, active_nav="features"),
+    )
+
+
+@router.get("/industries", response_class=HTMLResponse)
+def industries_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="public_industries.html",
+        context=_base_ctx(request, active_nav="industries"),
+    )
+
+
+@router.get("/about", response_class=HTMLResponse)
+def about_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="public_about.html",
+        context=_base_ctx(request, active_nav="about"),
+    )
+
+
+@router.get("/contact", response_class=HTMLResponse)
+def contact_page(request: Request, type: str = Query(default="demo")):
+    enq_type = (type or "demo").strip().lower()
+    if enq_type not in {"demo", "access", "business", "investor"}:
+        enq_type = "demo"
+    return templates.TemplateResponse(
+        request=request,
+        name="public_contact.html",
+        context=_base_ctx(request, active_nav="contact", extra={"enquiry_type": enq_type}),
+    )
+
+
+@router.get("/blog", response_class=HTMLResponse)
+def blog_index_page(request: Request):
+    featured = next((p for p in blog_data.BLOG_POSTS if p.get("featured")), blog_data.BLOG_POSTS[0])
+    return templates.TemplateResponse(
+        request=request,
+        name="public_blog.html",
+        context=_base_ctx(
+            request,
+            active_nav="blog",
+            extra={
+                "categories": blog_data.BLOG_CATEGORIES,
+                "active_category": "all",
+                "active_category_name": "",
+                "featured_post": featured,
+                "posts": blog_data.BLOG_POSTS,
+            },
+        ),
+    )
+
+
+@router.get("/blog/category/{category_slug}", response_class=HTMLResponse)
+def blog_category_page(category_slug: str, request: Request):
+    clean_cat = (category_slug or "all").strip().lower()
+    cat_obj = next((c for c in blog_data.BLOG_CATEGORIES if c["slug"] == clean_cat), None)
+    if not cat_obj:
+        raise HTTPException(status_code=404, detail="Blog category not found")
+    filtered = blog_data.BLOG_POSTS if clean_cat == "all" else [
+        p for p in blog_data.BLOG_POSTS if p["category_slug"] == clean_cat
+    ]
+    return templates.TemplateResponse(
+        request=request,
+        name="public_blog.html",
+        context=_base_ctx(
+            request,
+            active_nav="blog",
+            extra={
+                "categories": blog_data.BLOG_CATEGORIES,
+                "active_category": clean_cat,
+                "active_category_name": cat_obj["name"] if clean_cat != "all" else "",
+                "featured_post": None,
+                "posts": filtered,
+            },
+        ),
+    )
+
+
+@router.get("/blog/{slug}", response_class=HTMLResponse)
+def blog_post_page(slug: str, request: Request):
+    post = blog_data.get_post_by_slug(slug)
+    if not post:
+        raise HTTPException(status_code=404, detail="Article not found")
+    return templates.TemplateResponse(
+        request=request,
+        name="public_blog_post.html",
+        context=_base_ctx(
+            request,
+            active_nav="blog",
+            extra={
+                "post": post,
+                "related_posts": blog_data.get_related_posts(post, limit=3),
+            },
+        ),
+    )
+
+
+@router.get("/sitemap.xml", include_in_schema=False)
+def sitemap_xml(request: Request):
+    base = f"https://{settings.public_site_domain}"
+    urls = [
+        "/",
+        "/features",
+        "/industries",
+        "/pricing",
+        "/security",
+        "/blog",
+        "/about",
+        "/contact",
+        "/login",
+        "/signup",
+        "/terms",
+        "/privacy",
+        "/refund-policy",
+    ]
+    for cat in blog_data.BLOG_CATEGORIES:
+        if cat["slug"] != "all":
+            urls.append(f"/blog/category/{cat['slug']}")
+    for post in blog_data.BLOG_POSTS:
+        urls.append(f"/blog/{post['slug']}")
+
+    xml_entries = "".join(
+        f"<url><loc>{base}{u}</loc><changefreq>{'weekly' if u in {'/', '/blog'} else 'monthly'}</changefreq></url>"
+        for u in urls
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"{xml_entries}</urlset>"
+    )
+    return Response(content=xml, media_type="application/xml")
+
+
+@router.get("/robots.txt", include_in_schema=False)
+def robots_txt():
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /t/\n"
+        "Disallow: /platform\n"
+        "Disallow: /api/\n"
+        f"Sitemap: https://{settings.public_site_domain}/sitemap.xml\n"
+    )
+    return PlainTextResponse(body)
 
 
 @router.get("/pricing", response_class=HTMLResponse)
@@ -254,6 +435,8 @@ async def api_universal_login(request: Request):
         raise HTTPException(status_code=401, detail=str(exc))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Authentication database is temporarily unreachable.")
 
     if result["mode"] == "select_workspace":
         return {
@@ -342,8 +525,8 @@ async def api_company_signup(request: Request):
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Workspace provisioning error: {exc}")
+    except Exception:
+        raise HTTPException(status_code=503, detail="Workspace provisioning database is temporarily unreachable.")
 
     tenant = result["tenant"]
     if result["status"] == "PROVISIONED" and result.get("user"):
@@ -454,3 +637,5 @@ async def api_create_enquiry(request: Request):
         return JSONResponse(jsonable_encoder({"ok": True, "enquiry": saved}))
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+    except Exception:
+        raise HTTPException(status_code=503, detail="Enquiry database is temporarily unreachable.")

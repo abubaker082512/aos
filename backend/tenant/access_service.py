@@ -323,7 +323,20 @@ def create_user(
             ),
         )
 
-    return next(x for x in list_users(tenant) if str(x["id"]) == user_id)
+    out_user = next(x for x in list_users(tenant) if str(x["id"]) == user_id)
+    try:
+        from backend.website import auth_service
+        auth_service.upsert_directory_entry(
+            tenant_id=str(tenant["id"]),
+            tenant_user_id=user_id,
+            email=email,
+            full_name=full_name,
+            role_code=str(out_user.get("role_code") or "AGENT"),
+            status=status,
+        )
+    except Exception:
+        pass
+    return out_user
 
 
 def update_user(
@@ -399,7 +412,20 @@ def update_user(
             ),
         )
 
-    return next(x for x in list_users(tenant) if str(x["id"]) == str(target_user_id))
+    out_user = next(x for x in list_users(tenant) if str(x["id"]) == str(target_user_id))
+    try:
+        from backend.website import auth_service
+        auth_service.upsert_directory_entry(
+            tenant_id=str(tenant["id"]),
+            tenant_user_id=str(target_user_id),
+            email=str(out_user.get("email") or ""),
+            full_name=full_name,
+            role_code=str(out_user.get("role_code") or "AGENT"),
+            status=new_status,
+        )
+    except Exception:
+        pass
+    return out_user
 
 
 def reset_user_password(

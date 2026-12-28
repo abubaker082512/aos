@@ -22,6 +22,9 @@
       document.getElementById('setCountry').value = p.country || 'UAE';
       document.getElementById('setCity').value = p.city || 'Dubai';
       document.getElementById('setTimezone').value = p.timezone || 'Asia/Dubai';
+      if (p.logo_url && document.getElementById('companyLogoPreview')) {
+        document.getElementById('companyLogoPreview').src = p.logo_url;
+      }
       document.getElementById('setAccentColor').value = pref.brand_accent_color || '#0176d3';
       document.getElementById('setCallStart').value = pref.calling_window_start || '09:00';
       document.getElementById('setCallEnd').value = pref.calling_window_end || '18:00';
@@ -65,6 +68,22 @@
     if (!r.ok) { showMsg(d.detail || 'Unable to save settings.', 'error'); return; }
     showMsg('Workspace settings saved.', 'success');
   });
+
+  const logoInput = document.getElementById('companyLogoInput');
+  if (logoInput) {
+    logoInput.addEventListener('change', async () => {
+      const f = logoInput.files && logoInput.files[0];
+      if (!f) return;
+      const fd = new FormData();
+      fd.append('file', f);
+      showMsg('Uploading company logo...', 'info');
+      const r = await fetch(`/t/${encodeURIComponent(slug)}/api/settings/logo`, { method: 'POST', body: fd });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) { showMsg(d.detail || 'Logo upload failed.', 'error'); return; }
+      if (d.logo_url) document.getElementById('companyLogoPreview').src = `${d.logo_url}?t=${Date.now()}`;
+      showMsg('Company logo updated!', 'success');
+    });
+  }
 
   loadSettings();
 })();

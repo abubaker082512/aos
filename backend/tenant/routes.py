@@ -91,9 +91,35 @@ async def login(slug: str, request: Request):
     user = service.authenticate_user(tenant, data.get("email") or "", data.get("password") or "")
     if not user:
         raise HTTPException(status_code=401, detail="Invalid email or password")
+    clean_email = (data.get("email") or "").strip().lower()
+    available_ws = []
+    try:
+        from backend.website import auth_service
+        auth_service.upsert_directory_entry(
+            tenant_id=str(tenant["id"]),
+            tenant_user_id=str(user["id"]),
+            email=clean_email,
+            full_name=user.get("full_name"),
+            role_code=str(user.get("role") or "AGENT"),
+            status="ACTIVE",
+        )
+        available_ws = auth_service.get_memberships_for_email(clean_email)
+    except Exception:
+        pass
     request.session.clear()
     request.session["tenant_slug"] = tenant["slug"]
     request.session["tenant_user_id"] = str(user["id"])
+    request.session["user_email"] = clean_email
+    if available_ws:
+        request.session["available_workspaces"] = [
+            {
+                "slug": w["slug"],
+                "business_name": w["business_name"],
+                "role_code": w.get("role_code") or "AGENT",
+                "logo_url": w.get("logo_url"),
+            }
+            for w in available_ws
+        ]
     return {"ok": True, "redirect": f"/t/{tenant['slug']}/"}
 
 
@@ -2058,6 +2084,28 @@ async def user_reset_password(slug: str, target_user_id: str, request: Request):
         raise HTTPException(status_code=400, detail=str(exc))
 
 
+@router.post("/t/{slug}/api/users/invite")
+async def user_invite_create(slug: str, request: Request):
+    tenant, user = tenant_required(request, slug)
+    data = await request.json()
+    from backend.website import auth_service
+    from backend.website.domains import marketing_url
+    base = marketing_url(request, "/").rstrip("/")
+    if not base:
+        base = f"{request.url.scheme}://{request.headers.get('host', '127.0.0.1:8000')}"
+    try:
+        res = await run_in_threadpool(
+            auth_service.create_team_invite,
+            tenant,
+            str(user["id"]),
+            data,
+            base,
+        )
+        return jsonable_encoder(res)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
 # -------------------- Phase 2F: Human AI Brain --------------------
 @router.get("/t/{slug}/brain", response_class=HTMLResponse)
 def brain_page(slug: str, request: Request):
@@ -2180,6 +2228,36 @@ async def workspace_settings_save(slug: str, request: Request):
         return jsonable_encoder({"ok": True, **saved})
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+
+@router.post("/t/{slug}/api/settings/logo")
+async def workspace_logo_upload(slug: str, request: Request, file: UploadFile = File(...)):
+    tenant, _ = tenant_required(request, slug)
+    filename = (file.filename or "logo.png").strip().lower()
+    ext = ".png"
+    for candidate in (".png", ".jpg", ".jpeg", ".webp", ".svg"):
+        if filename.endswith(candidate):
+            ext = candidate
+            break
+    content = await file.read()
+    if not content or len(content) > 4 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="Logo image must be under 4 MB.")
+
+    brand_dir = ROOT / "storage" / "media" / "tenants" / str(tenant["id"]) / "branding"
+    brand_dir.mkdir(parents=True, exist_ok=True)
+    out_file = brand_dir / f"company_logo{ext}"
+    out_file.write_bytes(content)
+    logo_url = f"/media/tenants/{tenant['id']}/branding/company_logo{ext}"
+
+    from backend.core.db import master_conn
+    from backend.website import auth_service
+    auth_service.ensure_phase4_schema()
+    with master_conn() as conn:
+        conn.execute(
+            "UPDATE platform_tenants SET logo_url=%s, updated_at=NOW() WHERE id=%s",
+            (logo_url, tenant["id"]),
+        )
+    return {"ok": True, "logo_url": logo_url}
 
 
 @router.get("/t/{slug}/api/notifications")

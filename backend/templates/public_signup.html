@@ -1,0 +1,180 @@
+{% extends "public_dark_base.html" %}
+{% block title %}Create Company Workspace | AgentOS by Nextio{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="dk-auth-shell">
+  <section class="dk-auth-brand">
+    <div class="dk-badge" style="width:fit-content"><i class="dk-cyan-dot"></i> 14-DAY FREE TRIAL · UAE CLOUD</div>
+
+    <div style="max-width:480px;margin:32px 0">
+      <div class="dk-eyebrow">Instant provisioning</div>
+      <h1 class="dk-h1" style="font-size:clamp(1.95rem,3.3vw,2.75rem);margin-bottom:16px">
+        Launch your company's dedicated <span class="accent">AI &amp; CRM database.</span>
+      </h1>
+      <ul class="dk-check-list">
+        <li>Isolated PostgreSQL database per company</li>
+        <li>Owner account + 28 RBAC permissions seeded automatically</li>
+        <li>Invite Managers, Agents &amp; Viewers via signed 1-click links</li>
+      </ul>
+    </div>
+
+    <div style="font-size:12.5px;color:var(--dk-mute)">
+      UAE Compliance Defaults (Asia/Dubai 09:00–18:00) · Fernet-encrypted credentials
+    </div>
+  </section>
+
+  <section class="dk-auth-main">
+    <div class="dk-card dk-auth-card wide">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+        <span class="dk-eyebrow" style="margin-bottom:0">Company onboarding</span>
+        <span class="dk-badge">Plan: {{ selected_plan | upper }}</span>
+      </div>
+      <h2 style="margin:4px 0 6px;font-size:25px;color:#fff;letter-spacing:-0.03em">Create your company workspace</h2>
+      <p style="margin:0 0 20px;font-size:13.5px;color:var(--dk-mute)">Your team will access their dashboard on <strong style="color:#fff">{{ app_domain }}</strong>.</p>
+
+      <form id="companySignupForm">
+        <input type="hidden" id="suPlan" value="{{ selected_plan }}">
+        <div class="dk-grid-2" style="gap:12px">
+          <label class="dk-field">
+            <span>Company / Brokerage Name *</span>
+            <input id="suCompanyName" class="dk-input" type="text" placeholder="Marina Luxe Properties" required maxlength="200">
+          </label>
+          <label class="dk-field">
+            <span>Industry Module *</span>
+            <select id="suIndustry" class="dk-input">
+              <option value="real_estate" {% if selected_industry == 'real_estate' %}selected{% endif %}>Real Estate (Instant Full CRM)</option>
+              <option value="general" {% if selected_industry == 'general' %}selected{% endif %}>General Business Workspace</option>
+              <option value="medical" {% if selected_industry == 'medical' %}selected{% endif %}>Medical / Clinic (Guided Setup)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="dk-field">
+          <span>Workspace URL Slug *</span>
+          <input id="suSlugInput" class="dk-input" type="text" placeholder="marina-luxe" required maxlength="48" pattern="[a-z0-9]+(?:-[a-z0-9]+)*">
+        </label>
+
+        <div class="dk-slug-bar">
+          <span style="font-family:ui-monospace,monospace;color:var(--dk-ink-soft)">{{ app_domain }}/t/<strong id="suSlugPreview" style="color:var(--dk-cy)">your-company</strong></span>
+          <span id="suSlugStatus" class="dk-badge">Enter company name</span>
+        </div>
+
+        <div class="dk-grid-2" style="gap:12px">
+          <label class="dk-field">
+            <span>Your Full Name (Owner) *</span>
+            <input id="suOwnerName" class="dk-input" type="text" placeholder="Tariq Al Habtoor" required maxlength="160">
+          </label>
+          <label class="dk-field">
+            <span>UAE Phone / WhatsApp</span>
+            <input id="suOwnerPhone" class="dk-input" type="tel" placeholder="+971 50 000 0000" maxlength="60">
+          </label>
+        </div>
+
+        <div class="dk-grid-2" style="gap:12px">
+          <label class="dk-field">
+            <span>Owner Work Email *</span>
+            <input id="suOwnerEmail" class="dk-input" type="email" placeholder="owner@company.ae" required maxlength="255">
+          </label>
+          <label class="dk-field">
+            <span>Workspace Password *</span>
+            <input id="suPassword" class="dk-input" type="password" placeholder="Minimum 8 characters" required minlength="8">
+          </label>
+        </div>
+
+        <div id="suProgressBox" style="display:none;padding:14px;border-radius:12px;background:#040c18;border:1px solid var(--dk-line-strong);color:#fff;margin:12px 0;font-size:12px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+            <span class="dk-sci" style="font-size:9.5px;color:#78eaff" id="suProgressText">PROVISIONING ISOLATED POSTGRESQL DB...</span>
+            <span class="dk-dot"></span>
+          </div>
+          <div style="height:4px;border-radius:99px;background:rgba(255,255,255,0.12);overflow:hidden">
+            <div style="height:100%;width:75%;background:linear-gradient(90deg,#176cff,#65e9ff)"></div>
+          </div>
+        </div>
+
+        <div id="suAlertBox" class="dk-alert" hidden></div>
+
+        <button type="submit" id="suSubmitBtn" class="dk-btn full lg">
+          Create Workspace &amp; Provision Database →
+        </button>
+      </form>
+
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--dk-line);text-align:center;font-size:12.5px;color:var(--dk-mute)">
+        Already have a workspace? <a href="{{ marketing_url('/login') }}" style="color:var(--dk-cy);font-weight:700">Sign in at /login →</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(() => {
+  const compEl = document.getElementById('suCompanyName');
+  const slugEl = document.getElementById('suSlugInput');
+  const prevEl = document.getElementById('suSlugPreview');
+  const statEl = document.getElementById('suSlugStatus');
+  let slugEdited = false, timer = null;
+  const toSlug = v => (v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+
+  async function checkSlug(val) {
+    const clean = toSlug(val);
+    prevEl.textContent = clean || 'your-company';
+    if (!clean || clean.length < 2) { statEl.className = 'dk-badge'; statEl.textContent = '2+ chars required'; return; }
+    try {
+      const r = await fetch(`/api/public/check-slug?slug=${encodeURIComponent(clean)}`);
+      const d = await r.json();
+      if (d.available) { statEl.className = 'dk-badge live'; statEl.textContent = '✓ Available'; }
+      else { statEl.className = 'dk-badge err'; statEl.textContent = d.reason || 'Unavailable'; }
+    } catch { statEl.className = 'dk-badge'; statEl.textContent = 'Ready'; }
+  }
+  compEl.addEventListener('input', () => {
+    if (!slugEdited) { slugEl.value = toSlug(compEl.value); clearTimeout(timer); timer = setTimeout(() => checkSlug(slugEl.value), 240); }
+  });
+  slugEl.addEventListener('input', () => {
+    slugEdited = true; slugEl.value = toSlug(slugEl.value); clearTimeout(timer); timer = setTimeout(() => checkSlug(slugEl.value), 240);
+  });
+
+  document.getElementById('companySignupForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const alertBox = document.getElementById('suAlertBox');
+    const progBox = document.getElementById('suProgressBox');
+    const btn = document.getElementById('suSubmitBtn');
+    alertBox.hidden = true; progBox.style.display = 'block'; btn.disabled = true;
+    try {
+      const r = await fetch('/api/public/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          business_name: compEl.value.trim(),
+          slug: slugEl.value.trim(),
+          industry_code: document.getElementById('suIndustry').value,
+          owner_name: document.getElementById('suOwnerName').value.trim(),
+          owner_phone: document.getElementById('suOwnerPhone').value.trim(),
+          owner_email: document.getElementById('suOwnerEmail').value.trim(),
+          password: document.getElementById('suPassword').value,
+          plan_code: document.getElementById('suPlan').value,
+        }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.detail || 'Unable to provision workspace.');
+      if (d.status === 'PROVISIONED' && d.redirect) {
+        document.getElementById('suProgressText').textContent = 'DATABASE READY! LAUNCHING WORKSPACE...';
+        window.location.href = d.redirect;
+        return;
+      }
+      progBox.style.display = 'none';
+      alertBox.className = 'dk-alert success';
+      alertBox.textContent = d.message || 'Workspace reserved! Our team will activate your account shortly.';
+      alertBox.hidden = false;
+    } catch (err) {
+      progBox.style.display = 'none';
+      alertBox.className = 'dk-alert error';
+      alertBox.textContent = err.message;
+      alertBox.hidden = false;
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+{% endblock %}

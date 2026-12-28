@@ -1,0 +1,90 @@
+{% extends "public_dark_base.html" %}
+{% block title %}Product Features & AI Brain Architecture | AgentOS by Nextio{% endblock %}
+{% block meta_desc %}Explore AgentOS features: Real Estate CRM, Excel property importer, Guide-First AI Brain, BYON +971 Voice & WhatsApp, 28-permission RBAC, and isolated PostgreSQL databases.{% endblock %}
+
+{% block content %}
+<section class="dk-page-hero">
+  <div class="dk-wrap" style="max-width:860px">
+    <div class="dk-eyebrow">Platform capabilities</div>
+    <h1 class="dk-h1" style="margin-bottom:16px">Everything needed to run an <span class="accent">AI-first company.</span></h1>
+    <p class="dk-lead">From grounded lead qualification on WhatsApp and +971 voice calls to RBAC governance, campaigns, and isolated databases—engineered under one roof.</p>
+    <div class="dk-hero-actions" style="justify-content:flex-start;margin-top:26px">
+      <a href="{{ marketing_url('/signup') }}" class="dk-btn lg">Start Free Trial →</a>
+      <button type="button" data-open-dialog="demo" class="dk-btn secondary lg">Book Walkthrough</button>
+    </div>
+  </div>
+</section>
+
+<section class="dk-section first">
+  <div class="dk-wrap dk-grid-3">
+    <article class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12H3z M9 21v-7h6v7"/></svg></div>
+      <h3 class="dk-h3">Real Estate CRM &amp; Pipeline</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">Manage properties, media galleries, deduplicated leads, visual deal pipeline stages, staff tasks, and 1-click confirmed viewings.</p>
+    </article>
+
+    <article class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></div>
+      <h3 class="dk-h3">Validated Excel Importer</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">Download ready `.xlsx` templates, validate rows automatically before commit, track item-level errors, and import hundreds of listings fast.</p>
+    </article>
+
+    <article class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M9.66 17h4.68M12 3v1m6.36 1.64-.7.7M21 12h-1M4 12H3m3.34-5.66-.7-.7M12 7a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9Z"/></svg></div>
+      <h3 class="dk-h3">Guide-First AI Brain</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">Versioned Shared Agent Guide + deterministic 4-field search validation so AI never invents sold listings or wrong prices.</p>
+    </article>
+
+    <article class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M6.6 2.8 10 6.2 8 9.3c1.2 2.5 3.2 4.5 5.7 5.7l3.1-2 3.4 3.4-1.8 4.1C9 21.6 2.4 15 2.4 7.4c0-.8.4-1.5 1.1-1.8l3.1-2.8Z"/></svg></div>
+      <h3 class="dk-h3">BYON +971 Voice &amp; Recordings</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">Bring your own SIP/Twilio number with inbound/outbound call logs, browser Voice Test, call playback, and manager redaction.</p>
+    </article>
+
+    <article class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Zm4 5h8M8 12h5"/></svg></div>
+      <h3 class="dk-h3">Governed WhatsApp Campaigns</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">Dynamic CRM/CSV audiences, marketing consent filters, maker-checker Manager approvals, and signed reply webhooks.</p>
+    </article>
+
+    <article class="dk-card hoverable">
+      <div class="dk-icon-box"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2 5 5v6c0 5 3.4 9.7 7 11 3.6-1.3 7-6 7-11V5l-7-3Z"/></svg></div>
+      <h3 class="dk-h3">28-Permission RBAC &amp; Invites</h3>
+      <p style="margin:0;font-size:14px;color:var(--dk-mute)">Owner, Manager, Agent, Viewer, and custom roles, seat limits, signed 7-day invite links, and multi-company workspace switching.</p>
+    </article>
+  </div>
+</section>
+
+<section class="dk-section">
+  <div class="dk-wrap dk-split">
+    <div>
+      <div class="dk-eyebrow">Website chat widget</div>
+      <h2 class="dk-h2">One line of code on your website.</h2>
+      <p class="dk-lead" style="margin-bottom:20px">Embed your isolated Website Brain directly onto any brokerage or business website with <code>agentos_widget.js</code>. Every conversation writes straight into your CRM inbox.</p>
+      <a href="{{ marketing_url('/signup') }}" class="dk-btn">Get Your Widget Snippet →</a>
+    </div>
+    <div class="dk-card">
+      <span class="dk-badge" style="margin-bottom:14px">Embed Example</span>
+      <pre style="margin:0;padding:18px;border-radius:12px;background:#040a14;border:1px solid var(--dk-line);color:#9beeff;overflow-x:auto;font-size:13px;line-height:1.7">&lt;script
+  src="https://{{ app_domain }}/static/js/agentos_widget.js"
+  data-tenant="your-company"
+  data-accent="#0176d3"
+  async&gt;
+&lt;/script&gt;</pre>
+    </div>
+  </div>
+</section>
+
+<section class="dk-section" style="border-top:0;padding-top:16px">
+  <div class="dk-wrap">
+    <div class="dk-cta-banner">
+      <h2 class="dk-h2" style="max-width:640px;margin:0 auto 12px">Ready to test the full workspace?</h2>
+      <p class="dk-lead" style="max-width:520px;margin:0 auto 24px">Create your isolated company database in under 60 seconds.</p>
+      <div class="dk-hero-actions">
+        <a href="{{ marketing_url('/signup') }}" class="dk-btn lg">Start 14-Day Free Trial →</a>
+        <a href="{{ marketing_url('/pricing') }}" class="dk-btn secondary lg">View Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

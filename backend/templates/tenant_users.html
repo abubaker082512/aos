@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Users & Access · {{ tenant.business_name }} · AgentOS</title>
+<link rel="icon" type="image/png" href="/static/img/brand/favicon.png">
 <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
   <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
 <link rel="stylesheet" href="/static/css/tenant_access.css?v=20260922-phase2f">
@@ -23,8 +24,11 @@
 
 <div class="content access-page">
   <section class="access-hero">
-    <div><span class="eyebrow blue">TEAM & SECURITY</span><h1>Users & Access</h1><p>Manage workspace members, role assignments and available user seats from one place.</p></div>
-    <button id="addUserButton" class="btn btn-primary compact">+ Add team member</button>
+    <div><span class="eyebrow blue">TEAM & SECURITY</span><h1>Users & Access</h1><p>Manage workspace members, signed invite links, role assignments and available user seats from one place.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="inviteUserButton" type="button" class="btn btn-secondary compact">Invite via link</button>
+      <button id="addUserButton" class="btn btn-primary compact">+ Add team member</button>
+    </div>
   </section>
 
   <section class="access-summary-grid">
@@ -78,6 +82,25 @@
     <label class="full-field"><span>New password</span><input id="newUserPassword" type="password" minlength="8" required></label>
     <div id="passwordFormMessage"></div>
     <div class="modal-actions"><button type="button" id="cancelPassword" class="btn btn-secondary compact">Cancel</button><button class="btn btn-primary compact">Reset password</button></div>
+  </form>
+</div></div>
+
+<div id="inviteModal" class="modal-backdrop" hidden>
+<div class="modal-card small-modal">
+  <div class="modal-head"><div><span class="eyebrow blue">TEAM INVITATION</span><h2>Invite member via link</h2></div><button type="button" id="closeInviteModal" class="modal-close" aria-label="Close invite form"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="inviteForm">
+    <div class="form-grid two">
+      <label><span>Full name *</span><input id="inviteFullName" required placeholder="Omar Farooq"></label>
+      <label><span>Work email *</span><input id="inviteEmail" type="email" required placeholder="omar@company.ae"></label>
+      <label style="grid-column:1/-1"><span>Workspace role *</span><select id="inviteRole" required></select></label>
+    </div>
+    <div id="inviteResultBox" hidden style="margin-top:14px;padding:12px;border-radius:10px;background:#f5f9ff;border:1px solid #c9dff5;font-size:12px">
+      <strong style="display:block;color:#0b1f3a;margin-bottom:4px">Signed 7-day invitation link ready:</strong>
+      <input id="inviteLinkOutput" readonly style="width:100%;height:36px;border:1px solid #cfdbe7;border-radius:8px;padding:0 10px;background:#fff;font-family:monospace;font-size:12px">
+      <button type="button" id="copyInviteLinkBtn" class="btn btn-secondary compact" style="margin-top:8px">Copy invite link</button>
+    </div>
+    <div id="inviteFormMessage"></div>
+    <div class="modal-actions"><button type="button" id="cancelInvite" class="btn btn-secondary compact">Close</button><button type="submit" class="btn btn-primary compact">Generate invite link</button></div>
   </form>
 </div></div>
 

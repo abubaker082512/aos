@@ -1,0 +1,77 @@
+{% extends "public_dark_base.html" %}
+{% block title %}{% if active_category_name %}{{ active_category_name }} Articles | {% endif %}Blog & Guides | AgentOS by Nextio{% endblock %}
+{% block meta_desc %}Practical guides on UAE real estate AI CRMs, TDRA telemarketing compliance (DNCR & 9–6 calling rules), WhatsApp Business API campaigns, and database-per-tenant SaaS security.{% endblock %}
+
+{% block content %}
+<section class="dk-page-hero">
+  <div class="dk-wrap" style="max-width:860px">
+    <div class="dk-eyebrow">Resources &amp; insights</div>
+    <h1 class="dk-h1" style="margin-bottom:14px">The AgentOS <span class="accent">Journal.</span></h1>
+    <p class="dk-lead">Actionable playbooks on AI-powered real estate operations, UAE TDRA compliance, bilingual Voice &amp; WhatsApp automation, and multi-tenant architecture.</p>
+  </div>
+</section>
+
+<section class="dk-section first">
+  <div class="dk-wrap">
+    <!-- Featured Article -->
+    {% if featured_post and active_category == 'all' %}
+    <article class="dk-card hoverable" style="margin-bottom:36px;padding:clamp(26px,4vw,42px)">
+      <div class="dk-split" style="gap:28px">
+        <div>
+          <div class="dk-blog-meta" style="margin-bottom:14px">
+            <span class="dk-badge live">Featured Guide</span>
+            <span class="dk-badge">{{ featured_post.category }}</span>
+            <span>{{ featured_post.reading_time }}</span>
+          </div>
+          <h2 class="dk-h2" style="font-size:clamp(1.6rem,2.7vw,2.3rem)">
+            <a href="{{ marketing_url('/blog/' ~ featured_post.slug) }}">{{ featured_post.title }}</a>
+          </h2>
+          <p class="dk-lead" style="margin-bottom:22px">{{ featured_post.excerpt }}</p>
+          <a href="{{ marketing_url('/blog/' ~ featured_post.slug) }}" class="dk-btn">Read full guide →</a>
+        </div>
+        <div style="border-radius:14px;border:1px solid var(--dk-line);background:rgba(6,16,30,0.72);padding:24px;display:grid;gap:12px">
+          <span class="dk-sci" style="font-size:10px;color:var(--dk-cy)">KEY TOPICS COVERED</span>
+          {% for sec in featured_post.sections %}
+          <a href="{{ marketing_url('/blog/' ~ featured_post.slug ~ '#' ~ sec.id) }}" style="font-size:13.5px;color:#cde0f2;padding:8px 0;border-bottom:1px solid rgba(125,197,245,0.1)">
+            0{{ loop.index }} · {{ sec.heading }}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </article>
+    {% endif %}
+
+    <!-- Category Filters & Search -->
+    <div class="dk-blog-filters">
+      <div class="dk-filter-pills" role="tablist">
+        {% for cat in categories %}
+        <button type="button" class="dk-filter-pill {% if active_category == cat.slug %}active{% endif %}" data-blog-cat="{{ cat.slug }}">{{ cat.name }}</button>
+        {% endfor %}
+      </div>
+      <input type="search" id="dkBlogSearch" class="dk-input" placeholder="Search articles..." style="max-width:260px;min-height:40px">
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="dk-grid-3" id="dkBlogGrid" data-initial-cat="{{ active_category }}">
+      {% for post in posts %}
+      <article class="dk-card dk-blog-card hoverable" data-post-card data-cat="{{ post.category_slug }}" data-search="{{ (post.title ~ ' ' ~ post.excerpt ~ ' ' ~ post.keywords ~ ' ' ~ post.category) | lower }}">
+        <div>
+          <div class="dk-blog-meta" style="margin-bottom:12px">
+            <span class="dk-badge">{{ post.category }}</span>
+            <span>{{ post.published_label }}</span>
+            <span>· {{ post.reading_time }}</span>
+          </div>
+          <h3 class="dk-h3"><a href="{{ marketing_url('/blog/' ~ post.slug) }}">{{ post.title }}</a></h3>
+          <p style="margin:0;font-size:14px;color:var(--dk-mute)">{{ post.excerpt }}</p>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(125,197,245,0.1)">
+          <span style="font-size:12px;color:#8ba3bd">{{ post.author }}</span>
+          <a href="{{ marketing_url('/blog/' ~ post.slug) }}" style="color:var(--dk-cy);font-size:13px;font-weight:700">Read →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p id="dkBlogEmpty" hidden style="text-align:center;color:var(--dk-mute);padding:36px 0">No articles match your filter. Try another keyword or choose "All Articles".</p>
+  </div>
+</section>
+{% endblock %}

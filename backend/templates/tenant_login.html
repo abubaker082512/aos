@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ tenant.business_name }} · AgentOS</title>
+  <link rel="icon" type="image/png" href="/static/img/brand/favicon.png">
   <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
   <link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1">
 </head>
@@ -11,13 +12,8 @@
   <main class="tenant-login-shell">
     <section class="login-brand-panel">
       <div class="brand-lockup">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M5 18.5 10.1 5h3.8L19 18.5h-3.8l-.9-2.7H9.6l-.9 2.7H5Zm5.6-5.7h2.8L12 8.6l-1.4 4.2Z"/></svg>
-        </div>
-        <div>
-          <strong>AgentOS</strong>
-          <span>Business Intelligence Platform</span>
-        </div>
+        <img src="/static/img/brand/agentos-emblem.png" alt="AgentOS" style="height:44px;width:auto;object-fit:contain">
+        <img src="/static/img/brand/agentos-wordmark-dark.png" alt="AgentOS by Nextio" style="height:34px;width:auto;object-fit:contain">
       </div>
       <div class="login-brand-copy">
         <span class="eyebrow">SECURE WORKSPACE</span>
@@ -32,7 +28,11 @@
 
     <section class="login-form-panel">
       <div class="login-card">
+        {% if tenant.logo_url %}
+        <img src="{{ tenant.logo_url }}" alt="{{ tenant.business_name }}" style="width:58px;height:58px;border-radius:16px;object-fit:cover;margin-bottom:20px;border:1px solid #dbe5ef">
+        {% else %}
         <div class="workspace-avatar">{{ tenant.business_name[:1] | upper }}</div>
+        {% endif %}
         <div class="workspace-copy">
           <span>{{ tenant.industry_name }}</span>
           <h2>{{ tenant.business_name }}</h2>
@@ -58,7 +58,7 @@
           </button>
         </form>
 
-        <div class="login-footer">Workspace: <strong>{{ tenant.slug }}</strong></div>
+        <div class="login-footer">Workspace: <strong>{{ tenant.slug }}</strong> · <a href="/login" style="color:var(--blue-700);font-weight:700;text-decoration:none">Switch workspace</a></div>
       </div>
     </section>
   </main>

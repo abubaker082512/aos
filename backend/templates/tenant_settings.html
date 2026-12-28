@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Workspace Settings · {{ tenant.business_name }} · AgentOS</title>
+  <link rel="icon" type="image/png" href="/static/img/brand/favicon.png">
   <link rel="stylesheet" href="/static/css/tenant.css?v=20261209-phase3">
   <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
   <link rel="stylesheet" href="/static/css/tenant_accessibility_responsive.css?v=20261110-mobile-sidebar-logo1">
@@ -46,6 +47,17 @@
         <label><span>City</span><input id="setCity" maxlength="100" value="Dubai"></label>
         <label><span>Timezone</span><input id="setTimezone" maxlength="100" value="Asia/Dubai"></label>
         <label><span>Brand Accent Color</span><input id="setAccentColor" type="color" value="#0176d3" style="padding:4px 6px"></label>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #edf1f5;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <img id="companyLogoPreview" src="{{ tenant.logo_url or '/static/img/brand/agentos-emblem.png' }}" alt="Company Logo" style="width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid #dbe5ef;background:#f4f7fb">
+        <div style="flex:1;min-width:180px">
+          <strong style="display:block;font-size:13px;color:#0b1f3a">Company Workspace Logo</strong>
+          <small style="color:#687b91;font-size:11.5px">Displayed in your sidebar switcher and company sign-in header (PNG, JPG, WebP, SVG ≤ 4 MB).</small>
+        </div>
+        <label class="btn btn-secondary compact" style="display:inline-flex;align-items:center;cursor:pointer;margin:0">
+          <span>Upload logo</span>
+          <input id="companyLogoInput" type="file" accept="image/*" hidden>
+        </label>
       </div>
     </section>
 

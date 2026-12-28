@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ tenant.business_name }} · Dashboard · AgentOS</title>
+  <link rel="icon" type="image/png" href="/static/img/brand/favicon.png">
   <link rel="stylesheet" href="/static/css/tenant.css?v=20261110-mobile-sidebar-logo1">
   <link rel="stylesheet" href="/static/css/tenant_shell.css?v=20260924-ui1">
   <link rel="stylesheet" href="/static/css/tenant_dashboard_pro.css?v=20261018-workspacestatus1">
@@ -39,6 +40,40 @@
           {% endif %}-->
         </div>
       </section>
+
+      {% if request.query_params.get('welcome') == '1' %}
+      <section class="dashboard-panel" style="margin-bottom:20px;border:1.5px solid #9dc5ec;background:linear-gradient(120deg,#ffffff,#f4f9ff)">
+        <div class="dashboard-panel-head">
+          <div>
+            <span class="eyebrow blue">NEW WORKSPACE LAUNCHPAD</span>
+            <h2>Your isolated database is live — complete your 4-step setup</h2>
+          </div>
+          <span class="dashboard-plan">{{ tenant.plan_name }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+          <a href="/t/{{ tenant.slug }}/settings" style="padding:14px;border-radius:12px;border:1px solid #d7e6f5;background:#fff;text-decoration:none;color:inherit">
+            <span class="eyebrow blue">01 · BRANDING</span>
+            <strong style="display:block;color:#0b1f3a;margin:4px 0">Logo &amp; UAE Hours</strong>
+            <small style="color:#687b91">Upload your company logo and set 09:00–18:00 calling rules.</small>
+          </a>
+          <a href="/t/{{ tenant.slug }}/properties" style="padding:14px;border-radius:12px;border:1px solid #d7e6f5;background:#fff;text-decoration:none;color:inherit">
+            <span class="eyebrow blue">02 · INVENTORY</span>
+            <strong style="display:block;color:#0b1f3a;margin:4px 0">Import Properties (.xlsx)</strong>
+            <small style="color:#687b91">Ground the AI Brain on your real property listings.</small>
+          </a>
+          <a href="/t/{{ tenant.slug }}/channels" style="padding:14px;border-radius:12px;border:1px solid #d7e6f5;background:#fff;text-decoration:none;color:inherit">
+            <span class="eyebrow blue">03 · CHANNELS</span>
+            <strong style="display:block;color:#0b1f3a;margin:4px 0">Connect +971 &amp; Widget</strong>
+            <small style="color:#687b91">Bind SIP/Twilio Voice, WhatsApp &amp; your 1-line web widget.</small>
+          </a>
+          <a href="/t/{{ tenant.slug }}/users" style="padding:14px;border-radius:12px;border:1px solid #d7e6f5;background:#fff;text-decoration:none;color:inherit">
+            <span class="eyebrow blue">04 · TEAM RBAC</span>
+            <strong style="display:block;color:#0b1f3a;margin:4px 0">Invite Team Members</strong>
+            <small style="color:#687b91">Generate signed 1-click invite links for Managers &amp; Agents.</small>
+          </a>
+        </div>
+      </section>
+      {% endif %}
 
       <section class="dashboard-kpis">
         <a class="dashboard-kpi" href="/t/{{ tenant.slug }}/properties">

@@ -1,0 +1,67 @@
+{% extends "public_dark_base.html" %}
+{% block title %}Industry Solutions | Real Estate, Medical, Hospitality & More | AgentOS{% endblock %}
+{% block meta_desc %}See how AgentOS adapts one intelligent multi-tenant AI CRM platform to UAE Real Estate brokerages, Medical clinics, Hospitality, Restaurants, and Accounting firms.{% endblock %}
+
+{% block content %}
+<section class="dk-page-hero">
+  <div class="dk-wrap" style="max-width:860px">
+    <div class="dk-eyebrow">Industry solutions</div>
+    <h1 class="dk-h1" style="margin-bottom:16px">One platform. Built around <span class="accent">how you work.</span></h1>
+    <p class="dk-lead">Our flagship Real Estate CRM &amp; AI Brain is live in production today, with modular schemas expanding across healthcare, hospitality, dining, and financial services.</p>
+  </div>
+</section>
+
+<section class="dk-section first">
+  <div class="dk-wrap dk-grid-2">
+    <article class="dk-card hoverable">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="dk-badge live">Live Now · Flagship</span>
+        <span class="dk-sci" style="color:var(--dk-cy);font-size:11px">01</span>
+      </div>
+      <h2 class="dk-h3" style="font-size:1.55rem">Real Estate Brokerages &amp; Developers</h2>
+      <p style="color:var(--dk-mute);margin:0 0 14px">Full property inventory, Excel batch import, lead deduplication, deal pipeline, grounded 4-field AI search, media gallery sharing, WhatsApp campaigns, and 1-click viewing confirmations.</p>
+      <ul class="dk-check-list" style="margin-bottom:20px">
+        <li>Qualifies buyers &amp; tenants 24/7 in English &amp; Arabic</li>
+        <li>Handles ordinal follow-ups ("the first one", "its photos")</li>
+        <li>Instant viewing request handoff to assigned agents</li>
+      </ul>
+      <a href="{{ marketing_url('/signup?industry=real_estate') }}" class="dk-btn">Launch Real Estate Workspace →</a>
+    </article>
+
+    <article class="dk-card hoverable">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="dk-badge soon">Early Access</span>
+        <span class="dk-sci" style="color:var(--dk-cy);font-size:11px">02</span>
+      </div>
+      <h2 class="dk-h3" style="font-size:1.55rem">Medical Clinics &amp; Healthcare</h2>
+      <p style="color:var(--dk-mute);margin:0 0 14px">Built for dental, dermatology, and multi-specialty clinics handling high inbound WhatsApp and phone booking volumes.</p>
+      <ul class="dk-check-list" style="margin-bottom:20px">
+        <li>Captures specialty, preferred doctor &amp; time window</li>
+        <li>Routes urgent enquiries cleanly to reception staff</li>
+        <li>Isolated database per clinic for strict privacy</li>
+      </ul>
+      <button type="button" data-open-dialog="access" class="dk-btn secondary">Request Clinic Early Access</button>
+    </article>
+
+    <article class="dk-card hoverable">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="dk-badge">Configurable</span>
+        <span class="dk-sci" style="color:var(--dk-cy);font-size:11px">03</span>
+      </div>
+      <h2 class="dk-h3" style="font-size:1.55rem">Hospitality &amp; Serviced Residences</h2>
+      <p style="color:var(--dk-mute);margin:0 0 14px">Answer room availability, check-in times, airport transfer requests, and VIP guest questions around the clock.</p>
+      <button type="button" data-open-dialog="business" class="dk-btn secondary">Discuss Hospitality Workflow</button>
+    </article>
+
+    <article class="dk-card hoverable">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="dk-badge">Configurable</span>
+        <span class="dk-sci" style="color:var(--dk-cy);font-size:11px">04</span>
+      </div>
+      <h2 class="dk-h3" style="font-size:1.55rem">Restaurants, Accounting &amp; Services</h2>
+      <p style="color:var(--dk-mute);margin:0 0 14px">From table bookings and event catering to UAE Corporate Tax, VAT registration, and client onboarding intake.</p>
+      <button type="button" data-open-dialog="business" class="dk-btn secondary">Discuss Custom Workflow</button>
+    </article>
+  </div>
+</section>
+{% endblock %}

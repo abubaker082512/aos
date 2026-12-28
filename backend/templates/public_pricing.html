@@ -1,0 +1,169 @@
+{% extends "public_dark_base.html" %}
+{% block title %}Pricing (AED & USD) | AgentOS by Nextio{% endblock %}
+{% block meta_desc %}Transparent AgentOS SaaS plans in AED and USD. Every tier includes a dedicated PostgreSQL database, 28-permission RBAC, and English/Arabic AI Brain support.{% endblock %}
+
+{% block extra_schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does every plan include a dedicated PostgreSQL database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every Trial, Starter, Growth, and Enterprise company receives its own isolated PostgreSQL database and encrypted runtime credentials."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect my own UAE +971 phone number and WhatsApp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. AgentOS supports BYON (Bring Your Own Number) for SIP/Twilio Voice trunks and Meta WhatsApp Business API credentials."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pay in AED?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, all plans are priced transparently in both AED for UAE businesses and USD for international clients."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="dk-page-hero">
+  <div class="dk-wrap" style="text-align:center;max-width:780px">
+    <div class="dk-eyebrow" style="justify-content:center">Workspace subscriptions</div>
+    <h1 class="dk-h1" style="margin-bottom:14px">Simple plans for <span class="accent">every UAE team.</span></h1>
+    <p class="dk-lead" style="margin-bottom:24px">Every tier includes your own isolated PostgreSQL database, 28-permission RBAC, and English/Arabic AI Brain support.</p>
+    <div class="dk-currency-switch">
+      <button type="button" class="active" data-cur="AED">AED (UAE)</button>
+      <button type="button" data-cur="USD">USD ($)</button>
+    </div>
+  </div>
+</section>
+
+<section class="dk-section first">
+  <div class="dk-wrap">
+    <div class="dk-grid-4" style="margin-bottom:56px">
+      <article class="dk-card dk-price-card hoverable">
+        <div>
+          <span class="dk-badge">Trial</span>
+          <div class="dk-price-amount" data-aed="AED 0" data-usd="$0">AED 0</div>
+          <small style="color:var(--dk-mute)">14-day guided evaluation</small>
+          <ul class="dk-check-list">
+            <li>Up to 5 active seats</li>
+            <li>Dedicated PostgreSQL DB</li>
+            <li>Website Brain &amp; Voice Test</li>
+            <li>Validated Excel importer</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=trial') }}" class="dk-btn secondary full" style="margin-top:24px">Start 14-Day Trial →</a>
+      </article>
+
+      <article class="dk-card dk-price-card hoverable">
+        <div>
+          <span class="dk-badge">Starter</span>
+          <div class="dk-price-amount" data-aed="AED 365" data-usd="$99">AED 365</div>
+          <small style="color:var(--dk-mute)">per month · boutique teams</small>
+          <ul class="dk-check-list">
+            <li>Up to 10 active seats</li>
+            <li>1 BYON +971 Voice &amp; WA line</li>
+            <li>Embeddable Website Widget</li>
+            <li>CRM, Pipeline &amp; 1-Click Viewings</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=starter') }}" class="dk-btn full" style="margin-top:24px">Choose Starter →</a>
+      </article>
+
+      <article class="dk-card dk-price-card featured hoverable">
+        <div>
+          <span class="dk-badge live">Most Popular</span>
+          <div class="dk-price-amount" data-aed="AED 915" data-usd="$249">AED 915</div>
+          <small style="color:var(--dk-mute)">per month · scaling brokerages</small>
+          <ul class="dk-check-list">
+            <li>Up to 50 seats &amp; custom RBAC</li>
+            <li>Multi-number BYON Voice &amp; WABA</li>
+            <li>Approved WhatsApp Campaigns</li>
+            <li>Call recordings &amp; redaction</li>
+          </ul>
+        </div>
+        <a href="{{ marketing_url('/signup?plan=growth') }}" class="dk-btn full" style="margin-top:24px">Choose Growth →</a>
+      </article>
+
+      <article class="dk-card dk-price-card hoverable">
+        <div>
+          <span class="dk-badge soon">Enterprise</span>
+          <div class="dk-price-amount">Custom</div>
+          <small style="color:var(--dk-mute)">developers &amp; multi-branch</small>
+          <ul class="dk-check-list">
+            <li>Unlimited seats &amp; dedicated RDS</li>
+            <li>e&amp; / du SIP trunk onboarding</li>
+            <li>Custom Agent Guide &amp; Arabic Voice</li>
+            <li>Dedicated UAE engineer</li>
+          </ul>
+        </div>
+        <button type="button" data-open-dialog="business" class="dk-btn secondary full" style="margin-top:24px">Contact Nextio Sales</button>
+      </article>
+    </div>
+
+    <!-- Feature Comparison Matrix -->
+    <div style="margin-bottom:56px">
+      <h2 class="dk-h2" style="font-size:1.9rem;margin-bottom:20px">Compare plan features</h2>
+      <div class="dk-table-wrap">
+        <table class="dk-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Trial</th>
+              <th>Starter</th>
+              <th>Growth</th>
+              <th>Enterprise</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Active workspace users</td><td>5</td><td>10</td><td>50</td><td>Unlimited</td></tr>
+            <tr><td>Dedicated PostgreSQL database</td><td>✓</td><td>✓</td><td>✓</td><td>Dedicated Cluster</td></tr>
+            <tr><td>Real Estate CRM &amp; Excel Import</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Guide-First AI Brain (EN &amp; AR)</td><td>✓</td><td>✓</td><td>✓</td><td>Custom Guide</td></tr>
+            <tr><td>BYON +971 Voice &amp; WhatsApp</td><td>Test Mode</td><td>1 Line</td><td>Multi-Line</td><td>e&amp; / du SIP</td></tr>
+            <tr><td>Manager-approved Campaigns</td><td>Draft</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Call Recordings &amp; Redaction</td><td>—</td><td>Basic</td><td>Full</td><td>Custom Retention</td></tr>
+            <tr><td>Multi-Company Workspace Switcher</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div style="max-width:860px;margin:0 auto">
+      <h2 class="dk-h2" style="font-size:1.9rem;text-align:center;margin-bottom:22px">Frequently asked questions</h2>
+      <div class="dk-faq">
+        <details open>
+          <summary>Does every plan include a dedicated PostgreSQL database?</summary>
+          <p>Yes. Every company provisioned on AgentOS receives its own physically isolated PostgreSQL database and Fernet-encrypted credentials—zero shared-table mixing across clients.</p>
+        </details>
+        <details>
+          <summary>Can I bring my own UAE +971 phone number and WhatsApp Business API?</summary>
+          <p>Yes. Through our BYON Channels &amp; Phones screen, each brokerage connects its own Twilio/SIP Voice trunk, WhatsApp Business API credentials, and website chat widget snippet.</p>
+        </details>
+        <details>
+          <summary>Which AI models are supported?</summary>
+          <p>Every workspace can switch between Google Gemini (2.5 Flash), OpenAI (GPT-4o-mini / GPT-4o), Anthropic (Claude Sonnet), or self-hosted Ollama models.</p>
+        </details>
+        <details>
+          <summary>What are your cancellation and refund terms?</summary>
+          <p>You can cancel anytime before your next monthly renewal cycle. See our full <a href="{{ marketing_url('/refund-policy') }}" style="color:var(--dk-cy);text-decoration:underline">Refund &amp; Cancellation Policy</a> for AED merchant details.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

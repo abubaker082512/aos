@@ -1,7 +1,7 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentOS Platform</title><link rel="stylesheet" href="/static/css/platform.css?v=20261020-close-cross1"><link rel="stylesheet" href="/static/css/platform_access.css?v=20260922-phase2e"><link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1"><link rel="stylesheet" href="/static/css/platform_mobile_sidebar.css?v=20261110-left-menu1"></head>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentOS Platform</title><link rel="icon" type="image/png" href="/static/img/brand/favicon.png"><link rel="stylesheet" href="/static/css/platform.css?v=20261020-close-cross1"><link rel="stylesheet" href="/static/css/platform_access.css?v=20260922-phase2e"><link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1"><link rel="stylesheet" href="/static/css/platform_mobile_sidebar.css?v=20261110-left-menu1"></head>
 <body class="app-shell">
 <aside class="sidebar" id="workspaceSidebar" data-mobile-breakpoint="800">
-  <div class="sidebar-brand"><div class="brand-mark small"><span>A</span></div><div><b>AgentOS</b><small>Platform Console</small></div></div>
+  <div class="sidebar-brand"><img src="/static/img/brand/agentos-emblem.png" alt="AgentOS" style="height:36px;width:auto"><div><img src="/static/img/brand/agentos-wordmark-light.png" alt="AgentOS" style="height:24px;width:auto;display:block"><small>Platform Console</small></div></div>
   <nav>
     <button class="nav-item active" data-view="dashboard"><span class="icon">⌂</span><span>Overview</span></button>
     <button class="nav-item" data-view="tenants"><span class="icon">▦</span><span>Tenants</span><span class="nav-count" id="tenantCountBadge">0</span></button>
@@ -22,6 +22,10 @@
 </section>
 <section class="view" id="view-tenants">
   <div class="toolbar"><div class="search-box"><span>⌕</span><input id="tenantSearch" placeholder="Search business, slug or owner email"></div><select id="statusFilter"><option value="">All statuses</option><option>ACTIVE</option><option>PENDING</option><option>SUSPENDED</option><option>ARCHIVED</option></select><select id="industryFilter"><option value="">All industries</option></select><button class="btn primary" id="newTenantBtn">+ New tenant</button></div>
+  <section class="panel table-panel" style="margin-bottom:18px">
+    <div class="panel-head"><div><span class="eyebrow blue">PUBLIC WEBSITE LEADS</span><h3>Demo, Early Access &amp; Investor Enquiries</h3><p>Requests submitted from agentosbynextio.com.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Type</th><th>Contact</th><th>Company</th><th>Industry</th><th>Phone</th><th>Submitted</th></tr></thead><tbody id="platformEnquiriesRows"><tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">Loading website enquiries…</td></tr></tbody></table></div>
+  </section>
   <section class="panel table-panel"><div class="panel-head"><div><h3>Tenant directory</h3><p>Every customer registered in the master database</p></div><span class="table-count" id="tenantTableCount"></span></div><div class="table-wrap"><table><thead><tr><th>Business</th><th>Industry</th><th>Owner</th><th>Plan</th><th>Status</th><th>Database</th><th>Created</th><th></th></tr></thead><tbody id="tenantRows"></tbody></table></div></section>
 </section>
 <section class="view" id="view-provisioning"><section class="panel"><div class="panel-head"><div><h3>Tenant database provisioning</h3><p>Each tenant receives an isolated PostgreSQL database.</p></div></div><div id="jobsTable"></div></section></section>
@@ -39,6 +43,7 @@
         <label>Default AI Model<input id="psAiModel" maxlength="120" value="gemini-2.5-flash"></label>
         <label>UAE Calling Window Start<input id="psCallStart" type="time" value="09:00"></label>
         <label>UAE Calling Window End<input id="psCallEnd" type="time" value="18:00"></label>
+        <label>Public /signup Provisioning Mode<select id="psSignupMode"><option value="instant">Instant 14-Day Trial DB Provisioning</option><option value="approval">Require Super Admin Approval First</option></select></label>
       </div>
       <div style="display:flex;gap:18px;flex-wrap:wrap">
         <label class="check-row" style="margin:0"><input type="checkbox" id="psDncr" checked><span><b>Enforce UAE DNCR compliance</b><small>Require opt-in/DNCR checks on outbound campaigns.</small></span></label>
@@ -49,6 +54,10 @@
         <button type="submit" class="btn primary">Save platform settings</button>
       </div>
     </form>
+  </section>
+  <section class="panel table-panel" style="margin-bottom:18px">
+    <div class="panel-head"><div><span class="eyebrow blue">PUBLIC WEBSITE LEADS</span><h3>Demo, Early Access &amp; Investor Enquiries</h3><p>Requests submitted from agentosbynextio.com.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Type</th><th>Contact</th><th>Company</th><th>Industry</th><th>Phone</th><th>Submitted</th></tr></thead><tbody id="platformEnquiriesRows"><tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">Loading website enquiries…</td></tr></tbody></table></div>
   </section>
   <section class="panel table-panel">
     <div class="panel-head"><div><span class="eyebrow blue">BYON CHANNEL REGISTRY</span><h3>Connected Tenant Phone Numbers &amp; Channels</h3><p>All tenant-owned Voice, WhatsApp, and Website Widget integrations registered across workspaces.</p></div></div>

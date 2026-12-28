@@ -1,0 +1,71 @@
+{% extends "public_dark_base.html" %}
+{% block title %}Contact & Book a Live Demo | AgentOS by Nextio{% endblock %}
+{% block meta_desc %}Contact Nextio Branding Co. in Dubai, book a live AgentOS demonstration, request Enterprise onboarding, or reach our investor relations team.{% endblock %}
+
+{% block content %}
+<section class="dk-page-hero">
+  <div class="dk-wrap" style="max-width:860px">
+    <div class="dk-eyebrow">Contact Nextio</div>
+    <h1 class="dk-h1" style="margin-bottom:14px">Let’s build your <span class="accent">AI workspace.</span></h1>
+    <p class="dk-lead">Book a live walkthrough, discuss custom e&amp; / du SIP onboarding, or connect with our Dubai leadership team.</p>
+  </div>
+</section>
+
+<section class="dk-section first">
+  <div class="dk-wrap dk-split" style="align-items:start">
+    <div style="display:grid;gap:16px">
+      <div class="dk-card">
+        <span class="dk-badge live" style="margin-bottom:10px">Direct Channels</span>
+        <h3 class="dk-h3">Nextio Branding Co.</h3>
+        <p style="margin:0 0 12px;font-size:14px;color:var(--dk-mute)">Dubai, United Arab Emirates<br>Hours: Monday – Friday, 09:00–18:00 (Asia/Dubai)</p>
+        <p style="margin:0;font-size:14px"><a href="mailto:support@agentosbynextio.com" style="color:var(--dk-cy);font-weight:700">support@agentosbynextio.com</a></p>
+      </div>
+      <div class="dk-card">
+        <h3 class="dk-h3">Want to try it right now?</h3>
+        <p style="margin:0 0 16px;font-size:14px;color:var(--dk-mute)">Provision an isolated 14-day Trial workspace immediately with up to 5 team members.</p>
+        <a href="{{ marketing_url('/signup') }}" class="dk-btn sm">Start 14-Day Free Trial →</a>
+      </div>
+    </div>
+
+    <div class="dk-card" style="padding:32px">
+      <h2 class="dk-h3" style="font-size:1.45rem;margin-bottom:18px">Send us a message</h2>
+      <form id="dkContactForm">
+        <label class="dk-field">
+          <span>Enquiry type</span>
+          <select class="dk-input" name="enquiry_type">
+            <option value="demo" {% if enquiry_type == 'demo' %}selected{% endif %}>Book a Live Demo</option>
+            <option value="access" {% if enquiry_type == 'access' %}selected{% endif %}>Request Early Access</option>
+            <option value="business" {% if enquiry_type == 'business' %}selected{% endif %}>Enterprise / SIP Deployment</option>
+            <option value="investor" {% if enquiry_type == 'investor' %}selected{% endif %}>Investor &amp; Strategic Relations</option>
+          </select>
+        </label>
+        <div class="dk-grid-2" style="gap:12px">
+          <label class="dk-field"><span>Full name *</span><input class="dk-input" name="full_name" required placeholder="Your name"></label>
+          <label class="dk-field"><span>Work email *</span><input class="dk-input" type="email" name="email" required placeholder="name@company.ae"></label>
+        </div>
+        <div class="dk-grid-2" style="gap:12px">
+          <label class="dk-field"><span>Company name</span><input class="dk-input" name="company_name" placeholder="Company LLC"></label>
+          <label class="dk-field"><span>UAE Phone / WhatsApp</span><input class="dk-input" name="phone" placeholder="+971 50 000 0000"></label>
+        </div>
+        <label class="dk-field">
+          <span>Industry</span>
+          <select class="dk-input" name="industry">
+            <option value="Real Estate">Real Estate</option>
+            <option value="Medical">Medical / Clinic</option>
+            <option value="Hospitality">Hospitality</option>
+            <option value="Restaurants">Restaurants</option>
+            <option value="Accounting">Accounting &amp; Advisory</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label class="dk-field">
+          <span>Message / Goals</span>
+          <textarea class="dk-input" name="message" placeholder="Tell us about your team size, channels, or questions..."></textarea>
+        </label>
+        <div id="dkContactAlert" class="dk-alert" hidden></div>
+        <button type="submit" class="dk-btn lg full">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "public_dark_base.html" %}
+{% block title %}Database Isolation, Security & UAE TDRA Compliance | AgentOS by Nextio{% endblock %}
+{% block meta_desc %}Engineered for UAE Federal Decree-Law No. 45/2021 (PDPL), TDRA telemarketing windows (09:00–18:00 Asia/Dubai), DNCR checks, and strict database-per-tenant isolation.{% endblock %}
+
+{% block content %}
+<section class="dk-page-hero">
+  <div class="dk-wrap" style="max-width:860px">
+    <div class="dk-eyebrow">Security &amp; regulatory architecture</div>
+    <h1 class="dk-h1" style="margin-bottom:16px">One company. <span class="accent">One isolated database.</span></h1>
+    <p class="dk-lead">Engineered from day one for UAE Federal Decree-Law No. 45 of 2021 (PDPL), TDRA telemarketing compliance, and strict multi-tenant data separation.</p>
+  </div>
+</section>
+
+<section class="dk-section first" id="pdpl">
+  <div class="dk-wrap dk-grid-2">
+    <article class="dk-card hoverable">
+      <span class="dk-badge" style="margin-bottom:12px">01 · Tenant Isolation</span>
+      <h2 class="dk-h3" style="font-size:1.35rem">Dedicated PostgreSQL DB per Tenant</h2>
+      <p style="margin:0;color:var(--dk-mute)">Every onboarded company receives its own physical database (<code>agentos_tenant_&lt;slug&gt;_&lt;id&gt;</code>) and scoped PostgreSQL role, with credentials encrypted at rest using Fernet (<code>APP_SECRET</code>).</p>
+    </article>
+
+    <article class="dk-card hoverable">
+      <span class="dk-badge" style="margin-bottom:12px">02 · Tool-Grounded AI</span>
+      <h2 class="dk-h3" style="font-size:1.35rem">Zero Direct LLM Database Access</h2>
+      <p style="margin:0;color:var(--dk-mute)">AI models never select tenants or run raw SQL queries. Every search and viewing request passes through deterministic backend permission guards and RBAC checks.</p>
+    </article>
+
+    <article class="dk-card hoverable">
+      <span class="dk-badge live" style="margin-bottom:12px">03 · UAE Telemarketing</span>
+      <h2 class="dk-h3" style="font-size:1.35rem">TDRA 09:00–18:00 &amp; DNCR Controls</h2>
+      <p style="margin:0;color:var(--dk-mute)">Workspace Settings provide built-in <code>Asia/Dubai</code> calling windows, DNCR verification flags, explicit marketing opt-in consent tables, and maker-checker campaign approvals.</p>
+    </article>
+
+    <article class="dk-card hoverable">
+      <span class="dk-badge" style="margin-bottom:12px">04 · Access Governance</span>
+      <h2 class="dk-h3" style="font-size:1.35rem">28-Permission RBAC &amp; Audit Trails</h2>
+      <p style="margin:0;color:var(--dk-mute)">Assign Owner, Manager, Agent, Viewer, or custom roles, redact sensitive segments from call recordings, and inspect complete platform and tenant audit logs.</p>
+    </article>
+  </div>
+</section>
+
+<section class="dk-section">
+  <div class="dk-wrap">
+    <div class="dk-cta-banner">
+      <h2 class="dk-h2" style="margin-bottom:12px">Need a security review or custom deployment?</h2>
+      <p class="dk-lead" style="max-width:560px;margin:0 auto 24px">Read our <a href="{{ marketing_url('/privacy') }}" style="color:var(--dk-cy);text-decoration:underline">Privacy Policy</a> or request an Enterprise architecture walkthrough with our Dubai engineers.</p>
+      <div class="dk-hero-actions">
+        <button type="button" data-open-dialog="business" class="dk-btn lg">Talk to Engineering →</button>
+        <a href="{{ marketing_url('/blog/uae-tdra-telemarketing-compliance-guide') }}" class="dk-btn secondary lg">Read TDRA Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
