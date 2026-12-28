@@ -39,13 +39,18 @@
 
 {% block content %}
 <section class="dk-page-hero">
-  <div class="dk-wrap" style="text-align:center;max-width:780px">
-    <div class="dk-eyebrow" style="justify-content:center">Workspace subscriptions</div>
+  <div class="dk-wrap" style="text-align:center;max-width:800px">
+    <div style="display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(101,233,255,0.4);background:rgba(0,229,255,0.09);color:var(--dk-cy);font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:18px">
+      <span class="dk-dot"></span> Coming Soon · Early Bird Access Open
+    </div>
     <h1 class="dk-h1" style="margin-bottom:14px">Simple plans for <span class="accent">every UAE team.</span></h1>
-    <p class="dk-lead" style="margin-bottom:24px">Every tier includes your own isolated PostgreSQL database, 28-permission RBAC, and English/Arabic AI Brain support.</p>
-    <div class="dk-currency-switch">
-      <button type="button" class="active" data-cur="AED">AED (UAE)</button>
-      <button type="button" data-cur="USD">USD ($)</button>
+    <p class="dk-lead" style="margin-bottom:22px">Public billing is launching soon. Join the Early Bird list below to lock in launch pricing, priority onboarding, and your dedicated PostgreSQL workspace.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px">
+      <a href="#early-bird" class="dk-btn lg">Join Early Bird List →</a>
+      <div class="dk-currency-switch" style="margin:0">
+        <button type="button" class="active" data-cur="AED">AED (UAE)</button>
+        <button type="button" data-cur="USD">USD ($)</button>
+      </div>
     </div>
   </div>
 </section>
@@ -55,7 +60,10 @@
     <div class="dk-grid-4" style="margin-bottom:56px">
       <article class="dk-card dk-price-card hoverable">
         <div>
-          <span class="dk-badge">Trial</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="dk-badge">Trial</span>
+            <span class="dk-badge soon">Coming Soon</span>
+          </div>
           <div class="dk-price-amount" data-aed="AED 0" data-usd="$0">AED 0</div>
           <small style="color:var(--dk-mute)">14-day guided evaluation</small>
           <ul class="dk-check-list">
@@ -65,14 +73,17 @@
             <li>Validated Excel importer</li>
           </ul>
         </div>
-        <a href="{{ marketing_url('/signup?plan=trial') }}" class="dk-btn secondary full" style="margin-top:24px">Start 14-Day Trial →</a>
+        <button type="button" data-select-plan="Trial" class="dk-btn secondary full" style="margin-top:24px">Reserve Early Access →</button>
       </article>
 
       <article class="dk-card dk-price-card hoverable">
         <div>
-          <span class="dk-badge">Starter</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="dk-badge">Starter</span>
+            <span class="dk-badge soon">Coming Soon</span>
+          </div>
           <div class="dk-price-amount" data-aed="AED 365" data-usd="$99">AED 365</div>
-          <small style="color:var(--dk-mute)">per month · boutique teams</small>
+          <small style="color:var(--dk-mute)">est. per month · boutique teams</small>
           <ul class="dk-check-list">
             <li>Up to 10 active seats</li>
             <li>1 BYON +971 Voice &amp; WA line</li>
@@ -80,14 +91,17 @@
             <li>CRM, Pipeline &amp; 1-Click Viewings</li>
           </ul>
         </div>
-        <a href="{{ marketing_url('/signup?plan=starter') }}" class="dk-btn full" style="margin-top:24px">Choose Starter →</a>
+        <button type="button" data-select-plan="Starter" class="dk-btn full" style="margin-top:24px">Join Early Bird — Starter →</button>
       </article>
 
       <article class="dk-card dk-price-card featured hoverable">
         <div>
-          <span class="dk-badge live">Most Popular</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="dk-badge live">Most Popular</span>
+            <span class="dk-badge soon">Coming Soon</span>
+          </div>
           <div class="dk-price-amount" data-aed="AED 915" data-usd="$249">AED 915</div>
-          <small style="color:var(--dk-mute)">per month · scaling brokerages</small>
+          <small style="color:var(--dk-mute)">est. per month · scaling brokerages</small>
           <ul class="dk-check-list">
             <li>Up to 50 seats &amp; custom RBAC</li>
             <li>Multi-number BYON Voice &amp; WABA</li>
@@ -95,12 +109,15 @@
             <li>Call recordings &amp; redaction</li>
           </ul>
         </div>
-        <a href="{{ marketing_url('/signup?plan=growth') }}" class="dk-btn full" style="margin-top:24px">Choose Growth →</a>
+        <button type="button" data-select-plan="Growth" class="dk-btn full" style="margin-top:24px">Join Early Bird — Growth →</button>
       </article>
 
       <article class="dk-card dk-price-card hoverable">
         <div>
-          <span class="dk-badge soon">Enterprise</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+            <span class="dk-badge soon">Enterprise</span>
+            <span class="dk-badge soon">Coming Soon</span>
+          </div>
           <div class="dk-price-amount">Custom</div>
           <small style="color:var(--dk-mute)">developers &amp; multi-branch</small>
           <ul class="dk-check-list">
@@ -110,8 +127,53 @@
             <li>Dedicated UAE engineer</li>
           </ul>
         </div>
-        <button type="button" data-open-dialog="business" class="dk-btn secondary full" style="margin-top:24px">Contact Nextio Sales</button>
+        <button type="button" data-select-plan="Enterprise" class="dk-btn secondary full" style="margin-top:24px">Join Early Bird — Enterprise</button>
       </article>
+    </div>
+
+    <!-- Early Bird Launch Waitlist Form -->
+    <div id="early-bird" class="dk-card" style="max-width:860px;margin:0 auto 56px;padding:34px;border-color:rgba(101,233,255,0.34);background:linear-gradient(155deg,rgba(11,26,46,0.94),rgba(5,12,24,0.96));scroll-margin-top:96px">
+      <div style="text-align:center;max-width:600px;margin:0 auto 24px">
+        <span class="dk-badge live" style="margin-bottom:10px">Early Bird Launch</span>
+        <h2 class="dk-h2" style="font-size:1.85rem;margin-bottom:8px">Lock in your Early Bird spot</h2>
+        <p style="margin:0;color:var(--dk-mute);font-size:14.5px">Share a few details and our Dubai team will reserve founding-member pricing and notify you first when self-serve billing opens.</p>
+      </div>
+      <form id="dkEarlyBirdForm">
+        <input type="hidden" name="enquiry_type" value="early_bird">
+        <div class="dk-grid-2" style="gap:12px">
+          <label class="dk-field"><span>Full name *</span><input class="dk-input" id="dkEbName" name="full_name" required placeholder="Your full name"></label>
+          <label class="dk-field"><span>Work email *</span><input class="dk-input" type="email" name="email" required placeholder="name@company.ae"></label>
+        </div>
+        <div class="dk-grid-2" style="gap:12px">
+          <label class="dk-field"><span>Company name *</span><input class="dk-input" name="company_name" required placeholder="Company LLC"></label>
+          <label class="dk-field"><span>Phone / WhatsApp</span><input class="dk-input" name="phone" placeholder="+971 50 000 0000"></label>
+        </div>
+        <div class="dk-grid-2" style="gap:12px">
+          <label class="dk-field">
+            <span>Industry</span>
+            <select class="dk-input" name="industry">
+              <option value="Real Estate">Real Estate</option>
+              <option value="Medical">Medical / Clinic</option>
+              <option value="Hospitality">Hospitality</option>
+              <option value="Restaurants">Restaurants</option>
+              <option value="Accounting">Accounting &amp; Advisory</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="dk-field">
+            <span>Plan interest</span>
+            <select class="dk-input" id="dkEbPlan" name="interest">
+              <option value="Trial">Trial (14-Day Free)</option>
+              <option value="Starter">Starter (AED 365 / mo)</option>
+              <option value="Growth" selected>Growth (AED 915 / mo)</option>
+              <option value="Enterprise">Enterprise (Custom)</option>
+            </select>
+          </label>
+        </div>
+        <div id="dkEbAlert" class="dk-alert" hidden></div>
+        <button type="submit" class="dk-btn lg full">Reserve My Early Bird Spot →</button>
+        <p style="margin:12px 0 0;text-align:center;font-size:12px;color:var(--dk-mute)">No credit card required · Sent directly to the AgentOS Dubai team · <a href="{{ marketing_url('/privacy') }}" style="color:var(--dk-cy)">Privacy Policy</a></p>
+      </form>
     </div>
 
     <!-- Feature Comparison Matrix -->

@@ -264,6 +264,7 @@
     const meta = {
       demo: ['Book a live AgentOS demo', 'Tell us your industry and workflows — our Dubai team will walk you through a live workspace.'],
       access: ['Request early access', 'Share your company details for priority AgentOS onboarding.'],
+      early_bird: ['Join Early Bird Access', 'Lock in launch pricing and priority onboarding before public billing opens.'],
       business: ['Discuss Enterprise deployment', 'Custom e& / du SIP trunking, dedicated PostgreSQL clusters, and custom Agent Guides.'],
       investor: ['Investor & strategic relations', 'Connect directly with Nextio Branding Co. leadership in Dubai, UAE.'],
     };
@@ -346,6 +347,54 @@
         alertBox.hidden = false;
       } finally {
         btn.disabled = false;
+      }
+    });
+  }
+
+  // 11. Pricing page Early Bird launch form & plan pre-select buttons
+  const earlyBirdForm = document.getElementById('dkEarlyBirdForm');
+  if (earlyBirdForm) {
+    const planSelect = document.getElementById('dkEbPlan');
+    document.querySelectorAll('[data-select-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (planSelect && btn.dataset.selectPlan) {
+          planSelect.value = btn.dataset.selectPlan;
+        }
+        const section = document.getElementById('early-bird');
+        if (section) section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+        setTimeout(() => document.getElementById('dkEbName')?.focus({ preventScroll: true }), 350);
+      });
+    });
+
+    earlyBirdForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('dkEbAlert');
+      const btn = earlyBirdForm.querySelector('button[type="submit"]');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Reserving your spot…';
+      alertBox.hidden = true;
+      try {
+        const payload = Object.fromEntries(new FormData(earlyBirdForm).entries());
+        const r = await fetch('/api/public/enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.detail || 'Unable to submit early bird request.');
+        alertBox.className = 'dk-alert success';
+        alertBox.textContent = '✓ You’re on the Early Bird list! Our Dubai team will contact you first with launch pricing.';
+        alertBox.hidden = false;
+        earlyBirdForm.reset();
+        if (planSelect) planSelect.value = payload.interest || 'Growth';
+      } catch (err) {
+        alertBox.className = 'dk-alert error';
+        alertBox.textContent = err.message || 'Submission failed. Please try again.';
+        alertBox.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
       }
     });
   }

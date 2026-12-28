@@ -814,7 +814,7 @@ def consume_password_reset(raw_token: str, new_password: str) -> dict[str, Any]:
 def create_public_enquiry(data: dict[str, Any], ip_address: str | None = None) -> dict[str, Any]:
     ensure_phase4_schema()
     enquiry_type = str(data.get("enquiry_type") or "demo").strip().lower()[:40]
-    if enquiry_type not in {"access", "demo", "business", "investor"}:
+    if enquiry_type not in {"access", "demo", "business", "investor", "early_bird"}:
         enquiry_type = "demo"
     full_name = str(data.get("full_name") or data.get("name") or "").strip()[:160]
     email = str(data.get("email") or "").strip().lower()[:255]

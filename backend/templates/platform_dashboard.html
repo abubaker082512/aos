@@ -23,8 +23,8 @@
 <section class="view" id="view-tenants">
   <div class="toolbar"><div class="search-box"><span>⌕</span><input id="tenantSearch" placeholder="Search business, slug or owner email"></div><select id="statusFilter"><option value="">All statuses</option><option>ACTIVE</option><option>PENDING</option><option>SUSPENDED</option><option>ARCHIVED</option></select><select id="industryFilter"><option value="">All industries</option></select><button class="btn primary" id="newTenantBtn">+ New tenant</button></div>
   <section class="panel table-panel" style="margin-bottom:18px">
-    <div class="panel-head"><div><span class="eyebrow blue">PUBLIC WEBSITE LEADS</span><h3>Demo, Early Access &amp; Investor Enquiries</h3><p>Requests submitted from agentosbynextio.com.</p></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Type</th><th>Contact</th><th>Company</th><th>Industry</th><th>Phone</th><th>Submitted</th></tr></thead><tbody id="platformEnquiriesRows"><tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">Loading website enquiries…</td></tr></tbody></table></div>
+    <div class="panel-head"><div><span class="eyebrow blue">PUBLIC WEBSITE LEADS</span><h3>Early Bird Signups, Demos &amp; Enquiries</h3><p>Submissions from agentosbynextio.com (including the Pricing Early Bird form).</p></div><select data-enquiries-filter aria-label="Filter enquiries by type" style="padding:7px 10px;border-radius:8px;border:1px solid #d5e0ec;background:#fff;font-size:13px"><option value="">All types</option><option value="early_bird">Early Bird</option><option value="demo">Demo</option><option value="access">Early Access</option><option value="business">Enterprise</option><option value="investor">Investor</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Type</th><th>Contact</th><th>Company</th><th>Industry</th><th>Plan / Interest</th><th>Phone</th><th>Submitted</th></tr></thead><tbody data-enquiries-rows><tr><td colspan="7" style="text-align:center;padding:24px;color:#687b91">Loading website enquiries…</td></tr></tbody></table></div>
   </section>
   <section class="panel table-panel"><div class="panel-head"><div><h3>Tenant directory</h3><p>Every customer registered in the master database</p></div><span class="table-count" id="tenantTableCount"></span></div><div class="table-wrap"><table><thead><tr><th>Business</th><th>Industry</th><th>Owner</th><th>Plan</th><th>Status</th><th>Database</th><th>Created</th><th></th></tr></thead><tbody id="tenantRows"></tbody></table></div></section>
 </section>
@@ -56,8 +56,8 @@
     </form>
   </section>
   <section class="panel table-panel" style="margin-bottom:18px">
-    <div class="panel-head"><div><span class="eyebrow blue">PUBLIC WEBSITE LEADS</span><h3>Demo, Early Access &amp; Investor Enquiries</h3><p>Requests submitted from agentosbynextio.com.</p></div></div>
-    <div class="table-wrap"><table><thead><tr><th>Type</th><th>Contact</th><th>Company</th><th>Industry</th><th>Phone</th><th>Submitted</th></tr></thead><tbody id="platformEnquiriesRows"><tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">Loading website enquiries…</td></tr></tbody></table></div>
+    <div class="panel-head"><div><span class="eyebrow blue">PUBLIC WEBSITE LEADS</span><h3>Early Bird Signups, Demos &amp; Enquiries</h3><p>Submissions from agentosbynextio.com (including the Pricing Early Bird form).</p></div><select data-enquiries-filter aria-label="Filter enquiries by type" style="padding:7px 10px;border-radius:8px;border:1px solid #d5e0ec;background:#fff;font-size:13px"><option value="">All types</option><option value="early_bird">Early Bird</option><option value="demo">Demo</option><option value="access">Early Access</option><option value="business">Enterprise</option><option value="investor">Investor</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Type</th><th>Contact</th><th>Company</th><th>Industry</th><th>Plan / Interest</th><th>Phone</th><th>Submitted</th></tr></thead><tbody data-enquiries-rows><tr><td colspan="7" style="text-align:center;padding:24px;color:#687b91">Loading website enquiries…</td></tr></tbody></table></div>
   </section>
   <section class="panel table-panel">
     <div class="panel-head"><div><span class="eyebrow blue">BYON CHANNEL REGISTRY</span><h3>Connected Tenant Phone Numbers &amp; Channels</h3><p>All tenant-owned Voice, WhatsApp, and Website Widget integrations registered across workspaces.</p></div></div>
@@ -70,4 +70,4 @@
 
 <div class="drawer-backdrop" id="tenantDrawer"><aside class="drawer"><div class="drawer-head"><div><span class="eyebrow blue">TENANT PROFILE</span><h2 id="drawerTitle">Tenant</h2></div><button class="modal-close" data-close-drawer aria-label="Close tenant profile">Close</button></div><div id="drawerBody"></div></aside></div>
 <div class="toast-wrap" id="toasts"></div>
-<script src="/static/js/password_visibility.js?v=20261110-eye1"></script><script src="/static/js/mobile_sidebar.js?v=20261110-left-menu1"></script><script src="/static/js/platform.js?v=20261024-guide-publish2"></script></body></html>
+<script src="/static/js/password_visibility.js?v=20261110-eye1"></script><script src="/static/js/mobile_sidebar.js?v=20261110-left-menu1"></script><script src="/static/js/platform.js?v=20261228-earlybird1"></script></body></html>

@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const badge=s=>`<span class="badge ${String(s||'').toLowerCase()}">${esc((s||'—').replaceAll('_',' '))}</span>`;
 async function api(url,opts={}){let r=await fetch(url,{headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});if(r.status===401){location='/platform/login';throw new Error('Unauthorized')}let j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||'Request failed');return j}
 function toast(msg,error=false){let d=document.createElement('div');d.className='toast'+(error?' error':'');d.textContent=msg;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3200)}
-function switchView(name){$$('.view').forEach(v=>v.classList.remove('active'));$$('.nav-item[data-view]').forEach(v=>v.classList.toggle('active',v.dataset.view===name));$('#view-'+name).classList.add('active');let titles={dashboard:'Platform Overview',tenants:'Tenant Management',provisioning:'Database Provisioning',audit:'Audit Logs',settings:'Platform Settings'};$('#pageTitle').textContent=titles[name];$('#crumb').textContent=titles[name].replace('Platform ','');if(name==='tenants')loadTenants();if(name==='provisioning')loadJobs(true);if(name==='audit')loadAudit()}
+function switchView(name){$$('.view').forEach(v=>v.classList.remove('active'));$$('.nav-item[data-view]').forEach(v=>v.classList.toggle('active',v.dataset.view===name));$('#view-'+name).classList.add('active');let titles={dashboard:'Platform Overview',tenants:'Tenant Management',provisioning:'Database Provisioning',audit:'Audit Logs',settings:'Platform Settings'};$('#pageTitle').textContent=titles[name];$('#crumb').textContent=titles[name].replace('Platform ','');if(name==='tenants'){loadTenants();loadPlatformEnquiries();}if(name==='settings')loadPlatformEnquiries();if(name==='provisioning')loadJobs(true);if(name==='audit')loadAudit()}
 $$('.nav-item[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));$$('[data-open-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.openView));
 async function loadCatalogs(){state.catalogs=await api('/api/platform/catalogs');$('#industryFilter').innerHTML='<option value="">All industries</option>'+state.catalogs.industries.map(x=>`<option value="${x.code}">${esc(x.display_name)}</option>`).join('');$('#createIndustry').innerHTML=state.catalogs.industries.map(x=>`<option value="${x.code}">${esc(x.display_name)}</option>`).join('');$('#createPlan').innerHTML=state.catalogs.plans.map(x=>`<option value="${x.code}">${esc(x.name)}${Number(x.monthly_price)?' · $'+x.monthly_price+'/mo':''}</option>`).join('')}
 async function loadStats(){let s=await api('/api/platform/stats');$('#tenantCountBadge').textContent=s.total_tenants;$('#metricGrid').innerHTML=[['Total tenants',s.total_tenants,'▦'],['Active tenants',s.active_tenants,'✓'],['Pending setup',s.pending_tenants,'◷'],['Databases ready',s.provisioned_databases,'◫'],['New this month',s.new_this_month,'↗']].map(x=>`<div class="metric-card"><div><strong>${x[1]}</strong><small>${x[0]}</small></div><div class="metric-icon">${x[2]}</div></div>`).join('')}
@@ -122,14 +122,37 @@ async function loadPlatformSettings(){
     if(tbody){
       tbody.innerHTML=rows.length?rows.map(c=>`<tr><td><b>${c.business_name||c.slug}</b><br><small>/t/${c.slug}</small></td><td>${c.channel_type}</td><td>${c.provider}</td><td>${c.phone_number||'—'}</td><td><span class="pill ${String(c.status||'').toLowerCase()}">${c.status}</span></td><td>${c.updated_at?new Date(c.updated_at).toLocaleString():'—'}</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">No tenant BYON channels configured yet. Configure them inside any tenant workspace under Administration → Channels &amp; Phones.</td></tr>';
     }
-    const enqBody=$('#platformEnquiriesRows');
-    if(enqBody){
-      const eq=await api('/api/platform/enquiries').catch(()=>({items:[]}));
-      const items=eq.items||[];
-      enqBody.innerHTML=items.length?items.map(x=>`<tr><td><span class="badge active">${(x.enquiry_type||'demo').toUpperCase()}</span></td><td><b>${x.full_name}</b><br><small>${x.email}</small></td><td>${x.company_name||'—'}</td><td>${x.industry||'—'}</td><td>${x.phone||'—'}</td><td>${x.created_at?new Date(x.created_at).toLocaleString():'—'}</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:#687b91">No public website enquiries received yet.</td></tr>';
-    }
+    await loadPlatformEnquiries();
   }catch(e){/* ignore on initial load */}
 }
+
+state.enquiries=[];
+function renderPlatformEnquiries(filterType=''){
+  const bodies=$$('[data-enquiries-rows]');
+  if(!bodies.length)return;
+  const rows=filterType?state.enquiries.filter(x=>String(x.enquiry_type||'').toLowerCase()===filterType):state.enquiries;
+  const html=rows.length?rows.map(x=>{
+    const t=String(x.enquiry_type||'demo').toLowerCase();
+    const label=t==='early_bird'?'EARLY BIRD':t.replaceAll('_',' ').toUpperCase();
+    const interestCell=x.interest?`<b>${esc(x.interest)}</b>${x.message?`<br><small>${esc(x.message)}</small>`:''}`:(x.message?`<small>${esc(x.message)}</small>`:'—');
+    return `<tr><td><span class="badge ${t==='early_bird'?'active':'pending'}">${esc(label)}</span></td><td><b>${esc(x.full_name)}</b><br><small>${esc(x.email)}</small></td><td>${esc(x.company_name||'—')}</td><td>${esc(x.industry||'—')}</td><td>${interestCell}</td><td>${esc(x.phone||'—')}</td><td>${x.created_at?new Date(x.created_at).toLocaleString():'—'}</td></tr>`;
+  }).join(''):'<tr><td colspan="7" style="text-align:center;padding:24px;color:#687b91">No matching enquiries yet.</td></tr>';
+  bodies.forEach(b=>{b.innerHTML=html});
+}
+async function loadPlatformEnquiries(){
+  if(!$$('[data-enquiries-rows]').length)return;
+  const eq=await api('/api/platform/enquiries?limit=200').catch(()=>({items:[]}));
+  state.enquiries=eq.items||[];
+  const current=document.querySelector('[data-enquiries-filter]')?.value||'';
+  renderPlatformEnquiries(current);
+}
+$$('[data-enquiries-filter]').forEach(sel=>{
+  sel.addEventListener('change',e=>{
+    const val=e.target.value;
+    $$('[data-enquiries-filter]').forEach(o=>{if(o!==e.target)o.value=val});
+    renderPlatformEnquiries(val);
+  });
+});
 
 $('#platformSettingsForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
