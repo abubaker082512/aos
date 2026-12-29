@@ -70,13 +70,17 @@ def login_page(slug: str, request: Request):
     tenant = service.get_tenant_by_slug(slug)
     if not tenant:
         raise HTTPException(status_code=404, detail="Workspace not found")
+    if request.session.get("tenant_slug") == tenant["slug"] and request.session.get("tenant_user_id"):
+        return RedirectResponse(url=f"/t/{tenant['slug']}/", status_code=302)
+    from backend.website.domains import is_production_domain_request, marketing_url
+    if is_production_domain_request(request):
+        target = marketing_url(request, f"/login?workspace={tenant['slug']}")
+        return RedirectResponse(url=target, status_code=302)
     workspace_error = None
     try:
         service.ensure_workspace_ready(tenant)
     except ValueError as exc:
         workspace_error = str(exc)
-    if request.session.get("tenant_slug") == tenant["slug"] and request.session.get("tenant_user_id"):
-        return RedirectResponse(url=f"/t/{tenant['slug']}/", status_code=302)
     return templates.TemplateResponse(request=request, name="tenant_login.html", context={"tenant": tenant, "workspace_error": workspace_error})
 
 

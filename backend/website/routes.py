@@ -628,6 +628,25 @@ async def api_reset_password(request: Request):
         raise HTTPException(status_code=400, detail=str(exc))
 
 
+@router.get("/api/public/workspace-preview")
+def api_workspace_preview(slug: str = Query(default="")):
+    clean = (slug or "").strip().lower()
+    if not clean:
+        raise HTTPException(status_code=404, detail="Workspace not found")
+    try:
+        t = tenant_service.get_tenant_by_slug(clean)
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database temporarily unreachable.")
+    if not t:
+        raise HTTPException(status_code=404, detail="Workspace not found")
+    return {
+        "slug": t.get("slug"),
+        "business_name": t.get("business_name"),
+        "industry_name": t.get("industry_name") or "WORKSPACE",
+        "logo_url": t.get("logo_url"),
+    }
+
+
 @router.post("/api/public/enquiries")
 async def api_create_enquiry(request: Request):
     data = await request.json()

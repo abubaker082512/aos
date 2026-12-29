@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sign in · AgentOS by Nextio{% endblock %}</title>
+  <link rel="icon" type="image/png" href="/static/img/brand/favicon.png">
+  <link rel="stylesheet" href="/static/css/auth_split.css?v=20261229-unified1">
+  <link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <main class="auth-split-shell">
+    <section class="auth-brand-panel">
+      <a class="auth-brand-lockup" href="{{ marketing_url('/') if marketing_url is defined else 'https://agentosbynextio.com/' }}">
+        <img class="emblem" src="/static/img/brand/agentos-emblem.png" alt="AgentOS">
+        <img class="wordmark" src="/static/img/brand/agentos-wordmark-dark.png" alt="AgentOS by Nextio">
+      </a>
+
+      <div class="auth-brand-copy">
+        {% block brand_copy %}
+        <span class="auth-eyebrow">SECURE WORKSPACE</span>
+        <h1>Run your business from one intelligent workspace.</h1>
+        <p>Manage customers, inventory, tasks, and AI calling agents from your own isolated database—without mixing your data with another company.</p>
+        {% endblock %}
+      </div>
+
+      <div class="auth-security-note">
+        <span class="auth-security-dot"></span>
+        <span>{% block security_note %}Dedicated per-company PostgreSQL database · Encrypted session{% endblock %}</span>
+      </div>
+    </section>
+
+    <section class="auth-form-panel">
+      {% block top_link %}
+      <a class="auth-top-link" href="{{ marketing_url('/') if marketing_url is defined else 'https://agentosbynextio.com/' }}">← Back to website</a>
+      {% endblock %}
+
+      <div class="auth-card {% block card_class %}{% endblock %}">
+        <div class="auth-mobile-brand">
+          <img class="emblem" src="/static/img/brand/agentos-emblem.png" alt="AgentOS">
+          <img class="wordmark" src="/static/img/brand/agentos-wordmark-light.png" alt="AgentOS by Nextio">
+        </div>
+        {% block card_content %}{% endblock %}
+      </div>
+    </section>
+  </main>
+  <script src="/static/js/password_visibility.js?v=20261110-eye1"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

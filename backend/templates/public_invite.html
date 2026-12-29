@@ -1,41 +1,37 @@
-{% extends "public_dark_base.html" %}
-{% block title %}Accept Workspace Invitation | AgentOS by Nextio{% endblock %}
-{% block footer %}{% endblock %}
+{% extends "auth_split_base.html" %}
+{% block title %}Accept Workspace Invitation · AgentOS by Nextio{% endblock %}
 
-{% block content %}
-<div class="dk-auth-shell">
-  <section class="dk-auth-brand">
-    <div class="dk-badge" style="width:fit-content"><i class="dk-cyan-dot"></i> TEAM INVITATION</div>
-    <div style="max-width:460px;margin:36px 0">
-      <div class="dk-eyebrow">Join your workspace</div>
-      <h1 class="dk-h1" style="font-size:clamp(2rem,3.3vw,2.7rem);margin-bottom:16px">Collaborate inside your <span class="accent">team OS.</span></h1>
-      <p class="dk-lead">Set your password once to activate your seat—afterwards you can sign in anytime at <strong style="color:#fff">{{ public_domain }}/login</strong>.</p>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dk-mute)"><span class="dk-dot"></span><span>Role-based workspace permissions enforced automatically</span></div>
-  </section>
+{% block brand_copy %}
+<span class="auth-eyebrow">TEAM INVITATION</span>
+<h1>Collaborate inside your team OS.</h1>
+<p>Set your password once to activate your seat—afterwards you can sign in anytime at <strong>{{ public_domain }}/login</strong>.</p>
+{% endblock %}
 
-  <section class="dk-auth-main">
-    <div class="dk-card dk-auth-card">
-      {% if invite_error %}
-        <div class="dk-eyebrow" style="color:var(--dk-danger)">Invitation unavailable</div>
-        <h2 style="margin:0 0 10px;font-size:24px;color:#fff">Unable to activate invite</h2>
-        <div class="dk-alert error">{{ invite_error }}</div>
-        <a href="{{ marketing_url('/login') }}" class="dk-btn full" style="margin-top:14px">Go to Workspace Login →</a>
-      {% else %}
-        <div class="dk-eyebrow" style="margin-bottom:8px">Join workspace</div>
-        <h2 style="margin:0 0 6px;font-size:24px;color:#fff">{{ invite.business_name }}</h2>
-        <p style="margin:0 0 20px;font-size:13.5px;color:var(--dk-mute)">Activating <strong style="color:#fff">{{ invite.email_lower }}</strong> with role <span class="dk-badge">{{ invite.role_code }}</span></p>
-        <form id="acceptInviteForm">
-          <input type="hidden" id="invToken" value="{{ invite_token }}">
-          <label class="dk-field"><span>Your Full Name *</span><input id="invFullName" class="dk-input" type="text" value="{{ invite.full_name or '' }}" required></label>
-          <label class="dk-field"><span>Create Password (8+ characters) *</span><input id="invPassword" class="dk-input" type="password" placeholder="Minimum 8 characters" minlength="8" required></label>
-          <div id="invError" class="dk-alert error" hidden></div>
-          <button type="submit" id="invBtn" class="dk-btn full lg">Activate Account &amp; Enter Workspace →</button>
-        </form>
-      {% endif %}
-    </div>
-  </section>
-</div>
+{% block security_note %}Role-based workspace permissions enforced automatically{% endblock %}
+
+{% block card_content %}
+{% if invite_error %}
+  <div class="auth-card-head">
+    <span class="kicker" style="color:var(--auth-danger)">INVITATION UNAVAILABLE</span>
+    <h2>Unable to activate invite</h2>
+  </div>
+  <div class="auth-alert error">{{ invite_error }}</div>
+  <a href="{{ marketing_url('/login') }}" class="auth-btn">Go to Workspace Login →</a>
+{% else %}
+  <div class="auth-avatar">{{ (invite.business_name or 'W')[:1] | upper }}</div>
+  <div class="auth-card-head">
+    <span class="kicker">JOIN WORKSPACE</span>
+    <h2>{{ invite.business_name }}</h2>
+    <p>Activating <strong>{{ invite.email_lower }}</strong> as <span class="auth-badge">{{ invite.role_code }}</span></p>
+  </div>
+  <form id="acceptInviteForm">
+    <input type="hidden" id="invToken" value="{{ invite_token }}">
+    <label class="auth-field"><span>Your Full Name *</span><input id="invFullName" type="text" value="{{ invite.full_name or '' }}" required></label>
+    <label class="auth-field"><span>Create Password (8+ characters) *</span><input id="invPassword" type="password" placeholder="Minimum 8 characters" minlength="8" required></label>
+    <div id="invError" class="auth-alert error" hidden></div>
+    <button type="submit" id="invBtn" class="auth-btn">Activate Account &amp; Enter Workspace</button>
+  </form>
+{% endif %}
 {% endblock %}
 
 {% block extra_scripts %}

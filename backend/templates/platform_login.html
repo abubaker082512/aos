@@ -1,10 +1,59 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentOS Platform Login</title><link rel="icon" type="image/png" href="/static/img/brand/favicon.png"><link rel="stylesheet" href="/static/css/platform.css"><link rel="stylesheet" href="/static/css/password_visibility.css?v=20261110-eye1"></head>
-<body class="login-shell">
-  <section class="login-brand-panel">
-    <div style="display:flex;align-items:center;gap:12px"><img src="/static/img/brand/agentos-emblem.png" alt="AgentOS" style="height:44px;width:auto"><img src="/static/img/brand/agentos-wordmark-dark.png" alt="AgentOS by Nextio" style="height:34px;width:auto"></div>
-    <div><h1>AgentOS</h1><p>Multi-Tenant AI Business Platform</p></div>
-    <div class="login-copy"><span class="eyebrow">PLATFORM CONTROL CENTER</span><h2>Manage every tenant from one secure workspace.</h2><p>Provision customer databases, manage subscriptions, monitor tenant status and keep the platform separated from business data.</p></div>
-    <div class="login-feature-grid"><div><b>Isolated tenant DBs</b><span>Strong customer separation</span></div><div><b>Central governance</b><span>One master registry</span></div><div><b>Industry ready</b><span>Add modules without rebuilding</span></div></div>
-  </section>
-  <main class="login-card-wrap"><form class="login-card" id="loginForm"><div class="mobile-brand"><img src="/static/img/brand/agentos-emblem.png" alt="AgentOS" style="height:34px;width:auto"><img src="/static/img/brand/agentos-wordmark-light.png" alt="AgentOS by Nextio" style="height:26px;width:auto"></div><span class="eyebrow blue">SUPER ADMIN</span><h2>Welcome back</h2><p>Sign in to the platform control center.</p><label>Email<input id="email" type="email" placeholder="admin@agentos.local" required></label><label>Password<input id="password" type="password" placeholder="Enter password" required></label><button class="btn primary full" type="submit">Sign in</button><div id="loginError" class="form-error"></div></form></main>
-<script src="/static/js/password_visibility.js?v=20261110-eye1"></script><script>document.getElementById('loginForm').addEventListener('submit',async(e)=>{e.preventDefault();let r=await fetch('/api/platform/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,password:password.value})});if(r.ok)location='/platform';else{let j=await r.json();loginError.textContent=j.detail||'Login failed';}})</script></body></html>
+{% extends "auth_split_base.html" %}
+{% block title %}AgentOS Platform Login{% endblock %}
+
+{% block brand_copy %}
+<span class="auth-eyebrow">PLATFORM CONTROL CENTER</span>
+<h1>Manage every tenant from one secure workspace.</h1>
+<p>Provision customer databases, assign AI agent &amp; call slots, monitor live status, and keep platform governance separate from tenant data.</p>
+<div class="auth-feature-grid">
+  <div><b>Isolated DBs</b><span>Strict separation</span></div>
+  <div><b>Slot governance</b><span>Assign agents &amp; calls</span></div>
+  <div><b>Multi-industry</b><span>Modular workspaces</span></div>
+</div>
+{% endblock %}
+
+{% block security_note %}Super Admin control plane · Audited actions{% endblock %}
+
+{% block card_content %}
+<div class="auth-card-head">
+  <span class="kicker">SUPER ADMIN</span>
+  <h2>Welcome back</h2>
+  <p>Sign in to the platform control center.</p>
+</div>
+<form id="loginForm">
+  <label class="auth-field">
+    <span>Email</span>
+    <input id="email" type="email" placeholder="admin@agentos.local" required>
+  </label>
+  <label class="auth-field">
+    <span>Password</span>
+    <input id="password" type="password" placeholder="Enter password" required>
+  </label>
+  <div id="loginError" class="auth-alert error" hidden></div>
+  <button class="auth-btn" type="submit">Sign in</button>
+</form>
+<div class="auth-card-footer center">
+  <span>Looking for a company workspace? <a href="https://agentosbynextio.com/login" style="font-weight:700">Workspace login</a></span>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById('loginError');
+  errEl.hidden = true;
+  const r = await fetch('/api/platform/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: document.getElementById('email').value, password: document.getElementById('password').value }),
+  });
+  if (r.ok) location = '/platform';
+  else {
+    const j = await r.json().catch(() => ({}));
+    errEl.textContent = j.detail || 'Login failed';
+    errEl.hidden = false;
+  }
+});
+</script>
+{% endblock %}

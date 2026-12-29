@@ -11,7 +11,7 @@
   </div>
 </section>
 
-<section class="dk-section first">
+<section class="dk-section first light">
   <div class="dk-wrap">
     <!-- Featured Article -->
     {% if featured_post and active_category == 'all' %}
@@ -29,7 +29,7 @@
           <p class="dk-lead" style="margin-bottom:22px">{{ featured_post.excerpt }}</p>
           <a href="{{ marketing_url('/blog/' ~ featured_post.slug) }}" class="dk-btn">Read full guide →</a>
         </div>
-        <div style="border-radius:14px;border:1px solid var(--dk-line);background:rgba(6,16,30,0.72);padding:24px;display:grid;gap:12px">
+        <div class="dk-blog-topics-panel" style="border-radius:14px;border:1px solid var(--dk-line);background:rgba(6,16,30,0.72);padding:24px;display:grid;gap:12px">
           <span class="dk-sci" style="font-size:10px;color:var(--dk-cy)">KEY TOPICS COVERED</span>
           {% for sec in featured_post.sections %}
           <a href="{{ marketing_url('/blog/' ~ featured_post.slug ~ '#' ~ sec.id) }}" style="font-size:13.5px;color:#cde0f2;padding:8px 0;border-bottom:1px solid rgba(125,197,245,0.1)">
