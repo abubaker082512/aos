@@ -230,7 +230,7 @@
     renderScenario(0);
   }
 
-  // 6. Possibility Rail Prev/Next
+  // 6. Possibility Rail Prev/Next + Smooth Pointer Drag
   const rail = document.getElementById('possibilityRail');
   if (rail) {
     document.getElementById('railPrev')?.addEventListener('click', () =>
@@ -239,6 +239,20 @@
     document.getElementById('railNext')?.addEventListener('click', () =>
       rail.scrollBy({ left: 340, behavior: reduce ? 'auto' : 'smooth' })
     );
+    let dragging = false, startX = 0, startLeft = 0;
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      dragging = true; startX = e.clientX; startLeft = rail.scrollLeft;
+      rail.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      rail.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    window.addEventListener('pointerup', () => {
+      if (!dragging) return;
+      dragging = false; rail.classList.remove('dragging');
+    });
   }
 
   // 7. AED / USD Pricing Switch
